@@ -574,7 +574,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         isRunning = false
                                         endTime = 0L
                                         secondsLeft = if (isBreak)
-                                            BREAK_SECONDS else FOCUS_SECONDS
+                                          customBreak else customFocus
 
                                         saveTimer(
                                             secondsLeft,
@@ -594,7 +594,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 onClick = {
                                     isBreak = !isBreak
                                     secondsLeft = if (isBreak)
-                                        BREAK_SECONDS else FOCUS_SECONDS
+                                       customBreak else customFocus
 
                                     saveTimer(
                                         secondsLeft,
