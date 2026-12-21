@@ -695,11 +695,54 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                   Text("Edit", color = AppPurple)
                                 }
                                 TextButton(
-                                    onClick = {
-                                        reminderTask = task
-                                    }
-                               )  {
-                                    Text("Reminder", color = AppPurple)
+    onClick = {
+        val calendar = Calendar.getInstance()
+
+        DatePickerDialog(
+            context,
+            { _, year, month, day ->
+                calendar.set(year, month, day)
+
+                TimePickerDialog(
+                    context,
+                    { _, hour, minute ->
+                        calendar.set(
+                            year, month, day,
+                            hour, minute, 0
+                        )
+                        calendar.set(Calendar.MILLISECOND, 0)
+
+                        if (calendar.timeInMillis > System.currentTimeMillis()) {
+                            scheduleReminder(
+                                task,
+                                calendar.timeInMillis
+                            )
+
+                            android.widget.Toast.makeText(
+                                context,
+                                "Reminder set successfully!",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            android.widget.Toast.makeText(
+                                context,
+                                "Please select a future time",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    calendar.get(Calendar.HOUR_OF_DAY),
+                    calendar.get(Calendar.MINUTE),
+                    false
+                ).show()
+            },
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        ).show()
+    }
+) {
+    Text("Reminder", color = AppPurple)
                                 }
 
                                 TextButton(
