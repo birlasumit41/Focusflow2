@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -18,17 +17,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
-import androidx.compose.material3.ExperimentalMaterial3Api
 
 private val Context.dataStore by preferencesDataStore(name = "focusflow_tasks")
+
 private val TASKS_KEY = stringPreferencesKey("saved_tasks")
+private val TIMER_END = longPreferencesKey("timer_end")
+private val TIMER_REMAINING = longPreferencesKey("timer_remaining")
+private val TIMER_BREAK = booleanPreferencesKey("timer_break")
+private val TIMER_RUNNING = booleanPreferencesKey("timer_running")
+private val TIMER_SESSIONS = intPreferencesKey("timer_sessions")
+
+private const val FOCUS_SECONDS = 25 * 60L
+private const val BREAK_SECONDS = 5 * 60L
 
 data class FocusTask(
     val id: Long,
@@ -89,12 +96,21 @@ fun FocusFlowApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val tasks by context.dataStore.data
-        .map { decodeTasks(it[TASKS_KEY]) }
-        .collectAsState(initial = emptyList())
+    val preferences by context.dataStore.data.collectAsState(
+        initial = androidx.datastore.preferences.core.emptyPreferences()
+    )
+
+    val tasks = decodeTasks(preferences[TASKS_KEY])
 
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
+
+    var isBreak by remember { mutableStateOf(false) }
+    var isRunning by remember { mutableStateOf(false) }
+    var secondsLeft by remember { mutableLongStateOf(FOCUS_SECONDS) }
+    var endTime by remember { mutableLongStateOf(0L) }
+    var sessions by remember { mutableIntStateOf(0) }
+    var timerReady by remember { mutableStateOf(false) }
 
     val completed = tasks.count { it.done }
     val progress = if (tasks.isEmpty()) 0f
@@ -104,6 +120,95 @@ fun FocusFlowApp() {
         scope.launch {
             context.dataStore.edit {
                 it[TASKS_KEY] = encodeTasks(updated)
+            }
+        }
+    }
+
+    fun saveTimer(
+        remaining: Long,
+        running: Boolean,
+        end: Long,
+        breakMode: Boolean,
+        sessionCount: Int
+    ) {
+        scope.launch {
+            context.dataStore.edit {
+                it[TIMER_REMAINING] = remaining
+                it[TIMER_RUNNING] = running
+                it[TIMER_END] = end
+                it[TIMER_BREAK] = breakMode
+                it[TIMER_SESSIONS] = sessionCount
+            }
+        }
+    }
+
+    // Restore timer after app restart
+    LaunchedEffect(Unit) {
+        val saved = context.dataStore.data.map { it }.first()
+
+        isBreak = saved[TIMER_BREAK] ?: false
+        sessions = saved[TIMER_SESSIONS] ?: 0
+
+        val savedRunning = saved[TIMER_RUNNING] ?: false
+        val savedEnd = saved[TIMER_END] ?: 0L
+        val savedRemaining = saved[TIMER_REMAINING]
+            ?: FOCUS_SECONDS
+
+        if (savedRunning && savedEnd > 0L) {
+            secondsLeft = ((savedEnd - System.currentTimeMillis() + 999) / 1000)
+                .coerceAtLeast(0L)
+            endTime = savedEnd
+            isRunning = secondsLeft > 0L
+        } else {
+            secondsLeft = savedRemaining
+            endTime = 0L
+            isRunning = false
+        }
+
+        if (savedRunning && secondsLeft == 0L) {
+            val newSessions = if (!isBreak) sessions + 1 else sessions
+            sessions = newSessions
+            saveTimer(
+                if (isBreak) BREAK_SECONDS else FOCUS_SECONDS,
+                false, 0L, isBreak, newSessions
+            )
+        }
+
+        timerReady = true
+    }
+
+    // Accurate countdown based on end time
+    LaunchedEffect(isRunning, endTime, timerReady) {
+        if (isRunning && timerReady) {
+            while (true) {
+                val remaining =
+                    ((endTime - System.currentTimeMillis() + 999) / 1000)
+                        .coerceAtLeast(0L)
+
+                secondsLeft = remaining
+
+                if (remaining <= 0L) {
+                    isRunning = false
+
+                    val newSessions =
+                        if (!isBreak) sessions + 1 else sessions
+
+                    sessions = newSessions
+
+                    secondsLeft =
+                        if (isBreak) BREAK_SECONDS else FOCUS_SECONDS
+
+                    saveTimer(
+                        secondsLeft,
+                        false,
+                        0L,
+                        isBreak,
+                        newSessions
+                    )
+                    break
+                }
+
+                delay(250)
             }
         }
     }
@@ -218,6 +323,155 @@ fun FocusFlowApp() {
                     }
                 }
 
+                // Focus Timer
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color(0xFF211B40)
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                if (isBreak) "BREAK TIME" else "FOCUS SESSION",
+                                color = Color(0xFFB99AFF),
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            Spacer(Modifier.height(12.dp))
+
+                            Text(
+                                "%02d:%02d".format(
+                                    secondsLeft / 60,
+                                    secondsLeft % 60
+                                ),
+                                style = MaterialTheme.typography.displayLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+
+                            Text(
+                                if (isRunning) "Stay focused..."
+                                else "Session $sessions completed",
+                                color = muted
+                            )
+
+                            Spacer(Modifier.height(18.dp))
+
+                            LinearProgressIndicator(
+                                progress = {
+                                    val total = if (isBreak)
+                                        BREAK_SECONDS else FOCUS_SECONDS
+                                    1f - (secondsLeft.toFloat() / total)
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(8.dp),
+                                color = purple,
+                                trackColor = Color(0xFF40345E)
+                            )
+
+                            Spacer(Modifier.height(18.dp))
+
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Button(
+                                    enabled = timerReady,
+                                    onClick = {
+                                        if (isRunning) {
+                                            val remaining =
+                                                ((endTime - System.currentTimeMillis() + 999) / 1000)
+                                                    .coerceAtLeast(0L)
+
+                                            secondsLeft = remaining
+                                            isRunning = false
+                                            endTime = 0L
+
+                                            saveTimer(
+                                                remaining,
+                                                false,
+                                                0L,
+                                                isBreak,
+                                                sessions
+                                            )
+                                        } else if (secondsLeft > 0L) {
+                                            endTime =
+                                                System.currentTimeMillis() +
+                                                secondsLeft * 1000L
+
+                                            isRunning = true
+
+                                            saveTimer(
+                                                secondsLeft,
+                                                true,
+                                                endTime,
+                                                isBreak,
+                                                sessions
+                                            )
+                                        }
+                                    }
+                                ) {
+                                    Text(
+                                        if (isRunning) "Pause" else "Start"
+                                    )
+                                }
+
+                                OutlinedButton(
+                                    enabled = timerReady,
+                                    onClick = {
+                                        isRunning = false
+                                        endTime = 0L
+                                        secondsLeft = if (isBreak)
+                                            BREAK_SECONDS else FOCUS_SECONDS
+
+                                        saveTimer(
+                                            secondsLeft,
+                                            false,
+                                            0L,
+                                            isBreak,
+                                            sessions
+                                        )
+                                    }
+                                ) {
+                                    Text("Reset")
+                                }
+                            }
+
+                            TextButton(
+                                enabled = timerReady,
+                                onClick = {
+                                    isRunning = false
+                                    endTime = 0L
+                                    isBreak = !isBreak
+                                    secondsLeft = if (isBreak)
+                                        BREAK_SECONDS else FOCUS_SECONDS
+
+                                    saveTimer(
+                                        secondsLeft,
+                                        false,
+                                        0L,
+                                        isBreak,
+                                        sessions
+                                    )
+                                }
+                            ) {
+                                Text(
+                                    if (isBreak) "Switch to Focus"
+                                    else "Switch to Break",
+                                    color = Color(0xFFB99AFF)
+                                )
+                            }
+                        }
+                    }
+                }
+
                 item {
                     Text(
                         "Add a new task",
@@ -272,120 +526,4 @@ fun FocusFlowApp() {
                         "My Tasks",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
-                    )
-                }
-
-                if (tasks.isEmpty()) {
-                    item {
-                        Card(
-                            colors = CardDefaults.cardColors(
-                                containerColor = card
-                            ),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                "No tasks yet. Add your first task!",
-                                modifier = Modifier.padding(20.dp),
-                                color = muted
-                            )
-                        }
-                    }
-                }
-
-                items(tasks, key = { it.id }) { task ->
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = card
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Checkbox(
-                                checked = task.done,
-                                onCheckedChange = { checked ->
-                                    saveTasks(
-                                        tasks.map {
-                                            if (it.id == task.id)
-                                                it.copy(done = checked)
-                                            else it
-                                        }
-                                    )
-                                }
-                            )
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    task.title,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = if (task.done) muted else Color.White
-                                )
-                                Text(
-                                    task.priority + " priority",
-                                    color = when (task.priority) {
-                                        "High" -> Color(0xFFFF7777)
-                                        "Low" -> Color(0xFF70D9A0)
-                                        else -> purple
-                                    },
-                                    style = MaterialTheme.typography.labelSmall
-                                )
-                            }
-                            TextButton(
-                                onClick = {
-                                    saveTasks(tasks.filterNot {
-                                        it.id == task.id
-                                    })
-                                }
-                            ) {
-                                Text("Delete", color = Color(0xFFFF7777))
-                            }
-                        }
-                    }
-                }
-
-                item {
-                    Spacer(Modifier.height(24.dp))
-                    Text(
-                        "FOCUSFLOW  •  STAY PRODUCTIVE",
-                        color = muted,
-                        style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(Modifier.height(20.dp))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun StatCard(
-    heading: String,
-    number: String,
-    cardColor: Color,
-    modifier: Modifier = Modifier
-) {
-    Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = cardColor)
-    ) {
-        Column(
-            modifier = Modifier.padding(12.dp)
-        ) {
-            Text(
-                heading,
-                color = Color(0xFFAAAAC0),
-                style = MaterialTheme.typography.labelSmall
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                number,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
-        }
-    }
-}
+          
