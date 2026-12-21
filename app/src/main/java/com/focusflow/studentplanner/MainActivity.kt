@@ -536,7 +536,14 @@ fun FocusFlowApp() {
                                     done = false
                                 )
                                 saveTasks(tasks + newTask)
-                                taskName = ""                    ) {
+                                taskName = ""
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
                         Text("＋  Add Task", fontWeight = FontWeight.Bold)
                     }
                 }
@@ -611,6 +618,4 @@ fun FocusFlowApp() {
             }
         }
     }
-                        }
-                            }
-                       
+}
