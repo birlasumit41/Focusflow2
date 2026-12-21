@@ -647,6 +647,16 @@ fun FocusFlowApp() {
                                     modifier = Modifier.weight(1f),
                                     color = Color.White
                                 )
+                                
+                                TextButton(
+                                    onClick = {
+                                        editingTask = task
+                                        editTaskName = task.title
+                                        editPriority = task.priority
+                                    }
+                                ) {
+                                  Text("Edit", color = AppPurple)
+                                }
 
                                 TextButton(
                                     onClick = {
