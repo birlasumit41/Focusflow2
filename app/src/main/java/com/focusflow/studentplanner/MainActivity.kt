@@ -514,7 +514,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             LinearProgressIndicator(
                                 progress = {
                                     val total = if (isBreak)
-                                        BREAK_SECONDS else FOCUS_SECONDS
+                                         customBreak else customFocus
                                     1f - (secondsLeft.toFloat() / total)
                                 },
                                 modifier = Modifier
