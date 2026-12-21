@@ -130,6 +130,28 @@ private fun StatCard(
 fun FocusFlowApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val alarmManager = context.getSystemService(
+    Context.ALARM_SERVICE
+) as AlarmManager
+
+fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
+    val intent = Intent(context, ReminderReceiver::class.java).apply {
+        putExtra("task_title", task.title)
+    }
+
+    val pendingIntent = PendingIntent.getBroadcast(
+        context,
+        task.id.toInt(),
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    alarmManager.setAndAllowWhileIdle(
+        AlarmManager.RTC_WAKEUP,
+        timeInMillis,
+        pendingIntent
+    )
+}
 
     val preferences by context.dataStore.data.collectAsState(
         initial = emptyPreferences()
@@ -146,6 +168,8 @@ fun FocusFlowApp() {
 
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
+    var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
+    var reminderTime by remember { mutableLongStateOf(0L) }
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
     var editTaskName by remember { mutableStateOf("") }
     var editPriority by remember { mutableStateOf("Medium") }
