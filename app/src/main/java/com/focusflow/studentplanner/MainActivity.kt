@@ -27,6 +27,9 @@ import org.json.JSONObject
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
+import java.util.Calendar
 
 private val Context.dataStore by preferencesDataStore(name = "focusflow_tasks")
 
@@ -690,6 +693,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 ) {
                                   Text("Edit", color = AppPurple)
+                                }
+                                TextButton(
+                                    onClick = {
+                                        reminderTask = task
+                                    }
+                               )  {
+                                    Text("Reminder", color = AppPurple)
                                 }
 
                                 TextButton(
