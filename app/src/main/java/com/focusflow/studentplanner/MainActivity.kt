@@ -136,6 +136,8 @@ fun FocusFlowApp() {
 
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
+    var editingTask by remember { mutableStateOf<FocusTask?>(null) }
+    var editTaskName by remember { mutableStateOf("") }
 
     var isBreak by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(false) }
