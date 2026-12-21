@@ -157,6 +157,14 @@ fun FocusFlowApp() {
             }
         }
     }
+    
+    fun updateTask(updatedTask: FocusTask) {
+    saveTasks(
+        tasks.map {
+            if (it.id == updatedTask.id) updatedTask else it
+        }
+    )
+    }
 
     fun saveTimer(
         remaining: Long,
