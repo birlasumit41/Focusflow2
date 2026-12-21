@@ -138,6 +138,7 @@ fun FocusFlowApp() {
     var priority by remember { mutableStateOf("Medium") }
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
     var editTaskName by remember { mutableStateOf("") }
+    var editPriority by remember { mutableStateOf("Medium") }
 
     var isBreak by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(false) }
@@ -283,6 +284,49 @@ fun FocusFlowApp() {
                 )
             }
         ) { padding ->
+            if (editingTask != null) {
+    AlertDialog(
+        onDismissRequest = { editingTask = null },
+        title = { Text("Edit Task") },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = editTaskName,
+                    onValueChange = { editTaskName = it },
+                    label = { Text("Task name") }
+                )
+                Spacer(Modifier.height(10.dp))
+                listOf("Low", "Medium", "High").forEach {
+                    FilterChip(
+                        selected = editPriority == it,
+                        onClick = { editPriority = it },
+                        label = { Text(it) }
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                editingTask?.let {
+                    updateTask(
+                        it.copy(
+                            title = editTaskName.trim(),
+                            priority = editPriority
+                        )
+                    )
+                }
+                editingTask = null
+            }) {
+                Text("Save")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { editingTask = null }) {
+                Text("Cancel")
+            }
+        }
+    )
+            }
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
