@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
+import androidx.compose.material3.ExperimentalMaterial3Api
 
 private val Context.dataStore by preferencesDataStore(name = "focusflow_tasks")
 private val TASKS_KEY = stringPreferencesKey("saved_tasks")
@@ -77,6 +78,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FocusFlowApp() {
     val bg = Color(0xFF090B18)
@@ -349,7 +351,7 @@ fun FocusFlowApp() {
                         "FOCUSFLOW  •  STAY PRODUCTIVE",
                         color = muted,
                         style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                        modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(Modifier.height(20.dp))
                 }
