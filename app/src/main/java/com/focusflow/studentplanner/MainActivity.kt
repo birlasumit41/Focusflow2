@@ -261,7 +261,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         val savedRunning = saved[TIMER_RUNNING] ?: false
         val savedEnd = saved[TIMER_END] ?: 0L
         val savedRemaining = saved[TIMER_REMAINING]
-            ?: FOCUS_SECONDS
+    ?: if (isBreak) customBreak else customFocus
 
         if (savedRunning && savedEnd > 0L) {
             secondsLeft = (
@@ -278,7 +278,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         if (savedRunning && secondsLeft == 0L) {
             val newSessions = if (!isBreak) sessions + 1 else sessions
             sessions = newSessions
-            secondsLeft = if (isBreak) BREAK_SECONDS else FOCUS_SECONDS
+            secondsLeft = if (isBreak) customBreak else customFocus
             saveTimer(secondsLeft, false, 0L, isBreak, newSessions)
         }
 
@@ -301,7 +301,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         if (!isBreak) sessions + 1 else sessions
 
                     sessions = newSessions
-                    secondsLeft = if (isBreak) BREAK_SECONDS else FOCUS_SECONDS
+                    secondsLeft = if (isBreak) customBreak else customFocus
 
                     saveTimer(
                         secondsLeft,
