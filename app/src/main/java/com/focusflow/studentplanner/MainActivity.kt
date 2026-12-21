@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -36,6 +36,11 @@ private val TIMER_SESSIONS = intPreferencesKey("timer_sessions")
 
 private const val FOCUS_SECONDS = 25 * 60L
 private const val BREAK_SECONDS = 5 * 60L
+
+private val AppBg = Color(0xFF090B18)
+private val AppCard = Color(0xFF171A30)
+private val AppPurple = Color(0xFF9B72FF)
+private val AppMuted = Color(0xFFAAAAC0)
 
 data class FocusTask(
     val id: Long,
@@ -85,19 +90,46 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Composable
+private fun StatCard(
+    label: String,
+    value: String,
+    cardColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = cardColor)
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                value,
+                color = Color.White,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                label,
+                color = AppMuted,
+                style = MaterialTheme.typography.labelSmall
+            )
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FocusFlowApp() {
-    val bg = Color(0xFF090B18)
-    val card = Color(0xFF171A30)
-    val purple = Color(0xFF9B72FF)
-    val muted = Color(0xFFAAAAC0)
-
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
     val preferences by context.dataStore.data.collectAsState(
-        initial = androidx.datastore.preferences.core.emptyPreferences()
+        initial = emptyPreferences()
     )
 
     val tasks = decodeTasks(preferences[TASKS_KEY])
@@ -142,9 +174,8 @@ fun FocusFlowApp() {
         }
     }
 
-    // Restore timer after app restart
     LaunchedEffect(Unit) {
-        val saved = context.dataStore.data.map { it }.first()
+        val saved = context.dataStore.data.first()
 
         isBreak = saved[TIMER_BREAK] ?: false
         sessions = saved[TIMER_SESSIONS] ?: 0
@@ -155,8 +186,9 @@ fun FocusFlowApp() {
             ?: FOCUS_SECONDS
 
         if (savedRunning && savedEnd > 0L) {
-            secondsLeft = ((savedEnd - System.currentTimeMillis() + 999) / 1000)
-                .coerceAtLeast(0L)
+            secondsLeft = (
+                (savedEnd - System.currentTimeMillis() + 999) / 1000
+            ).coerceAtLeast(0L)
             endTime = savedEnd
             isRunning = secondsLeft > 0L
         } else {
@@ -168,22 +200,19 @@ fun FocusFlowApp() {
         if (savedRunning && secondsLeft == 0L) {
             val newSessions = if (!isBreak) sessions + 1 else sessions
             sessions = newSessions
-            saveTimer(
-                if (isBreak) BREAK_SECONDS else FOCUS_SECONDS,
-                false, 0L, isBreak, newSessions
-            )
+            secondsLeft = if (isBreak) BREAK_SECONDS else FOCUS_SECONDS
+            saveTimer(secondsLeft, false, 0L, isBreak, newSessions)
         }
 
         timerReady = true
     }
 
-    // Accurate countdown based on end time
     LaunchedEffect(isRunning, endTime, timerReady) {
         if (isRunning && timerReady) {
             while (true) {
-                val remaining =
-                    ((endTime - System.currentTimeMillis() + 999) / 1000)
-                        .coerceAtLeast(0L)
+                val remaining = (
+                    (endTime - System.currentTimeMillis() + 999) / 1000
+                ).coerceAtLeast(0L)
 
                 secondsLeft = remaining
 
@@ -194,9 +223,7 @@ fun FocusFlowApp() {
                         if (!isBreak) sessions + 1 else sessions
 
                     sessions = newSessions
-
-                    secondsLeft =
-                        if (isBreak) BREAK_SECONDS else FOCUS_SECONDS
+                    secondsLeft = if (isBreak) BREAK_SECONDS else FOCUS_SECONDS
 
                     saveTimer(
                         secondsLeft,
@@ -215,15 +242,15 @@ fun FocusFlowApp() {
 
     MaterialTheme(
         colorScheme = darkColorScheme(
-            primary = purple,
-            background = bg,
-            surface = card,
+            primary = AppPurple,
+            background = AppBg,
+            surface = AppCard,
             onBackground = Color.White,
             onSurface = Color.White
         )
     ) {
         Scaffold(
-            containerColor = bg,
+            containerColor = AppBg,
             topBar = {
                 TopAppBar(
                     title = {
@@ -234,13 +261,13 @@ fun FocusFlowApp() {
                             )
                             Text(
                                 "Make every moment count",
-                                color = muted,
+                                color = AppMuted,
                                 style = MaterialTheme.typography.labelSmall
                             )
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = bg,
+                        containerColor = AppBg,
                         titleContentColor = Color.White
                     )
                 )
@@ -262,20 +289,20 @@ fun FocusFlowApp() {
                     )
                     Text(
                         "Small steps. Big achievements.",
-                        color = muted
+                        color = AppMuted
                     )
                 }
 
                 item {
                     Card(
                         colors = CardDefaults.cardColors(
-                            containerColor = card
+                            containerColor = AppCard
                         ),
                         shape = RoundedCornerShape(22.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(Modifier.padding(20.dp)) {
-                            Text("DAILY PROGRESS", color = purple)
+                            Text("DAILY PROGRESS", color = AppPurple)
                             Spacer(Modifier.height(10.dp))
                             Text(
                                 "$completed / ${tasks.size} tasks completed",
@@ -288,42 +315,41 @@ fun FocusFlowApp() {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(9.dp),
-                                color = purple,
+                                color = AppPurple,
                                 trackColor = Color(0xFF30314B)
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 "${(progress * 100).toInt()}% completed",
-                                color = muted
+                                color = AppMuted
                             )
                         }
                     }
                 }
 
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatCard(
-                            "TOTAL TASKS",
+                            "TOTAL",
                             tasks.size.toString(),
-                            card,
+                            AppCard,
                             Modifier.weight(1f)
                         )
                         StatCard(
-                            "COMPLETED",
+                            "DONE",
                             completed.toString(),
-                            card,
+                            AppCard,
                             Modifier.weight(1f)
                         )
                         StatCard(
                             "PENDING",
                             (tasks.size - completed).toString(),
-                            card,
+                            AppCard,
                             Modifier.weight(1f)
                         )
                     }
                 }
 
-                // Focus Timer
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -359,7 +385,7 @@ fun FocusFlowApp() {
                             Text(
                                 if (isRunning) "Stay focused..."
                                 else "Session $sessions completed",
-                                color = muted
+                                color = AppMuted
                             )
 
                             Spacer(Modifier.height(18.dp))
@@ -373,7 +399,7 @@ fun FocusFlowApp() {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(8.dp),
-                                color = purple,
+                                color = AppPurple,
                                 trackColor = Color(0xFF40345E)
                             )
 
@@ -386,9 +412,9 @@ fun FocusFlowApp() {
                                     enabled = timerReady,
                                     onClick = {
                                         if (isRunning) {
-                                            val remaining =
-                                                ((endTime - System.currentTimeMillis() + 999) / 1000)
-                                                    .coerceAtLeast(0L)
+                                            val remaining = (
+                                                (endTime - System.currentTimeMillis() + 999) / 1000
+                                            ).coerceAtLeast(0L)
 
                                             secondsLeft = remaining
                                             isRunning = false
@@ -418,9 +444,7 @@ fun FocusFlowApp() {
                                         }
                                     }
                                 ) {
-                                    Text(
-                                        if (isRunning) "Pause" else "Start"
-                                    )
+                                    Text(if (isRunning) "Pause" else "Start")
                                 }
 
                                 OutlinedButton(
@@ -445,10 +469,8 @@ fun FocusFlowApp() {
                             }
 
                             TextButton(
-                                enabled = timerReady,
+                                enabled = timerReady && !isRunning,
                                 onClick = {
-                                    isRunning = false
-                                    endTime = 0L
                                     isBreak = !isBreak
                                     secondsLeft = if (isBreak)
                                         BREAK_SECONDS else FOCUS_SECONDS
@@ -479,6 +501,7 @@ fun FocusFlowApp() {
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(8.dp))
+
                     OutlinedTextField(
                         value = taskName,
                         onValueChange = { taskName = it },
@@ -487,8 +510,10 @@ fun FocusFlowApp() {
                         shape = RoundedCornerShape(14.dp),
                         singleLine = true
                     )
+
                     Spacer(Modifier.height(10.dp))
-                    Text("Priority", color = muted)
+                    Text("Priority", color = AppMuted)
+
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("Low", "Medium", "High").forEach {
                             FilterChip(
@@ -498,7 +523,9 @@ fun FocusFlowApp() {
                             )
                         }
                     }
+
                     Spacer(Modifier.height(10.dp))
+
                     Button(
                         onClick = {
                             if (taskName.isNotBlank()) {
@@ -511,19 +538,4 @@ fun FocusFlowApp() {
                                 saveTasks(tasks + newTask)
                                 taskName = ""
                             }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp),
-                        shape = RoundedCornerShape(14.dp)
-                    ) {
-                        Text("＋  Add Task", fontWeight = FontWeight.Bold)
-                    }
-                }
-
-                item {
-                    Text(
-                        "My Tasks",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-          
+                       
