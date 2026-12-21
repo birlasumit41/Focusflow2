@@ -536,6 +536,81 @@ fun FocusFlowApp() {
                                     done = false
                                 )
                                 saveTasks(tasks + newTask)
-                                taskName = ""
+                                taskName = ""                    ) {
+                        Text("＋  Add Task", fontWeight = FontWeight.Bold)
+                    }
+                }
+
+                item {
+                    Text(
+                        "My Tasks",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                if (tasks.isEmpty()) {
+                    item {
+                        Text(
+                            "No tasks yet. Add your first task!",
+                            color = AppMuted
+                        )
+                    }
+                } else {
+                    items(tasks, key = { it.id }) { task ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = AppCard
+                            )
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(
+                                    checked = task.done,
+                                    onCheckedChange = { checked ->
+                                        saveTasks(
+                                            tasks.map {
+                                                if (it.id == task.id)
+                                                    it.copy(done = checked)
+                                                else it
+                                            }
+                                        )
+                                    }
+                                )
+
+                                Text(
+                                    task.title,
+                                    modifier = Modifier.weight(1f),
+                                    color = Color.White
+                                )
+
+                                TextButton(
+                                    onClick = {
+                                        saveTasks(
+                                            tasks.filterNot { it.id == task.id }
+                                        )
+                                    }
+                                ) {
+                                    Text("Delete")
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    Spacer(Modifier.height(20.dp))
+                    Text(
+                        "Stay consistent. Keep growing.",
+                        color = AppMuted
+                    )
+                }
+            }
+        }
+    }
+                        }
                             }
                        
