@@ -196,6 +196,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             else -> 2
         }
     }
+    val customFocus = preferences[CUSTOM_FOCUS] ?: FOCUS_SECONDS
+    val customBreak = preferences[CUSTOM_BREAK] ?: BREAK_SECONDS
 
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
