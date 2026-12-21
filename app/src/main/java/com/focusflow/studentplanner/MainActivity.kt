@@ -133,6 +133,13 @@ fun FocusFlowApp() {
     )
 
     val tasks = decodeTasks(preferences[TASKS_KEY])
+    .sortedBy { 
+        when (it.priority) {
+            "High" -> 0
+            "Medium" -> 1
+            else -> 2
+        }
+    }
 
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
