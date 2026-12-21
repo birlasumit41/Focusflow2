@@ -151,6 +151,19 @@ fun FocusFlowApp() {
 ) as AlarmManager
 
 fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
+
+    if (android.os.Build.VERSION.SDK_INT >= 31 &&
+        !alarmManager.canScheduleExactAlarms()
+    ) {
+        val settingsIntent = Intent(
+            Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+            Uri.parse("package:${context.packageName}")
+        )
+
+        context.startActivity(settingsIntent)
+        return
+    }
+
     val intent = Intent(context, ReminderReceiver::class.java).apply {
         putExtra("task_title", task.title)
     }
@@ -162,7 +175,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
-    alarmManager.setAndAllowWhileIdle(
+    alarmManager.setExactAndAllowWhileIdle(
         AlarmManager.RTC_WAKEUP,
         timeInMillis,
         pendingIntent
