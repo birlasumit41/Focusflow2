@@ -320,11 +320,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             isRunning = false
         }
 
-        if (savedRunning && secondsLeft == 0L) {
-            val newSessions = if (!isBreak) sessions + 1 else sessions
-            sessions = newSessions
-            secondsLeft = if (isBreak) customBreak else customFocus
-            saveTimer(secondsLeft, false, 0L, isBreak, newSessions)
+        if (savedRunning && savedEnd > 0L &&
+        savedEnd <= System.currentTimeMillis()
+        ) {
+            val completeIntent = Intent(
+                context,
+                TimerReceiver::class.java
+            ).apply {
+                action = "TIMER_COMPLETE"
+            }
+
+            context.sendBroadcast(completeIntent)
         }
 
         timerReady = true
