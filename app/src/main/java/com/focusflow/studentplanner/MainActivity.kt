@@ -704,6 +704,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         secondsLeft = if (isBreak)
                                           customBreak else customFocus
 
+                                        cancelTimerAlarm()
+
                                         saveTimer(
                                             secondsLeft,
                                             false,
