@@ -254,6 +254,32 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
         }
     }
+    fun scheduleTimerAlarm(endTime: Long) {
+    val intent = Intent(context, TimerReceiver::class.java).apply {
+        action = "TIMER_COMPLETE"
+    }
+
+    val pendingIntent = PendingIntent.getBroadcast(
+        context,
+        5001,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or
+            PendingIntent.FLAG_IMMUTABLE
+    )
+
+    if (
+        android.os.Build.VERSION.SDK_INT >= 31 &&
+        !alarmManager.canScheduleExactAlarms()
+    ) {
+        return
+    }
+
+    alarmManager.setExactAndAllowWhileIdle(
+        AlarmManager.RTC_WAKEUP,
+        endTime,
+        pendingIntent
+    )
+    }
 
     LaunchedEffect(Unit) {
         val saved = context.dataStore.data.first()
