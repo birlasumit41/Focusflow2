@@ -662,6 +662,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 secondsLeft * 1000L
 
                                             isRunning = true
+                                            
+                                            scheduleTimerAlarm(endTime)
 
                                             saveTimer(
                                                 secondsLeft,
