@@ -19,6 +19,10 @@ import kotlinx.coroutines.launch
 class TimerReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        android.util.Log.d(
+    "FocusFlowTimer",
+    "TimerReceiver triggered: ${intent.action}"
+)
         val pendingResult = goAsync()
 
         CoroutineScope(Dispatchers.IO).launch {
