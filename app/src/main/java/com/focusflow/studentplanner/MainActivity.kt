@@ -711,6 +711,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 enabled = timerReady && !isRunning,
                                 onClick = {
                                     isBreak = !isBreak
+                                    cancelTimerAlarm()
+                                    
                                     secondsLeft = if (isBreak)
                                        customBreak else customFocus
 
