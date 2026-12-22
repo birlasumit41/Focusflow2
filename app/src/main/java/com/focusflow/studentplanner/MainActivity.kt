@@ -213,6 +213,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var endTime by remember { mutableLongStateOf(0L) }
     var sessions by remember { mutableIntStateOf(0) }
     var timerReady by remember { mutableStateOf(false) }
+    var showCustomTimer by remember { mutableStateOf(false) }
+    var focusInput by remember { mutableStateOf("25") }
+    var breakInput by remember { mutableStateOf("5") }
 
     val completed = tasks.count { it.done }
     val progress = if (tasks.isEmpty()) 0f
