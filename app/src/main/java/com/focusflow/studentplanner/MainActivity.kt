@@ -176,6 +176,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
+    android.util.Log.d(
+    "FocusFlow",
+    "Reminder scheduled for: $timeInMillis"
+    )
 
     alarmManager.setExactAndAllowWhileIdle(
         AlarmManager.RTC_WAKEUP,
