@@ -33,19 +33,19 @@ import java.util.Calendar
 import android.net.Uri
 import android.provider.Settings
 
-private val Context.dataStore by preferencesDataStore(name = "focusflow_tasks")
+val Context.dataStore by preferencesDataStore(name = "focusflow_tasks")
 
-private val TASKS_KEY = stringPreferencesKey("saved_tasks")
-private val TIMER_END = longPreferencesKey("timer_end")
-private val TIMER_REMAINING = longPreferencesKey("timer_remaining")
-private val TIMER_BREAK = booleanPreferencesKey("timer_break")
-private val TIMER_RUNNING = booleanPreferencesKey("timer_running")
-private val TIMER_SESSIONS = intPreferencesKey("timer_sessions")
-private val CUSTOM_FOCUS = longPreferencesKey("custom_focus")
-private val CUSTOM_BREAK = longPreferencesKey("custom_break")
+val TASKS_KEY = stringPreferencesKey("saved_tasks")
+val TIMER_END = longPreferencesKey("timer_end")
+val TIMER_REMAINING = longPreferencesKey("timer_remaining")
+val TIMER_BREAK = booleanPreferencesKey("timer_break")
+val TIMER_RUNNING = booleanPreferencesKey("timer_running")
+val TIMER_SESSIONS = intPreferencesKey("timer_sessions")
+val CUSTOM_FOCUS = longPreferencesKey("custom_focus")
+val CUSTOM_BREAK = longPreferencesKey("custom_break")
 
-private const val FOCUS_SECONDS = 25 * 60L
-private const val BREAK_SECONDS = 5 * 60L
+const val FOCUS_SECONDS = 25 * 60L
+const val BREAK_SECONDS = 5 * 60L
 
 private val AppBg = Color(0xFF090B18)
 private val AppCard = Color(0xFF171A30)
