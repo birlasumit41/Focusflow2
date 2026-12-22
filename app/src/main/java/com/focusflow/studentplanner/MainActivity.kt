@@ -280,6 +280,22 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         pendingIntent
     )
     }
+    
+    fun cancelTimerAlarm() {
+    val intent = Intent(context, TimerReceiver::class.java).apply {
+        action = "TIMER_COMPLETE"
+    }
+
+    val pendingIntent = PendingIntent.getBroadcast(
+        context,
+        5001,
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or
+            PendingIntent.FLAG_IMMUTABLE
+    )
+
+    alarmManager.cancel(pendingIntent)
+    }
 
     LaunchedEffect(Unit) {
         val saved = context.dataStore.data.first()
