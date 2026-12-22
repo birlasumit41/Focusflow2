@@ -696,6 +696,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         }
                     }
                 }
+                TextButton(
+                   enabled = timerReady && !isRunning,
+                   onClick = {
+                      focusInput = (customFocus / 60L).toString()
+                      breakInput = (customBreak / 60L).toString()
+                       showCustomTimer = true
+    }
+) {
+    Text("⚙ Customize Timer", color = AppPurple)
+                }
 
                 item {
                     Text(
