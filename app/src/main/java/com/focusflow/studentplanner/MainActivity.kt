@@ -397,6 +397,85 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         }
     )
             }
+            if (showCustomTimer) {
+    AlertDialog(
+        onDismissRequest = { showCustomTimer = false },
+        title = { Text("Customize Timer") },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = focusInput,
+                    onValueChange = { focusInput = it },
+                    label = { Text("Focus time (minutes)") },
+                    singleLine = true
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                OutlinedTextField(
+                    value = breakInput,
+                    onValueChange = { breakInput = it },
+                    label = { Text("Break time (minutes)") },
+                    singleLine = true
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    val focus = focusInput.toLongOrNull()
+                    val breakTime = breakInput.toLongOrNull()
+
+                    if (
+                        focus != null &&
+                        breakTime != null &&
+                        focus in 1..180 &&
+                        breakTime in 1..60
+                    ) {
+                        scope.launch {
+                            context.dataStore.edit {
+                                it[CUSTOM_FOCUS] = focus * 60L
+                                it[CUSTOM_BREAK] = breakTime * 60L
+                            }
+                        }
+
+                        if (!isRunning) {
+                            secondsLeft = if (isBreak)
+                                breakTime * 60L
+                            else
+                                focus * 60L
+
+                            saveTimer(
+                                secondsLeft,
+                                false,
+                                0L,
+                                isBreak,
+                                sessions
+                            )
+                        }
+
+                        showCustomTimer = false
+                    } else {
+                        android.widget.Toast.makeText(
+                            context,
+                            "Enter valid time",
+                            android.widget.Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            ) {
+                Text("Save")
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = { showCustomTimer = false }
+            ) {
+                Text("Cancel")
+            }
+        }
+    )
+            }
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
