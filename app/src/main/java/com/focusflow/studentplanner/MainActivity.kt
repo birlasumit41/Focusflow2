@@ -342,7 +342,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 if (remaining <= 0L) {
                    isRunning = false
                    endTime = 0L
-                   cancelTimerAlarm()
                    break
                 }
 
