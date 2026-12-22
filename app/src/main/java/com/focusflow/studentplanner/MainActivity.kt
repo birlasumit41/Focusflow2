@@ -340,22 +340,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 secondsLeft = remaining
 
                 if (remaining <= 0L) {
-                    isRunning = false
-
-                    val newSessions =
-                        if (!isBreak) sessions + 1 else sessions
-
-                    sessions = newSessions
-                    secondsLeft = if (isBreak) customBreak else customFocus
-
-                    saveTimer(
-                        secondsLeft,
-                        false,
-                        0L,
-                        isBreak,
-                        newSessions
-                    )
-                    break
+                   isRunning = false
+                   endTime = 0L
+                   cancelTimerAlarm()
+                   break
                 }
 
                 delay(250)
