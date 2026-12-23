@@ -1292,6 +1292,35 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 colors = CardDefaults.cardColors(containerColor = AppCard)
                             ) {
                                 Column(Modifier.padding(18.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text("Task completion", fontWeight = FontWeight.Bold)
+                                        Text("${(progress * 100).toInt()}%", color = AppPurple, fontWeight = FontWeight.Bold)
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                    LinearProgressIndicator(
+                                        progress = { progress },
+                                        modifier = Modifier.fillMaxWidth().height(8.dp),
+                                        color = AppPurple,
+                                        trackColor = Color(0xFF34304A)
+                                    )
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(
+                                        if (tasks.isEmpty()) "Add your first task to start tracking progress."
+                                        else "$completed of ${tasks.size} tasks completed",
+                                        color = AppMuted,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                            }
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(18.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Column(Modifier.padding(18.dp)) {
                                     Text("About FocusFlow", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                     Spacer(Modifier.height(8.dp))
                                     Text("A productivity space to organize work, study, personal goals and focused time.", color = AppMuted)
