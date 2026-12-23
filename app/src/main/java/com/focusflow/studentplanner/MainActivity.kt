@@ -340,6 +340,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var editPriority by remember { mutableStateOf("Medium") }
     var taskPendingDelete by remember { mutableStateOf<FocusTask?>(null) }
     var showClearCompletedConfirm by remember { mutableStateOf(false) }
+    var showAssistant by remember { mutableStateOf(false) }
 
     var isBreak by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(false) }
@@ -582,6 +583,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             )
                         }
                     },
+                    actions = {
+                        IconButton(onClick = { showAssistant = true }) {
+                            Text("✦", fontSize = 22.sp, color = AppPurple)
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = AppBg,
                         titleContentColor = Color.White
@@ -589,6 +595,49 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 )
             }
         ) { padding ->
+            if (showAssistant) {
+                AlertDialog(
+                    onDismissRequest = { showAssistant = false },
+                    title = {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("✦ FocusFlow AI")
+                            Text("YOUR STUDY COMPANION", color = AppPurple, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        }
+                    },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(
+                                "A smarter way to plan, learn and stay focused.",
+                                color = Color.White,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                "The assistant interface is ready for its next phase. Live AI answers need a secure backend connection; your API key will never be stored inside the app.",
+                                color = AppMuted,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Card(
+                                colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40)),
+                                shape = RoundedCornerShape(14.dp)
+                            ) {
+                                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text("COMING TO YOUR ASSISTANT", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+                                    Text("• Explain difficult study topics", color = Color.White, style = MaterialTheme.typography.bodySmall)
+                                    Text("• Build a realistic daily study plan", color = Color.White, style = MaterialTheme.typography.bodySmall)
+                                    Text("• Generate chapter-wise practice quizzes", color = Color.White, style = MaterialTheme.typography.bodySmall)
+                                    Text("• Review your focus and task progress", color = Color.White, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                            Text("Preview · Secure AI connection required", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { showAssistant = false }) { Text("Got it") }
+                    },
+                    containerColor = AppCard,
+                    titleContentColor = Color.White
+                )
+            }
             if (showCustomTimer) {
     AlertDialog(
         onDismissRequest = { showCustomTimer = false },
