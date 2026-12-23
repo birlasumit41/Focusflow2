@@ -32,6 +32,7 @@ import android.app.TimePickerDialog
 import java.util.Calendar
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.ui.unit.sp
 
 enum class AppTab(
     val title: String,
@@ -393,8 +394,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             containerColor = AppBg,
             bottomBar = {
     NavigationBar(
-        containerColor = AppCard
-    ) {
+    containerColor = AppCard,
+    modifier = Modifier.height(76.dp)
+) {
         AppTab.values().forEach { tab ->
             NavigationBarItem(
                 selected = selectedTab == tab,
@@ -410,6 +412,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppTab.CALENDAR -> "▦"
                             AppTab.PROFILE -> "●"
                         }
+                        fontSize = 24.sp
                     )
                 },
                 label = {
