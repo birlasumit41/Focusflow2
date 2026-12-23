@@ -945,6 +945,67 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
 
                 item {
+                    val overdueCount = tasks.count {
+                        !it.done && it.reminderAt != null && it.reminderAt < System.currentTimeMillis()
+                    }
+                    val nextReminder = tasks
+                        .filter { !it.done && it.reminderAt != null && it.reminderAt >= System.currentTimeMillis() }
+                        .minByOrNull { it.reminderAt ?: Long.MAX_VALUE }
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(20.dp),
+                        colors = CardDefaults.cardColors(containerColor = AppCard)
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text("REMINDER CHECK", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(
+                                        when {
+                                            overdueCount > 0 -> "$overdueCount overdue reminder(s)"
+                                            nextReminder != null -> "Your next reminder is coming up"
+                                            else -> "No upcoming reminders"
+                                        },
+                                        fontWeight = FontWeight.SemiBold,
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text(
+                                        when {
+                                            overdueCount > 0 -> "Review overdue tasks and update their schedule."
+                                            nextReminder != null -> nextReminder.title + " • " + formatTaskReminder(nextReminder.reminderAt!!).removePrefix("Reminder • ")
+                                            else -> "Add reminders to important tasks so nothing slips."
+                                        },
+                                        color = AppMuted,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                                Text(
+                                    if (overdueCount > 0) "!" else if (nextReminder != null) "◷" else "✓",
+                                    color = if (overdueCount > 0) Color(0xFFFFC66D) else Color(0xFF75D6B0),
+                                    fontSize = 28.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            TextButton(
+                                onClick = {
+                                    taskFilter = "Reminders"
+                                    selectedTab = AppTab.TASKS
+                                },
+                                modifier = Modifier.align(Alignment.End)
+                            ) {
+                                Text("View reminders →", color = AppPurple, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+                item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(22.dp),
