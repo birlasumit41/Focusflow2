@@ -711,6 +711,37 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
 
                 item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(22.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1D2038))
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier.size(54.dp),
+                                shape = RoundedCornerShape(16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("◷", color = Color(0xFFC4A7FF), fontSize = 32.sp)
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text("FOCUS SNAPSHOT", color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
+                                Spacer(Modifier.height(4.dp))
+                                Text("$sessions sessions completed", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                Text("Your next session: ${customFocus / 60L} min", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                            }
+                            TextButton(onClick = { selectedTab = AppTab.FOCUS }) {
+                                Text("Open", color = AppPurple, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+
+                item {
                     Text(
                         "Add a new task",
                         style = MaterialTheme.typography.titleLarge,
