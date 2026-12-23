@@ -444,6 +444,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 )
             }
         ) { padding ->
+            if (selectedTab == AppTab.HOME) {
             if (editingTask != null) {
     AlertDialog(
         onDismissRequest = { editingTask = null },
@@ -990,6 +991,70 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         "Stay consistent. Keep growing.",
                         color = AppMuted
                     )
+                }
+            }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text(selectedTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    when (selectedTab) {
+                        AppTab.HOME -> Unit
+                        AppTab.TASKS -> {
+                            Text("Your tasks", color = AppMuted)
+                            Text("Tasks are currently managed from the Home screen.")
+                            Text("Total: " + tasks.size + "  •  Completed: " + completed, color = AppMuted)
+                            tasks.forEach { task ->
+                                Card(colors = CardDefaults.cardColors(containerColor = AppCard), modifier = Modifier.fillMaxWidth()) {
+                                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
+                                        Text(task.title, modifier = Modifier.weight(1f))
+                                        TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) { Text("Delete") }
+                                    }
+                                }
+                            }
+                        }
+                        AppTab.FOCUS -> {
+                            Text(if (isBreak) "BREAK TIME" else "FOCUS SESSION", color = AppPurple)
+                            Text("%02d:%02d".format(secondsLeft / 60, secondsLeft % 60), style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
+                            Text("Sessions completed: " + sessions, color = AppMuted)
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Button(enabled = timerReady, onClick = {
+                                    if (isRunning) {
+                                        val remaining = ((endTime - System.currentTimeMillis() + 999) / 1000).coerceAtLeast(0L)
+                                        secondsLeft = remaining; isRunning = false; endTime = 0L; cancelTimerAlarm()
+                                        saveTimer(remaining, false, 0L, isBreak, sessions)
+                                    } else if (secondsLeft > 0L) {
+                                        endTime = System.currentTimeMillis() + secondsLeft * 1000L; isRunning = true
+                                        scheduleTimerAlarm(endTime); saveTimer(secondsLeft, true, endTime, isBreak, sessions)
+                                    }
+                                }) { Text(if (isRunning) "Pause" else "Start") }
+                                OutlinedButton(enabled = timerReady, onClick = {
+                                    isRunning = false; endTime = 0L; secondsLeft = if (isBreak) customBreak else customFocus
+                                    cancelTimerAlarm(); saveTimer(secondsLeft, false, 0L, isBreak, sessions)
+                                }) { Text("Reset") }
+                            }
+                            TextButton(enabled = timerReady && !isRunning, onClick = {
+                                isBreak = !isBreak; secondsLeft = if (isBreak) customBreak else customFocus
+                                saveTimer(secondsLeft, false, 0L, isBreak, sessions)
+                            }) { Text(if (isBreak) "Switch to Focus" else "Switch to Break") }
+                            TextButton(enabled = timerReady && !isRunning, onClick = {
+                                focusInput = (customFocus / 60L).toString(); breakInput = (customBreak / 60L).toString(); showCustomTimer = true
+                            }) { Text("Customize Timer") }
+                        }
+                        AppTab.CALENDAR -> {
+                            Text("Calendar planning", color = AppMuted)
+                            Text("Use the reminder option on a task to schedule it for a date and time.")
+                        }
+                        AppTab.PROFILE -> {
+                            Text("Your productivity overview", color = AppMuted)
+                            StatCard("TOTAL TASKS", tasks.size.toString(), AppCard, Modifier.fillMaxWidth())
+                            StatCard("COMPLETED", completed.toString(), AppCard, Modifier.fillMaxWidth())
+                            StatCard("FOCUS SESSIONS", sessions.toString(), AppCard, Modifier.fillMaxWidth())
+                            Text("FocusFlow Student Planner  •  Version 1.0", color = AppMuted)
+                        }
+                    }
                 }
             }
         }
