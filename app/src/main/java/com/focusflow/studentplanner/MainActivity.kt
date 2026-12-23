@@ -1002,15 +1002,74 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     when (selectedTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
-                            Text("Your tasks", color = AppMuted)
-                            Text("Tasks are currently managed from the Home screen.")
-                            Text("Total: " + tasks.size + "  •  Completed: " + completed, color = AppMuted)
-                            tasks.forEach { task ->
-                                Card(colors = CardDefaults.cardColors(containerColor = AppCard), modifier = Modifier.fillMaxWidth()) {
-                                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                        Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
-                                        Text(task.title, modifier = Modifier.weight(1f))
-                                        TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) { Text("Delete") }
+                            Text("Add and manage your tasks", color = AppMuted)
+                            OutlinedTextField(
+                                value = taskName,
+                                onValueChange = { taskName = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = { Text("What do you need to do?") },
+                                singleLine = true
+                            )
+                            Text("Priority", color = AppMuted)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf("Low", "Medium", "High").forEach { level ->
+                                    FilterChip(
+                                        selected = priority == level,
+                                        onClick = { priority = level },
+                                        label = { Text(level) }
+                                    )
+                                }
+                            }
+                            Button(
+                                onClick = {
+                                    if (taskName.isNotBlank()) {
+                                        saveTasks(tasks + FocusTask(
+                                            id = System.currentTimeMillis(),
+                                            title = taskName.trim(),
+                                            priority = priority,
+                                            done = false
+                                        ))
+                                        taskName = ""
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                enabled = taskName.isNotBlank()
+                            ) {
+                                Text("＋  Add Task")
+                            }
+                            Text(
+                                "Total: ${tasks.size}  •  Completed: $completed  •  Pending: ${tasks.size - completed}",
+                                color = AppMuted
+                            )
+                            if (tasks.isEmpty()) {
+                                Text("No tasks yet. Add your first task!", color = AppMuted)
+                            } else {
+                                tasks.forEach { task ->
+                                    Card(
+                                        colors = CardDefaults.cardColors(containerColor = AppCard),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Row(
+                                            Modifier.padding(12.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Checkbox(
+                                                checked = task.done,
+                                                onCheckedChange = { updateTask(task.copy(done = it)) }
+                                            )
+                                            Column(Modifier.weight(1f)) {
+                                                Text(
+                                                    task.title,
+                                                    color = if (task.done) AppMuted else Color.White
+                                                )
+                                                Text(task.priority + " priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                            }
+                                            TextButton(
+                                                onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }
+                                            ) {
+                                                Text("Delete")
+                                            }
+                                        }
                                     }
                                 }
                             }
