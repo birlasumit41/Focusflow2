@@ -1702,6 +1702,34 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     ) {
                                         Text(if (isBreak) "Switch to Focus" else "Switch to Break")
                                     }
+                                    if (!isBreak) {
+                                        Spacer(Modifier.height(8.dp))
+                                        Text("QUICK FOCUS PRESETS", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                        ) {
+                                            listOf(25L, 50L, 90L).forEach { minutes ->
+                                                FilterChip(
+                                                    selected = customFocus == minutes * 60L,
+                                                    onClick = {
+                                                        if (timerReady && !isRunning) {
+                                                            val duration = minutes * 60L
+                                                            scope.launch {
+                                                                context.dataStore.edit { it[CUSTOM_FOCUS] = duration }
+                                                            }
+                                                            secondsLeft = duration
+                                                            endTime = 0L
+                                                            saveTimer(duration, false, 0L, false, sessions)
+                                                        }
+                                                    },
+                                                    enabled = timerReady && !isRunning,
+                                                    label = { Text("${minutes} min") },
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                            }
+                                        }
+                                    }
                                     OutlinedButton(
                                         enabled = timerReady && !isRunning,
                                         modifier = Modifier.fillMaxWidth(),
