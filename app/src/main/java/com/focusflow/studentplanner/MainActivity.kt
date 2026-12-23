@@ -1038,7 +1038,21 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         ) { Text("＋  Add Task", fontWeight = FontWeight.Bold) }
                                     }
                                 }
-                                Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column {
+                                        Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                        Text("${tasks.size - completed} pending • $completed completed", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                    }
+                                    if (completed > 0) {
+                                        TextButton(onClick = { saveTasks(tasks.filterNot { it.done }) }) {
+                                            Text("Clear completed", color = Color(0xFFFF9292), fontSize = 11.sp)
+                                        }
+                                    }
+                                }
                                 if (tasks.isEmpty()) {
                                     Text("Nothing on your list yet. Add your first task above.", color = AppMuted)
                                 } else {
