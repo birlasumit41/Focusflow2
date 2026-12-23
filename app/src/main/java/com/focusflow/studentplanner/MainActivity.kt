@@ -1728,7 +1728,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 set(Calendar.MILLISECOND, 0)
                             }
                             val selectedDayStart = selectedDay.timeInMillis
-                            val selectedDayEnd = selectedDayStart + 24L * 60L * 60L * 1000L
+                            val selectedDayEnd = (selectedDay.clone() as Calendar).apply {
+                                add(Calendar.DAY_OF_MONTH, 1)
+                            }.timeInMillis
                             val selectedDateTasks = tasks.filter { task ->
                                 val reminder = task.reminderAt
                                 reminder != null && reminder >= selectedDayStart && reminder < selectedDayEnd
