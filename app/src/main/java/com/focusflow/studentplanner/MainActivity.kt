@@ -571,6 +571,54 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         )
     ) {
         Scaffold(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { translationX = swipeOffset.value + swipeDragOffset }
+                .pointerInput(selectedTab) {
+                    var dragAmount = 0f
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { _, amount ->
+                            dragAmount += amount
+                            swipeDragOffset = (dragAmount * 0.32f).coerceIn(-76f, 76f)
+                        },
+                        onDragEnd = {
+                            val tabs = AppTab.values()
+                            val current = tabs.indexOf(selectedTab)
+                            val target = when {
+                                dragAmount < -72f && current < tabs.lastIndex -> tabs[current + 1]
+                                dragAmount > 72f && current > 0 -> tabs[current - 1]
+                                else -> null
+                            }
+                            val direction = if (dragAmount < 0f) -1f else 1f
+                            val draggedOffset = swipeDragOffset
+                            val pageWidth = size.width.toFloat()
+                            dragAmount = 0f
+                            swipeDragOffset = 0f
+                            scope.launch {
+                                swipeOffset.snapTo(draggedOffset)
+                                if (target != null) {
+                                    swipeOffset.animateTo(
+                                        direction * pageWidth,
+                                        animationSpec = tween(durationMillis = 150)
+                                    )
+                                    selectedTab = target
+                                    swipeOffset.snapTo(-direction * pageWidth)
+                                }
+                                swipeOffset.animateTo(
+                                    0f,
+                                    animationSpec = tween(durationMillis = 220)
+                                )
+                            }
+                        },
+                        onDragCancel = {
+                            dragAmount = 0f
+                            swipeDragOffset = 0f
+                            scope.launch {
+                                swipeOffset.animateTo(0f, animationSpec = tween(durationMillis = 180))
+                            }
+                        }
+                    )
+                },
             containerColor = AppBg,
             bottomBar = {
     NavigationBar(
@@ -895,52 +943,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     .fillMaxSize()
                     .padding(padding)
                     .padding(horizontal = 18.dp)
-                    .graphicsLayer { translationX = swipeOffset.value + swipeDragOffset }
-                    .pointerInput(selectedTab) {
-                        var dragAmount = 0f
-                        detectHorizontalDragGestures(
-                            onHorizontalDrag = { _, amount ->
-                                dragAmount += amount
-                                swipeDragOffset = (dragAmount * 0.32f).coerceIn(-76f, 76f)
-                            },
-                            onDragEnd = {
-                                val tabs = AppTab.values()
-                                val current = tabs.indexOf(selectedTab)
-                                val target = when {
-                                    dragAmount < -72f && current < tabs.lastIndex -> tabs[current + 1]
-                                    dragAmount > 72f && current > 0 -> tabs[current - 1]
-                                    else -> null
-                                }
-                                val direction = if (dragAmount < 0f) -1f else 1f
-                                val draggedOffset = swipeDragOffset
-                                val pageWidth = size.width.toFloat()
-                                dragAmount = 0f
-                                swipeDragOffset = 0f
-                                scope.launch {
-                                    swipeOffset.snapTo(draggedOffset)
-                                    if (target != null) {
-                                        swipeOffset.animateTo(
-                                            direction * pageWidth,
-                                            animationSpec = tween(durationMillis = 150)
-                                        )
-                                        selectedTab = target
-                                        swipeOffset.snapTo(-direction * pageWidth)
-                                    }
-                                    swipeOffset.animateTo(
-                                        0f,
-                                        animationSpec = tween(durationMillis = 220)
-                                    )
-                                }
-                            },
-                            onDragCancel = {
-                                dragAmount = 0f
-                                swipeDragOffset = 0f
-                                scope.launch {
-                                    swipeOffset.animateTo(0f, animationSpec = tween(durationMillis = 180))
-                                }
-                            }
-                        )
-                    },
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 item {
