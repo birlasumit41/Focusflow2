@@ -485,7 +485,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 OutlinedTextField(
                     value = focusInput,
                     onValueChange = { focusInput = it },
-                    label = { Text("Focus time (minutes)") },
+                    label = { Text("Focus time (minutes, max 300)") },
                     singleLine = true
                 )
 
@@ -508,7 +508,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     if (
                         focus != null &&
                         breakTime != null &&
-                        focus in 1..180 &&
+                        focus in 1..300 &&
                         breakTime in 1..60
                     ) {
                         scope.launch {
