@@ -72,7 +72,8 @@ data class FocusTask(
     val id: Long,
     val title: String,
     val priority: String,
-    val done: Boolean
+    val done: Boolean,
+    val reminderAt: Long? = null
 )
 
 private fun decodeTasks(value: String?): List<FocusTask> {
@@ -84,7 +85,8 @@ private fun decodeTasks(value: String?): List<FocusTask> {
                 id = obj.optLong("id"),
                 title = obj.optString("title"),
                 priority = obj.optString("priority", "Medium"),
-                done = obj.optBoolean("done")
+                done = obj.optBoolean("done"),
+                reminderAt = obj.optLong("reminderAt").takeIf { it > 0L }
             )
         }
     } catch (e: Exception) {
@@ -101,6 +103,7 @@ private fun encodeTasks(tasks: List<FocusTask>): String {
                 put("title", task.title)
                 put("priority", task.priority)
                 put("done", task.done)
+                put("reminderAt", task.reminderAt ?: 0L)
             }
         )
     }
