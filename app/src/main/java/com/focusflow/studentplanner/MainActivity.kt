@@ -646,9 +646,36 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text("Ask for topic explanations, daily study plans or chapter-wise quizzes. Secure AI connection is not configured yet.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    if (assistantMessages.isEmpty()) "QUICK START" else "YOUR CHAT",
+                                    color = AppPurple,
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                                if (assistantMessages.isNotEmpty()) {
+                                    TextButton(
+                                        onClick = {
+                                            assistantMessages.clear()
+                                            assistantDraft = ""
+                                        },
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                                    ) { Text("Clear chat") }
+                                }
+                            }
                             if (assistantMessages.isEmpty()) {
-                                Text("TRY ASKING", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
-                                listOf("Explain a difficult topic", "Make a study plan for today", "Create 5 chapter MCQs").forEach { suggestion ->
+                                listOf(
+                                    "Explain a difficult topic",
+                                    "Make a study plan for today",
+                                    "Create 5 chapter MCQs",
+                                    "Help me prioritize my tasks",
+                                    "Suggest a 5-minute break",
+                                    "Give me focus tips"
+                                ).forEach { suggestion ->
                                     OutlinedButton(
                                         onClick = { assistantDraft = suggestion },
                                         modifier = Modifier.fillMaxWidth()
