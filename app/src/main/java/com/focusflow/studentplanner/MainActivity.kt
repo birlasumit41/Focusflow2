@@ -350,6 +350,28 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var isTaskSearchActive by remember { mutableStateOf(false) }
 
     // Keep the task search panel scoped to the Tasks tab.
+    var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
+    var reminderTime by remember { mutableLongStateOf(0L) }
+    var editingTask by remember { mutableStateOf<FocusTask?>(null) }
+    var editTaskName by remember { mutableStateOf("") }
+    var editPriority by remember { mutableStateOf("Medium") }
+    var taskPendingDelete by remember { mutableStateOf<FocusTask?>(null) }
+    var showClearCompletedConfirm by remember { mutableStateOf(false) }
+    var showAssistant by remember { mutableStateOf(false) }
+    var calendarDateMillis by remember { mutableLongStateOf(Calendar.getInstance().timeInMillis) }
+    var assistantDraft by remember { mutableStateOf("") }
+    val assistantMessages = remember { mutableStateListOf<Pair<Boolean, String>>() }
+
+    var isBreak by remember { mutableStateOf(false) }
+    var isRunning by remember { mutableStateOf(false) }
+    var secondsLeft by remember { mutableLongStateOf(FOCUS_SECONDS) }
+    var endTime by remember { mutableLongStateOf(0L) }
+    var sessions by remember { mutableIntStateOf(0) }
+    var timerReady by remember { mutableStateOf(false) }
+    var showCustomTimer by remember { mutableStateOf(false) }
+    var focusInput by remember { mutableStateOf("25") }
+    var breakInput by remember { mutableStateOf("5") }
+
     LaunchedEffect(
         selectedTab,
         showAssistant,
@@ -373,27 +395,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             taskFilter = "All"
         }
     }
-    var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
-    var reminderTime by remember { mutableLongStateOf(0L) }
-    var editingTask by remember { mutableStateOf<FocusTask?>(null) }
-    var editTaskName by remember { mutableStateOf("") }
-    var editPriority by remember { mutableStateOf("Medium") }
-    var taskPendingDelete by remember { mutableStateOf<FocusTask?>(null) }
-    var showClearCompletedConfirm by remember { mutableStateOf(false) }
-    var showAssistant by remember { mutableStateOf(false) }
-    var calendarDateMillis by remember { mutableLongStateOf(Calendar.getInstance().timeInMillis) }
-    var assistantDraft by remember { mutableStateOf("") }
-    val assistantMessages = remember { mutableStateListOf<Pair<Boolean, String>>() }
-
-    var isBreak by remember { mutableStateOf(false) }
-    var isRunning by remember { mutableStateOf(false) }
-    var secondsLeft by remember { mutableLongStateOf(FOCUS_SECONDS) }
-    var endTime by remember { mutableLongStateOf(0L) }
-    var sessions by remember { mutableIntStateOf(0) }
-    var timerReady by remember { mutableStateOf(false) }
-    var showCustomTimer by remember { mutableStateOf(false) }
-    var focusInput by remember { mutableStateOf("25") }
-    var breakInput by remember { mutableStateOf("5") }
 
     val completed = remember(tasks) { tasks.count { it.done } }
     val trimmedTaskSearch = taskSearch.trim()
