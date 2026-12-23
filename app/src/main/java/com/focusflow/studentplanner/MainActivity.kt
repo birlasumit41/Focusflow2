@@ -1789,7 +1789,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             val selectedDateTasks = tasks.filter { task ->
                                 val reminder = task.reminderAt
                                 reminder != null && reminder >= selectedDayStart && reminder < selectedDayEnd
-                            }
+                            }.sortedBy { it.reminderAt }
                             val dateLabel = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", java.util.Locale.getDefault()).format(selectedDay.time)
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
