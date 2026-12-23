@@ -1255,7 +1255,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Text(task.title, fontWeight = FontWeight.SemiBold)
                                                 Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                             }
-                                            Text("○", color = AppPurple, fontSize = 22.sp)
+                                            Checkbox(
+                                                checked = task.done,
+                                                onCheckedChange = { updateTask(task.copy(done = it)) }
+                                            )
                                         }
                                     }
                                 }
