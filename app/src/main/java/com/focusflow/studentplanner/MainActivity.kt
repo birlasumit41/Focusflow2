@@ -632,7 +632,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 letterSpacing = 0.2.sp
                             )
                             Text(
-                                when (pageTab) {
+                                when (selectedTab) {
                                     AppTab.HOME -> "Your day, organized"
                                     AppTab.TASKS -> "Turn plans into progress"
                                     AppTab.FOCUS -> "Protect your focus time"
@@ -1343,9 +1343,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     if (pageTab != AppTab.TASKS) {
-                        Text(selectedTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text(pageTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     }
-                    when (selectedTab) {
+                    when (pageTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
                             if (taskPendingDelete != null) {
@@ -2172,6 +2172,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         }
                     }
                 }
+            }
             }
         }
     }
