@@ -1082,7 +1082,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 } else {
                                     visibleTasks.forEach { task ->
                                         Card(
-                                            colors = CardDefaults.cardColors(containerColor = AppCard),
+                                            colors = CardDefaults.cardColors(
+                                                containerColor = if (task.done) Color(0xFF202A35) else AppCard
+                                            ),
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(18.dp)
                                         ) {
@@ -1097,8 +1099,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
                                                     Text(
-                                                        "● ${task.priority} priority",
-                                                        color = when (task.priority) {
+                                                        if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
+                                                        color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
                                                             "High" -> Color(0xFFFF8585)
                                                             "Medium" -> Color(0xFFFFC66D)
                                                             else -> Color(0xFF75D6B0)
@@ -1258,7 +1260,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 } else {
                                     visibleTasks.forEach { task ->
                                         Card(
-                                            colors = CardDefaults.cardColors(containerColor = AppCard),
+                                            colors = CardDefaults.cardColors(
+                                                containerColor = if (task.done) Color(0xFF202A35) else AppCard
+                                            ),
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(18.dp)
                                         ) {
@@ -1270,8 +1274,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
                                                     Text(
-                                                        "● ${task.priority} priority",
-                                                        color = when (task.priority) {
+                                                        if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
+                                                        color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
                                                             "High" -> Color(0xFFFF8585)
                                                             "Medium" -> Color(0xFFFFC66D)
                                                             else -> Color(0xFF75D6B0)
@@ -1496,8 +1500,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             Column(Modifier.weight(1f)) {
                                                 Text(task.title, fontWeight = FontWeight.SemiBold)
                                                 Text(
-                                                        "● ${task.priority} priority",
-                                                        color = when (task.priority) {
+                                                        if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
+                                                        color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
                                                             "High" -> Color(0xFFFF8585)
                                                             "Medium" -> Color(0xFFFFC66D)
                                                             else -> Color(0xFF75D6B0)
