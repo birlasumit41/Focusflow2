@@ -22,10 +22,10 @@ class TimerReceiver : BroadcastReceiver() {
         android.util.Log.d(
     "FocusFlowTimer",
     "TimerReceiver triggered: ${intent.action}"
-            android.util.Log.d(
+)
+        android.util.Log.d(
     "FocusFlowTimer",
     "Background timer receiver is running"
-)
 )
         val pendingResult = goAsync()
 
