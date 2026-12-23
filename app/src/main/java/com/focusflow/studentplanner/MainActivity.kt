@@ -608,12 +608,21 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 item {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Your productivity",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.ExtraBold
+                        "MAKE TODAY COUNT ✦",
+                        color = AppPurple,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.5.sp,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Spacer(Modifier.height(5.dp))
+                    Text(
+                        "Your day,\nyour momentum.",
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        lineHeight = 36.sp
                     )
                     Text(
-                        "Plan with purpose. Make today count.",
+                        "A little progress every day adds up.",
                         color = AppMuted,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -621,39 +630,50 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                 item {
                     Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = AppCard
-                        ),
-                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF29204B)),
+                        shape = RoundedCornerShape(28.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(Modifier.padding(22.dp)) {
-                            Text(
-                                "DAILY PROGRESS",
-                                color = AppPurple,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.sp
-                            )
-                            Spacer(Modifier.height(10.dp))
-                            Text(
-                                "$completed / ${tasks.size} tasks completed",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Spacer(Modifier.height(14.dp))
-                            LinearProgressIndicator(
-                                progress = { progress },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(9.dp),
-                                color = AppPurple,
-                                trackColor = Color(0xFF30314B)
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                "${(progress * 100).toInt()}% completed",
-                                color = AppMuted
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text("YOUR DAILY MOMENTUM", color = Color(0xFFD0BFFF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelMedium)
+                                    Spacer(Modifier.height(10.dp))
+                                    Text("$completed of ${tasks.size}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+                                    Text("tasks completed", color = Color(0xFFD0C9E5))
+                                }
+                                Box(
+                                    modifier = Modifier.size(76.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CircularProgressIndicator(
+                                        progress = { progress },
+                                        modifier = Modifier.fillMaxSize(),
+                                        strokeWidth = 8.dp,
+                                        color = Color(0xFFC4A7FF),
+                                        trackColor = Color(0xFF51436F)
+                                    )
+                                    Text("${(progress * 100).toInt()}%", fontWeight = FontWeight.Bold, color = Color.White)
+                                }
+                            }
+                            Spacer(Modifier.height(18.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Button(
+                                    onClick = { selectedTab = AppTab.TASKS },
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(14.dp)
+                                ) { Text("＋ Add task") }
+                                OutlinedButton(
+                                    onClick = { selectedTab = AppTab.FOCUS },
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                                ) { Text("◷ Focus now") }
+                            }
                         }
                     }
                 }
