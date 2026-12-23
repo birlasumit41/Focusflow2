@@ -1100,10 +1100,26 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     }
                                 }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    listOf("All", "Pending", "Completed", "High").forEach { filter ->
+                                        FilterChip(
+                                            selected = taskFilter == filter,
+                                            onClick = { taskFilter = filter },
+                                            label = { Text(filter, fontSize = 11.sp) },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                                Text("${visibleTasks.size} tasks shown", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                 if (tasks.isEmpty()) {
                                     Text("Nothing on your list yet. Add your first task above.", color = AppMuted)
+                                } else if (visibleTasks.isEmpty()) {
+                                    Text("No tasks in this filter. Try another one.", color = AppMuted)
                                 } else {
-                                    tasks.forEach { task ->
+                                    visibleTasks.forEach { task ->
                                         Card(
                                             colors = CardDefaults.cardColors(containerColor = AppCard),
                                             modifier = Modifier.fillMaxWidth(),
@@ -1117,6 +1133,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
                                                     Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                }
+                                                TextButton(onClick = {
+                                                    editingTask = task
+                                                    editTaskName = task.title
+                                                    editPriority = task.priority
+                                                }) {
+                                                    Text("Edit", color = AppPurple)
                                                 }
                                                 TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) {
                                                     Text("Delete", color = Color(0xFFFF9292))
