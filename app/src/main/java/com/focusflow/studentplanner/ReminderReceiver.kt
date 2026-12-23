@@ -27,13 +27,6 @@ class ReminderReceiver : BroadcastReceiver() {
 
         val title = intent.getStringExtra("task_title") ?: "Task Reminder"
         
-        android.util.Log.d("FocusFlow", "ReminderReceiver triggered!")
-android.widget.Toast.makeText(
-    context,
-    "Reminder Receiver Triggered!",
-    android.widget.Toast.LENGTH_LONG
-).show()
-
         val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(context, channelId)
         } else {
@@ -46,8 +39,6 @@ android.widget.Toast.makeText(
             .setAutoCancel(true)
             .build()
             
-            android.util.Log.d("FocusFlow", "Notification sent to manager")
-
         manager.notify(
             (System.currentTimeMillis() % Int.MAX_VALUE).toInt(),
             notification
