@@ -33,6 +33,17 @@ import java.util.Calendar
 import android.net.Uri
 import android.provider.Settings
 
+enum class AppTab(
+    val title: String,
+    val icon: String
+) {
+    HOME("Home", "home"),
+    TASKS("Tasks", "tasks"),
+    FOCUS("Focus", "timer"),
+    CALENDAR("Calendar", "calendar"),
+    PROFILE("Profile", "profile")
+}
+
 val Context.dataStore by preferencesDataStore(name = "focusflow_tasks")
 
 val TASKS_KEY = stringPreferencesKey("saved_tasks")
@@ -148,6 +159,11 @@ private fun StatCard(
 fun FocusFlowApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    
+    var selectedTab by remember {
+    mutableStateOf(AppTab.HOME)
+    }
+    
     val alarmManager = context.getSystemService(
     Context.ALARM_SERVICE
 ) as AlarmManager
