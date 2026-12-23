@@ -1294,6 +1294,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         if (isRunning) "Stay focused..." else "Session $sessions completed",
                                         color = AppMuted
                                     )
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        when {
+                                            isRunning -> "One step at a time. You've got this."
+                                            sessions == 0 -> "Your first completed session starts your momentum."
+                                            sessions < 4 -> "Nice start — keep building your focus habit."
+                                            sessions < 10 -> "Great consistency. You're building real momentum."
+                                            else -> "Amazing dedication. Keep protecting your focus time."
+                                        },
+                                        color = Color(0xFFC9B7F5),
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
                                     Spacer(Modifier.height(24.dp))
                                     LinearProgressIndicator(
                                         progress = {
