@@ -285,6 +285,7 @@ fun FocusFlowApp() {
     mutableStateOf(AppTab.HOME)
     }
     val swipeOffset = remember { Animatable(0f) }
+    var swipeDragOffset by remember { mutableFloatStateOf(0f) }
     
     val alarmManager = context.getSystemService(
     Context.ALARM_SERVICE
@@ -877,13 +878,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     .fillMaxSize()
                     .padding(padding)
                     .padding(horizontal = 18.dp)
-                    .graphicsLayer { translationX = swipeOffset.value }
+                    .graphicsLayer { translationX = swipeOffset.value + swipeDragOffset }
                     .pointerInput(selectedTab) {
                         var dragAmount = 0f
                         detectHorizontalDragGestures(
                             onHorizontalDrag = { _, amount ->
                                 dragAmount += amount
-                                swipeOffset.snapTo((dragAmount * 0.32f).coerceIn(-76f, 76f))
+                                swipeDragOffset = (dragAmount * 0.32f).coerceIn(-76f, 76f)
                             },
                             onDragEnd = {
                                 val tabs = AppTab.values()
@@ -894,15 +895,19 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     else -> null
                                 }
                                 val direction = if (dragAmount < 0f) -1f else 1f
+                                val draggedOffset = swipeDragOffset
+                                val pageWidth = size.width.toFloat()
                                 dragAmount = 0f
-                                launch {
+                                swipeDragOffset = 0f
+                                scope.launch {
+                                    swipeOffset.snapTo(draggedOffset)
                                     if (target != null) {
                                         swipeOffset.animateTo(
-                                            direction * size.width.toFloat(),
+                                            direction * pageWidth,
                                             animationSpec = tween(durationMillis = 150)
                                         )
                                         selectedTab = target
-                                        swipeOffset.snapTo(-direction * size.width.toFloat())
+                                        swipeOffset.snapTo(-direction * pageWidth)
                                     }
                                     swipeOffset.animateTo(
                                         0f,
@@ -912,7 +917,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             },
                             onDragCancel = {
                                 dragAmount = 0f
-                                launch {
+                                swipeDragOffset = 0f
+                                scope.launch {
                                     swipeOffset.animateTo(0f, animationSpec = tween(durationMillis = 180))
                                 }
                             }
