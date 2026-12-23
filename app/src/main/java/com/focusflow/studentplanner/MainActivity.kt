@@ -369,7 +369,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     val trimmedTaskSearch = taskSearch.trim()
     val visibleTasks = remember(tasks, trimmedTaskSearch, taskFilter) {
         tasks.filter { task ->
-            val matchesSearch = task.title.contains(trimmedTaskSearch, ignoreCase = true)
+            val matchesSearch = trimmedTaskSearch.isBlank() ||
+                task.title.contains(trimmedTaskSearch, ignoreCase = true) ||
+                task.priority.contains(trimmedTaskSearch, ignoreCase = true)
             val matchesFilter = when (taskFilter) {
                 "Pending" -> !task.done
                 "Completed" -> task.done
