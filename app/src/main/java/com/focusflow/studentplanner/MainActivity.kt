@@ -384,6 +384,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         if (tasks.isEmpty()) 0f else completed.toFloat() / tasks.size
     }
     val pendingTasks = remember(tasks) { tasks.filterNot { it.done } }
+    val homePreviewTasks = remember(tasks) {
+        tasks.sortedWith(compareBy<FocusTask> { it.done }.thenBy { priorityRank(it.priority) }).take(4)
+    }
 
     fun saveTasks(updated: List<FocusTask>) {
         scope.launch {
@@ -1101,7 +1104,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
-                            Text("Your top 4 tasks • priority sorted", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                            Text("Pending tasks first • priority sorted", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                         }
                         TextButton(onClick = { selectedTab = AppTab.TASKS }) {
                             Text("View all  →", color = AppPurple, fontWeight = FontWeight.Bold)
@@ -1117,7 +1120,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         )
                     }
                 } else {
-                    items(tasks.take(4), key = { it.id }) { task ->
+                    items(homePreviewTasks, key = { it.id }) { task ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(
