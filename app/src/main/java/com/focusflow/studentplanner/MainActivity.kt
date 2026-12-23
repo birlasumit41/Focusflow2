@@ -284,8 +284,17 @@ fun FocusFlowApp() {
     var selectedTab by remember {
     mutableStateOf(AppTab.HOME)
     }
-    val swipeOffset = remember { Animatable(0f) }
-    var swipeDragOffset by remember { mutableFloatStateOf(0f) }
+    val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { AppTab.values().size })
+    LaunchedEffect(selectedTab) {
+        val targetPage = AppTab.values().indexOf(selectedTab)
+        if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
+    }
+    LaunchedEffect(pagerState) {
+        kotlinx.coroutines.flow.snapshotFlow { pagerState.currentPage }.collect { page ->
+            val tab = AppTab.values().getOrNull(page)
+            if (tab != null && selectedTab != tab) selectedTab = tab
+        }
+    }
     
     val alarmManager = context.getSystemService(
     Context.ALARM_SERVICE
@@ -571,47 +580,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         )
     ) {
         Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer { translationX = swipeOffset.value + swipeDragOffset }
-                .pointerInput(selectedTab) {
-                    var dragAmount = 0f
-                    detectHorizontalDragGestures(
-                        onHorizontalDrag = { _, amount ->
-                            dragAmount += amount
-                            swipeDragOffset = (dragAmount * 0.48f).coerceIn(-112f, 112f)
-                        },
-                        onDragEnd = {
-                            val tabs = AppTab.values()
-                            val current = tabs.indexOf(selectedTab)
-                            val target = when {
-                                dragAmount < -72f && current < tabs.lastIndex -> tabs[current + 1]
-                                dragAmount > 72f && current > 0 -> tabs[current - 1]
-                                else -> null
-                            }
-                            val draggedOffset = swipeDragOffset
-                            dragAmount = 0f
-                            swipeDragOffset = 0f
-                            scope.launch {
-                                swipeOffset.snapTo(draggedOffset)
-                                if (target != null) {
-                                    selectedTab = target
-                                }
-                                swipeOffset.animateTo(
-                                    0f,
-                                    animationSpec = tween(durationMillis = if (target != null) 190 else 220)
-                                )
-                            }
-                        },
-                        onDragCancel = {
-                            dragAmount = 0f
-                            swipeDragOffset = 0f
-                            scope.launch {
-                                swipeOffset.animateTo(0f, animationSpec = tween(durationMillis = 180))
-                            }
-                        }
-                    )
-                },
+            modifier = Modifier.fillMaxSize(),
             containerColor = AppBg,
             bottomBar = {
     NavigationBar(
@@ -663,7 +632,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 letterSpacing = 0.2.sp
                             )
                             Text(
-                                when (selectedTab) {
+                                when (pageTab) {
                                     AppTab.HOME -> "Your day, organized"
                                     AppTab.TASKS -> "Turn plans into progress"
                                     AppTab.FOCUS -> "Protect your focus time"
@@ -886,7 +855,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         }
     )
             }
-            if (selectedTab == AppTab.HOME) {
+            androidx.compose.foundation.pager.HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize(),
+                userScrollEnabled = !showAssistant && !showCustomTimer
+            ) { page ->
+                val pageTab = AppTab.values()[page]
+                if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
     AlertDialog(
         onDismissRequest = { editingTask = null },
@@ -1364,26 +1339,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             } else {
                 Column(
                     modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp)
-                        .pointerInput(selectedTab) {
-                        var dragAmount = 0f
-                        detectHorizontalDragGestures(
-                            onHorizontalDrag = { _, amount -> dragAmount += amount },
-                            onDragEnd = {
-                                val tabs = AppTab.values()
-                                val current = tabs.indexOf(selectedTab)
-                                if (dragAmount < -80f && current < tabs.lastIndex) {
-                                    selectedTab = tabs[current + 1]
-                                } else if (dragAmount > 80f && current > 0) {
-                                    selectedTab = tabs[current - 1]
-                                }
-                                dragAmount = 0f
-                            },
-                            onDragCancel = { dragAmount = 0f }
-                        )
-                    },
+
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    if (selectedTab != AppTab.TASKS) {
+                    if (pageTab != AppTab.TASKS) {
                         Text(selectedTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     }
                     when (selectedTab) {
