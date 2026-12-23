@@ -15,6 +15,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -539,16 +545,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     selectedTab = tab
                 },
                 icon = {
-                    Text(
-                        when (tab) {
-                            AppTab.HOME -> "⌂"
-                            AppTab.TASKS -> "☷"
-                            AppTab.FOCUS -> "◷"
-                            AppTab.CALENDAR -> "▦"
-                            AppTab.PROFILE -> "●"
+                    Icon(
+                        imageVector = when (tab) {
+                            AppTab.HOME -> Icons.Filled.Home
+                            AppTab.TASKS -> Icons.Filled.List
+                            AppTab.FOCUS -> Icons.Filled.Timer
+                            AppTab.CALENDAR -> Icons.Filled.CalendarToday
+                            AppTab.PROFILE -> Icons.Filled.Person
                         },
-                        fontSize = 26.sp,
-                        fontWeight = if (selectedTab == tab) FontWeight.Bold else FontWeight.Normal
+                        contentDescription = tab.title
                     )
                 },
                 label = {
