@@ -564,7 +564,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 letterSpacing = 0.2.sp
                             )
                             Text(
-                                "Make every moment count",
+                                when (selectedTab) {
+                                    AppTab.HOME -> "Your day, organized"
+                                    AppTab.TASKS -> "Turn plans into progress"
+                                    AppTab.FOCUS -> "Protect your focus time"
+                                    AppTab.CALENDAR -> "See what is coming up"
+                                    AppTab.PROFILE -> "Your productivity overview"
+                                },
                                 color = AppMuted,
                                 style = MaterialTheme.typography.labelMedium
                             )
