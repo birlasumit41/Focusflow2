@@ -1,5 +1,9 @@
 name: Build FocusFlow APK
 
+concurrency:
+  group: focusflow-main-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
