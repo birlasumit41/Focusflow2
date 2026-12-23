@@ -888,7 +888,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Text(selectedTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    if (selectedTab != AppTab.TASKS) {
+                        Text(selectedTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    }
                     when (selectedTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
@@ -960,7 +962,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                             } else {
-                                Text("Keep your work, study and personal plans in one place.", color = AppMuted)
                                 OutlinedTextField(
                                     value = taskSearch,
                                     onValueChange = {
@@ -977,6 +978,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     }
                                 )
+                                Text("Keep your work, study and personal plans in one place.", color = AppMuted)
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     StatCard("TOTAL", tasks.size.toString(), AppCard, Modifier.weight(1f))
                                     StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
