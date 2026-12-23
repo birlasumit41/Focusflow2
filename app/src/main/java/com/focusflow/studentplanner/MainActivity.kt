@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -413,7 +414,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppTab.CALENDAR -> "▦"
                             AppTab.PROFILE -> "●"
                         },
-                        fontSize = if (tab == AppTab.FOCUS) 35.sp else 25.sp,
+                        fontSize = if (tab == AppTab.FOCUS) 37.sp else 25.sp,
                         fontWeight = if (selectedTab == tab) FontWeight.Bold else FontWeight.Normal
                     )
                 },
@@ -850,62 +851,93 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(padding).padding(20.dp),
+                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Text(selectedTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     when (selectedTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
-                            Text("Add and manage your tasks", color = AppMuted)
-                            OutlinedTextField(
-                                value = taskName,
-                                onValueChange = { taskName = it },
+                            Text("Keep every important thing in one place.", color = AppMuted)
+                            Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text("What do you need to do?") },
-                                singleLine = true
-                            )
-                            Text("Priority", color = AppMuted)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                listOf("Low", "Medium", "High").forEach { level ->
-                                    FilterChip(
-                                        selected = priority == level,
-                                        onClick = { priority = level },
-                                        label = { Text(level) }
+                                shape = RoundedCornerShape(22.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Column(Modifier.padding(18.dp)) {
+                                    Text("CREATE A TASK", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                    Spacer(Modifier.height(12.dp))
+                                    OutlinedTextField(
+                                        value = taskName,
+                                        onValueChange = { taskName = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        placeholder = { Text("What do you need to do?") },
+                                        shape = RoundedCornerShape(14.dp),
+                                        singleLine = true
                                     )
+                                    Spacer(Modifier.height(12.dp))
+                                    Text("Priority", color = AppMuted, style = MaterialTheme.typography.labelLarge)
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        listOf("Low", "Medium", "High").forEach { level ->
+                                            FilterChip(
+                                                selected = priority == level,
+                                                onClick = { priority = level },
+                                                label = { Text(level) }
+                                            )
+                                        }
+                                    }
+                                    Spacer(Modifier.height(10.dp))
+                                    Button(
+                                        onClick = {
+                                            if (taskName.isNotBlank()) {
+                                                saveTasks(tasks + FocusTask(
+                                                    id = System.currentTimeMillis(),
+                                                    title = taskName.trim(),
+                                                    priority = priority,
+                                                    done = false
+                                                ))
+                                                taskName = ""
+                                                priority = "Medium"
+                                            }
+                                        },
+                                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                                        shape = RoundedCornerShape(14.dp),
+                                        enabled = taskName.isNotBlank()
+                                    ) {
+                                        Text("＋  Add Task", fontWeight = FontWeight.Bold)
+                                    }
                                 }
                             }
-                            Button(
-                                onClick = {
-                                    if (taskName.isNotBlank()) {
-                                        saveTasks(tasks + FocusTask(
-                                            id = System.currentTimeMillis(),
-                                            title = taskName.trim(),
-                                            priority = priority,
-                                            done = false
-                                        ))
-                                        taskName = ""
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                                enabled = taskName.isNotBlank()
-                            ) {
-                                Text("＋  Add Task")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                StatCard("TOTAL", tasks.size.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("LEFT", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
                             }
-                            Text(
-                                "Total: ${tasks.size}  •  Completed: $completed  •  Pending: ${tasks.size - completed}",
-                                color = AppMuted
-                            )
+                            Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             if (tasks.isEmpty()) {
-                                Text("No tasks yet. Add your first task!", color = AppMuted)
+                                Card(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    colors = CardDefaults.cardColors(containerColor = AppCard),
+                                    shape = RoundedCornerShape(18.dp)
+                                ) {
+                                    Column(
+                                        Modifier.fillMaxWidth().padding(22.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text("☷", fontSize = 34.sp, color = AppPurple)
+                                        Text("Nothing on your list yet", fontWeight = FontWeight.SemiBold)
+                                        Text("Add a task above to get started.", color = AppMuted)
+                                    }
+                                }
                             } else {
                                 tasks.forEach { task ->
                                     Card(
                                         colors = CardDefaults.cardColors(containerColor = AppCard),
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(18.dp)
                                     ) {
                                         Row(
-                                            Modifier.padding(12.dp),
+                                            Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Checkbox(
@@ -915,14 +947,19 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             Column(Modifier.weight(1f)) {
                                                 Text(
                                                     task.title,
-                                                    color = if (task.done) AppMuted else Color.White
+                                                    color = if (task.done) AppMuted else Color.White,
+                                                    fontWeight = FontWeight.SemiBold
                                                 )
-                                                Text(task.priority + " priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                Text(
+                                                    "${task.priority} priority",
+                                                    color = if (task.priority == "High") Color(0xFFFF9B9B) else AppMuted,
+                                                    style = MaterialTheme.typography.labelSmall
+                                                )
                                             }
                                             TextButton(
                                                 onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }
                                             ) {
-                                                Text("Delete")
+                                                Text("Delete", color = Color(0xFFFF9292))
                                             }
                                         }
                                     }
@@ -1041,15 +1078,111 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                         }
                         AppTab.CALENDAR -> {
-                            Text("Calendar planning", color = AppMuted)
-                            Text("Use the reminder option on a task to schedule it for a date and time.")
+                            val today = Calendar.getInstance()
+                            val dateLabel = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", java.util.Locale.getDefault()).format(today.time)
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(24.dp),
+                                colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40))
+                            ) {
+                                Column(Modifier.padding(22.dp)) {
+                                    Text("TODAY", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(dateLabel, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text("Make a little progress every day.", color = AppMuted)
+                                }
+                            }
+                            Text("YOUR DAY AT A GLANCE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                StatCard("TASKS", tasks.size.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("PENDING", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
+                            }
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(20.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Column(Modifier.padding(18.dp)) {
+                                    Text("Plan your schedule", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(
+                                        "Open the Tasks tab and tap Reminder on a task to choose a date and time. Your scheduled reminder will be handled by your phone.",
+                                        color = AppMuted
+                                    )
+                                    Spacer(Modifier.height(12.dp))
+                                    OutlinedButton(
+                                        onClick = { selectedTab = AppTab.TASKS },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text("Go to Tasks")
+                                    }
+                                }
+                            }
+                            Text("UP NEXT", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            val pendingTasks = tasks.filterNot { it.done }
+                            if (pendingTasks.isEmpty()) {
+                                Text("You're all caught up. Add a task whenever you're ready.", color = AppMuted)
+                            } else {
+                                pendingTasks.take(5).forEach { task ->
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(16.dp),
+                                        colors = CardDefaults.cardColors(containerColor = AppCard)
+                                    ) {
+                                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Column(Modifier.weight(1f)) {
+                                                Text(task.title, fontWeight = FontWeight.SemiBold)
+                                                Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                            }
+                                            Text("○", color = AppPurple, fontSize = 22.sp)
+                                        }
+                                    }
+                                }
+                            }
                         }
                         AppTab.PROFILE -> {
-                            Text("Your productivity overview", color = AppMuted)
-                            StatCard("TOTAL TASKS", tasks.size.toString(), AppCard, Modifier.fillMaxWidth())
-                            StatCard("COMPLETED", completed.toString(), AppCard, Modifier.fillMaxWidth())
-                            StatCard("FOCUS SESSIONS", sessions.toString(), AppCard, Modifier.fillMaxWidth())
-                            Text("FocusFlow Student Planner  •  Version 1.0", color = AppMuted)
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(24.dp),
+                                colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40))
+                            ) {
+                                Column(
+                                    Modifier.fillMaxWidth().padding(22.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("✦", color = Color(0xFFB99AFF), fontSize = 42.sp)
+                                    Spacer(Modifier.height(8.dp))
+                                    Text("Your productivity", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                    Text("Consistency beats intensity.", color = AppMuted)
+                                }
+                            }
+                            Text("YOUR OVERVIEW", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                StatCard("TOTAL TASKS", tasks.size.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("COMPLETED", completed.toString(), AppCard, Modifier.weight(1f))
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                StatCard("FOCUS SESSIONS", sessions.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("TO DO", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
+                            }
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(18.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Column(Modifier.padding(18.dp)) {
+                                    Text("About FocusFlow", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                    Spacer(Modifier.height(8.dp))
+                                    Text("A simple student planner to organize tasks, build focus habits and make each study session count.", color = AppMuted)
+                                    Spacer(Modifier.height(14.dp))
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                        Text("App version", color = AppMuted)
+                                        Text("1.0.0", fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+                            }
                         }
                     }
                 }
