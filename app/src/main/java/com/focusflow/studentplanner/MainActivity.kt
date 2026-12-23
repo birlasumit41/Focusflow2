@@ -411,7 +411,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppTab.FOCUS -> "◷"
                             AppTab.CALENDAR -> "▦"
                             AppTab.PROFILE -> "●"
-                        }
+                        },
                         fontSize = 24.sp
                     )
                 },
