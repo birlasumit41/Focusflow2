@@ -579,7 +579,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     detectHorizontalDragGestures(
                         onHorizontalDrag = { _, amount ->
                             dragAmount += amount
-                            swipeDragOffset = (dragAmount * 0.32f).coerceIn(-76f, 76f)
+                            swipeDragOffset = (dragAmount * 0.48f).coerceIn(-112f, 112f)
                         },
                         onDragEnd = {
                             val tabs = AppTab.values()
@@ -589,24 +589,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 dragAmount > 72f && current > 0 -> tabs[current - 1]
                                 else -> null
                             }
-                            val direction = if (dragAmount < 0f) -1f else 1f
                             val draggedOffset = swipeDragOffset
-                            val pageWidth = size.width.toFloat()
                             dragAmount = 0f
                             swipeDragOffset = 0f
                             scope.launch {
                                 swipeOffset.snapTo(draggedOffset)
                                 if (target != null) {
-                                    swipeOffset.animateTo(
-                                        direction * pageWidth,
-                                        animationSpec = tween(durationMillis = 150)
-                                    )
                                     selectedTab = target
-                                    swipeOffset.snapTo(-direction * pageWidth)
                                 }
                                 swipeOffset.animateTo(
                                     0f,
-                                    animationSpec = tween(durationMillis = 220)
+                                    animationSpec = tween(durationMillis = if (target != null) 190 else 220)
                                 )
                             }
                         },
