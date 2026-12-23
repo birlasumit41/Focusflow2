@@ -1023,11 +1023,23 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
 
                 item {
-                    Text(
-                        "My Tasks",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column {
+                            Text(
+                                "My Tasks",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text("Your next 4 tasks", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                        }
+                        TextButton(onClick = { selectedTab = AppTab.TASKS }) {
+                            Text("View all  →", color = AppPurple, fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
 
                 if (tasks.isEmpty()) {
