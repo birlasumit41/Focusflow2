@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
@@ -281,6 +284,7 @@ fun FocusFlowApp() {
     var selectedTab by remember {
     mutableStateOf(AppTab.HOME)
     }
+    val swipeOffset = remember { Animatable(0f) }
     
     val alarmManager = context.getSystemService(
     Context.ALARM_SERVICE
@@ -343,6 +347,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var taskSearch by remember { mutableStateOf("") }
     var taskFilter by remember { mutableStateOf("All") }
     var isTaskSearchActive by remember { mutableStateOf(false) }
+
+    // Keep the task search panel scoped to the Tasks tab.
+    LaunchedEffect(selectedTab) {
+        if (selectedTab != AppTab.TASKS && isTaskSearchActive) {
+            isTaskSearchActive = false
+            taskSearch = ""
+            taskFilter = "All"
+        }
+    }
     var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
     var reminderTime by remember { mutableLongStateOf(0L) }
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
@@ -864,21 +877,45 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     .fillMaxSize()
                     .padding(padding)
                     .padding(horizontal = 18.dp)
+                    .graphicsLayer { translationX = swipeOffset.value }
                     .pointerInput(selectedTab) {
                         var dragAmount = 0f
                         detectHorizontalDragGestures(
-                            onHorizontalDrag = { _, amount -> dragAmount += amount },
+                            onHorizontalDrag = { _, amount ->
+                                dragAmount += amount
+                                swipeOffset.snapTo((dragAmount * 0.32f).coerceIn(-76f, 76f))
+                            },
                             onDragEnd = {
                                 val tabs = AppTab.values()
                                 val current = tabs.indexOf(selectedTab)
-                                if (dragAmount < -80f && current < tabs.lastIndex) {
-                                    selectedTab = tabs[current + 1]
-                                } else if (dragAmount > 80f && current > 0) {
-                                    selectedTab = tabs[current - 1]
+                                val target = when {
+                                    dragAmount < -72f && current < tabs.lastIndex -> tabs[current + 1]
+                                    dragAmount > 72f && current > 0 -> tabs[current - 1]
+                                    else -> null
                                 }
+                                val direction = if (dragAmount < 0f) -1f else 1f
                                 dragAmount = 0f
+                                launch {
+                                    if (target != null) {
+                                        swipeOffset.animateTo(
+                                            direction * size.width.toFloat(),
+                                            animationSpec = tween(durationMillis = 150)
+                                        )
+                                        selectedTab = target
+                                        swipeOffset.snapTo(-direction * size.width.toFloat())
+                                    }
+                                    swipeOffset.animateTo(
+                                        0f,
+                                        animationSpec = tween(durationMillis = 220)
+                                    )
+                                }
                             },
-                            onDragCancel = { dragAmount = 0f }
+                            onDragCancel = {
+                                dragAmount = 0f
+                                launch {
+                                    swipeOffset.animateTo(0f, animationSpec = tween(durationMillis = 180))
+                                }
+                            }
                         )
                     },
                 verticalArrangement = Arrangement.spacedBy(14.dp)
