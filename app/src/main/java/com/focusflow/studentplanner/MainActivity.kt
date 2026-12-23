@@ -1012,12 +1012,48 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 }
                                 Text("${visibleTasks.size} matching tasks", color = AppMuted)
                                 if (visibleTasks.isEmpty()) {
-                                    Text(
-                                        if (tasks.isEmpty()) "No tasks yet. Create one to get started."
-                                        else "No matching tasks. Try another search or filter.",
-                                        color = AppMuted,
-                                        modifier = Modifier.padding(vertical = 20.dp)
-                                    )
+                                    if (tasks.isEmpty()) {
+                                        Card(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            shape = RoundedCornerShape(22.dp),
+                                            colors = CardDefaults.cardColors(
+                                                containerColor = Color(0xFF211B40)
+                                            )
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally
+                                            ) {
+                                                Text("✦", color = Color(0xFFB99AFF), fontSize = 42.sp)
+                                                Spacer(Modifier.height(10.dp))
+                                                Text(
+                                                    "A fresh start begins here",
+                                                    color = Color.White,
+                                                    fontWeight = FontWeight.Bold,
+                                                    style = MaterialTheme.typography.titleMedium
+                                                )
+                                                Spacer(Modifier.height(6.dp))
+                                                Text(
+                                                    "Your task list is clear. Add one small goal and build momentum.",
+                                                    color = AppMuted,
+                                                    style = MaterialTheme.typography.bodyMedium
+                                                )
+                                                Spacer(Modifier.height(16.dp))
+                                                Button(
+                                                    onClick = { selectedTab = AppTab.HOME },
+                                                    modifier = Modifier.fillMaxWidth()
+                                                ) {
+                                                    Text("Create your first task")
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        Text(
+                                            "No matching tasks. Try another search or filter.",
+                                            color = AppMuted,
+                                            modifier = Modifier.padding(vertical = 20.dp)
+                                        )
+                                    }
                                 } else {
                                     visibleTasks.forEach { task ->
                                         Card(
