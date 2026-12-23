@@ -229,7 +229,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
     var taskSearch by remember { mutableStateOf("") }
-    var taskFilter by remember { mutableStateOf("All") }
+    var taskFilter by remember { mutableStateOf("All") }\n    var isTaskSearchActive by remember { mutableStateOf(false) }
     var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
     var reminderTime by remember { mutableLongStateOf(0L) }
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
@@ -871,156 +871,165 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     when (selectedTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
-                            Text("Keep every important thing in one place.", color = AppMuted)
-
-                            OutlinedTextField(
-                                value = taskSearch,
-                                onValueChange = { taskSearch = it },
-                                modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text("Search your tasks...") },
-                                singleLine = true,
-                                shape = RoundedCornerShape(16.dp),
-                                trailingIcon = {
-                                    if (taskSearch.isNotEmpty()) {
-                                        TextButton(onClick = { taskSearch = "" }) {
-                                            Text("Clear")
-                                        }
-                                    }
-                                }
-                            )
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                listOf("All", "Pending", "Completed", "High").forEach { filter ->
-                                    FilterChip(
-                                        selected = taskFilter == filter,
-                                        onClick = { taskFilter = filter },
-                                        label = { Text(filter, fontSize = 11.sp) },
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
-                            }
-
-                            Text(
-                                if (taskSearch.isBlank() && taskFilter == "All")
-                                    "${tasks.size} tasks in your planner"
-                                else
-                                    "${visibleTasks.size} matching tasks",
-                                color = AppMuted,
-                                style = MaterialTheme.typography.labelMedium
-                            )
-
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                StatCard("TOTAL", tasks.size.toString(), AppCard, Modifier.weight(1f))
-                                StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
-                                StatCard("LEFT", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
-                            }
-
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(22.dp),
-                                colors = CardDefaults.cardColors(containerColor = AppCard)
-                            ) {
-                                Column(Modifier.padding(18.dp)) {
-                                    Text("CREATE A TASK", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                                    Spacer(Modifier.height(12.dp))
+                            if (isTaskSearchActive) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
                                     OutlinedTextField(
-                                        value = taskName,
-                                        onValueChange = { taskName = it },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        placeholder = { Text("What do you need to do?") },
-                                        shape = RoundedCornerShape(14.dp),
-                                        singleLine = true
+                                        value = taskSearch,
+                                        onValueChange = { taskSearch = it },
+                                        modifier = Modifier.weight(1f),
+                                        placeholder = { Text("Search tasks...") },
+                                        singleLine = true,
+                                        shape = RoundedCornerShape(16.dp)
                                     )
-                                    Spacer(Modifier.height(12.dp))
-                                    Text("Priority", color = AppMuted, style = MaterialTheme.typography.labelLarge)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        listOf("Low", "Medium", "High").forEach { level ->
-                                            FilterChip(
-                                                selected = priority == level,
-                                                onClick = { priority = level },
-                                                label = { Text(level) }
-                                            )
-                                        }
-                                    }
-                                    Spacer(Modifier.height(10.dp))
-                                    Button(
-                                        onClick = {
-                                            if (taskName.isNotBlank()) {
-                                                saveTasks(tasks + FocusTask(
-                                                    id = System.currentTimeMillis(),
-                                                    title = taskName.trim(),
-                                                    priority = priority,
-                                                    done = false
-                                                ))
-                                                taskName = ""
-                                                priority = "Medium"
-                                            }
-                                        },
-                                        modifier = Modifier.fillMaxWidth().height(50.dp),
-                                        shape = RoundedCornerShape(14.dp),
-                                        enabled = taskName.isNotBlank()
-                                    ) {
-                                        Text("＋  Add Task", fontWeight = FontWeight.Bold)
+                                    TextButton(onClick = {
+                                        isTaskSearchActive = false
+                                        taskSearch = ""
+                                        taskFilter = "All"
+                                    }) { Text("Close", color = AppPurple) }
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    listOf("All", "Pending", "Completed", "High").forEach { filter ->
+                                        FilterChip(
+                                            selected = taskFilter == filter,
+                                            onClick = { taskFilter = filter },
+                                            label = { Text(filter, fontSize = 11.sp) },
+                                            modifier = Modifier.weight(1f)
+                                        )
                                     }
                                 }
-                            }
-
-                            Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                            if (tasks.isEmpty()) {
+                                Text("${visibleTasks.size} matching tasks", color = AppMuted)
+                                if (visibleTasks.isEmpty()) {
+                                    Text(
+                                        if (tasks.isEmpty()) "No tasks yet. Create one to get started."
+                                        else "No matching tasks. Try another search or filter.",
+                                        color = AppMuted,
+                                        modifier = Modifier.padding(vertical = 20.dp)
+                                    )
+                                } else {
+                                    visibleTasks.forEach { task ->
+                                        Card(
+                                            colors = CardDefaults.cardColors(containerColor = AppCard),
+                                            modifier = Modifier.fillMaxWidth(),
+                                            shape = RoundedCornerShape(18.dp)
+                                        ) {
+                                            Row(
+                                                Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Checkbox(
+                                                    checked = task.done,
+                                                    onCheckedChange = { updateTask(task.copy(done = it)) }
+                                                )
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
+                                                    Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                }
+                                                TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) {
+                                                    Text("Delete", color = Color(0xFFFF9292))
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                Text("Keep your work, study and personal plans in one place.", color = AppMuted)
+                                OutlinedTextField(
+                                    value = taskSearch,
+                                    onValueChange = {
+                                        taskSearch = it
+                                        if (it.isNotBlank()) isTaskSearchActive = true
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    placeholder = { Text("Search your tasks...") },
+                                    singleLine = true,
+                                    shape = RoundedCornerShape(16.dp),
+                                    trailingIcon = {
+                                        TextButton(onClick = { isTaskSearchActive = true }) {
+                                            Text("Search", color = AppPurple)
+                                        }
+                                    }
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    StatCard("TOTAL", tasks.size.toString(), AppCard, Modifier.weight(1f))
+                                    StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
+                                    StatCard("LEFT", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
+                                }
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
-                                    colors = CardDefaults.cardColors(containerColor = AppCard),
-                                    shape = RoundedCornerShape(18.dp)
+                                    shape = RoundedCornerShape(22.dp),
+                                    colors = CardDefaults.cardColors(containerColor = AppCard)
                                 ) {
-                                    Column(
-                                        Modifier.fillMaxWidth().padding(22.dp),
-                                        horizontalAlignment = Alignment.CenterHorizontally
-                                    ) {
-                                        Text("☷", fontSize = 34.sp, color = AppPurple)
-                                        Text("Nothing on your list yet", fontWeight = FontWeight.SemiBold)
-                                        Text("Add a task above to get started.", color = AppMuted)
-                                    }
-                                }
-                            } else if (visibleTasks.isEmpty()) {
-                                Text(
-                                    "No matching tasks. Try another search or filter.",
-                                    color = AppMuted,
-                                    modifier = Modifier.padding(vertical = 14.dp)
-                                )
-                            } else {
-                                visibleTasks.forEach { task ->
-                                    Card(
-                                        colors = CardDefaults.cardColors(containerColor = AppCard),
-                                        modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(18.dp)
-                                    ) {
-                                        Row(
-                                            Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Checkbox(
-                                                checked = task.done,
-                                                onCheckedChange = { updateTask(task.copy(done = it)) }
-                                            )
-                                            Column(Modifier.weight(1f)) {
-                                                Text(
-                                                    task.title,
-                                                    color = if (task.done) AppMuted else Color.White,
-                                                    fontWeight = FontWeight.SemiBold
-                                                )
-                                                Text(
-                                                    "${task.priority} priority",
-                                                    color = if (task.priority == "High") Color(0xFFFF9B9B) else AppMuted,
-                                                    style = MaterialTheme.typography.labelSmall
+                                    Column(Modifier.padding(18.dp)) {
+                                        Text("CREATE A TASK", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                        Spacer(Modifier.height(12.dp))
+                                        OutlinedTextField(
+                                            value = taskName,
+                                            onValueChange = { taskName = it },
+                                            modifier = Modifier.fillMaxWidth(),
+                                            placeholder = { Text("What do you need to do?") },
+                                            shape = RoundedCornerShape(14.dp),
+                                            singleLine = true
+                                        )
+                                        Spacer(Modifier.height(12.dp))
+                                        Text("Category", color = AppMuted, style = MaterialTheme.typography.labelLarge)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            listOf("Low", "Medium", "High").forEach { level ->
+                                                FilterChip(
+                                                    selected = priority == level,
+                                                    onClick = { priority = level },
+                                                    label = { Text(level) }
                                                 )
                                             }
-                                            TextButton(
-                                                onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }
+                                        }
+                                        Spacer(Modifier.height(10.dp))
+                                        Button(
+                                            onClick = {
+                                                if (taskName.isNotBlank()) {
+                                                    saveTasks(tasks + FocusTask(
+                                                        id = System.currentTimeMillis(),
+                                                        title = taskName.trim(),
+                                                        priority = priority,
+                                                        done = false
+                                                    ))
+                                                    taskName = ""
+                                                    priority = "Medium"
+                                                }
+                                            },
+                                            modifier = Modifier.fillMaxWidth().height(50.dp),
+                                            shape = RoundedCornerShape(14.dp),
+                                            enabled = taskName.isNotBlank()
+                                        ) { Text("＋  Add Task", fontWeight = FontWeight.Bold) }
+                                    }
+                                }
+                                Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                if (tasks.isEmpty()) {
+                                    Text("Nothing on your list yet. Add your first task above.", color = AppMuted)
+                                } else {
+                                    tasks.forEach { task ->
+                                        Card(
+                                            colors = CardDefaults.cardColors(containerColor = AppCard),
+                                            modifier = Modifier.fillMaxWidth(),
+                                            shape = RoundedCornerShape(18.dp)
+                                        ) {
+                                            Row(
+                                                Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                                verticalAlignment = Alignment.CenterVertically
                                             ) {
-                                                Text("Delete", color = Color(0xFFFF9292))
+                                                Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
+                                                    Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                }
+                                                TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) {
+                                                    Text("Delete", color = Color(0xFFFF9292))
+                                                }
                                             }
                                         }
                                     }
@@ -1151,7 +1160,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Spacer(Modifier.height(8.dp))
                                     Text(dateLabel, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(6.dp))
-                                    Text("Make a little progress every day.", color = AppMuted)
+                                    Text("Small steps. Meaningful progress.", color = AppMuted)
                                 }
                             }
                             Text("YOUR DAY AT A GLANCE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
@@ -1236,7 +1245,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 Column(Modifier.padding(18.dp)) {
                                     Text("About FocusFlow", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                     Spacer(Modifier.height(8.dp))
-                                    Text("A simple student planner to organize tasks, build focus habits and make each study session count.", color = AppMuted)
+                                    Text("A productivity space to organize work, study, personal goals and focused time.", color = AppMuted)
                                     Spacer(Modifier.height(14.dp))
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                         Text("App version", color = AppMuted)
