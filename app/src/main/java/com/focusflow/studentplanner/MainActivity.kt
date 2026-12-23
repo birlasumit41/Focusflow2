@@ -94,6 +94,11 @@ private fun decodeTasks(value: String?): List<FocusTask> {
     }
 }
 
+private fun formatTaskReminder(timestamp: Long): String {
+    val formatted = java.text.SimpleDateFormat("EEE, dd MMM • h:mm a", java.util.Locale.getDefault()).format(java.util.Date(timestamp))
+    return "Reminder • $formatted"
+}
+
 private fun encodeTasks(tasks: List<FocusTask>): String {
     val array = JSONArray()
     tasks.forEach { task ->
@@ -1369,6 +1374,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         style = MaterialTheme.typography.labelSmall,
                                                         fontWeight = FontWeight.SemiBold
                                                     )
+                                                    task.reminderAt?.let { reminder ->
+                                                        Text(formatTaskReminder(reminder), color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                    }
                                                 }
                                                 TextButton(onClick = {
                                                     editingTask = task
