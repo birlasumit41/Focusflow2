@@ -350,19 +350,23 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var focusInput by remember { mutableStateOf("25") }
     var breakInput by remember { mutableStateOf("5") }
 
-    val completed = tasks.count { it.done }
-    val visibleTasks = tasks.filter { task ->
-        val matchesSearch = task.title.contains(taskSearch.trim(), ignoreCase = true)
-        val matchesFilter = when (taskFilter) {
-            "Pending" -> !task.done
-            "Completed" -> task.done
-            "High" -> task.priority == "High"
-            else -> true
+    val completed = remember(tasks) { tasks.count { it.done } }
+    val trimmedTaskSearch = taskSearch.trim()
+    val visibleTasks = remember(tasks, trimmedTaskSearch, taskFilter) {
+        tasks.filter { task ->
+            val matchesSearch = task.title.contains(trimmedTaskSearch, ignoreCase = true)
+            val matchesFilter = when (taskFilter) {
+                "Pending" -> !task.done
+                "Completed" -> task.done
+                "High" -> task.priority == "High"
+                else -> true
+            }
+            matchesSearch && matchesFilter
         }
-        matchesSearch && matchesFilter
     }
-    val progress = if (tasks.isEmpty()) 0f
-        else completed.toFloat() / tasks.size
+    val progress = remember(tasks, completed) {
+        if (tasks.isEmpty()) 0f else completed.toFloat() / tasks.size
+    }
 
     fun saveTasks(updated: List<FocusTask>) {
         scope.launch {
