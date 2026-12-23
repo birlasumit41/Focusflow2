@@ -228,6 +228,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
+    var taskSearch by remember { mutableStateOf("") }
+    var taskFilter by remember { mutableStateOf("All") }
     var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
     var reminderTime by remember { mutableLongStateOf(0L) }
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
@@ -245,6 +247,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var breakInput by remember { mutableStateOf("5") }
 
     val completed = tasks.count { it.done }
+    val visibleTasks = tasks.filter { task ->
+        val matchesSearch = task.title.contains(taskSearch.trim(), ignoreCase = true)
+        val matchesFilter = when (taskFilter) {
+            "Pending" -> !task.done
+            "Completed" -> task.done
+            "High" -> task.priority == "High"
+            else -> true
+        }
+        matchesSearch && matchesFilter
+    }
     val progress = if (tasks.isEmpty()) 0f
         else completed.toFloat() / tasks.size
 
@@ -915,6 +927,23 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 StatCard("LEFT", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
                             }
                             Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            OutlinedTextField(
+                                value = taskSearch,
+                                onValueChange = { taskSearch = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = { Text("Search your tasks...") },
+                                singleLine = true,
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                listOf("All", "Pending", "Completed", "High").forEach { filter ->
+                                    FilterChip(
+                                        selected = taskFilter == filter,
+                                        onClick = { taskFilter = filter },
+                                        label = { Text(filter) }
+                                    )
+                                }
+                            }
                             if (tasks.isEmpty()) {
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
@@ -930,8 +959,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Text("Add a task above to get started.", color = AppMuted)
                                     }
                                 }
+                            } else if (visibleTasks.isEmpty()) {
+                                Text(
+                                    "No matching tasks. Try another search or filter.",
+                                    color = AppMuted,
+                                    modifier = Modifier.padding(vertical = 14.dp)
+                                )
                             } else {
-                                tasks.forEach { task ->
+                                visibleTasks.forEach { task ->
                                     Card(
                                         colors = CardDefaults.cardColors(containerColor = AppCard),
                                         modifier = Modifier.fillMaxWidth(),
