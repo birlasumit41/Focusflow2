@@ -1177,7 +1177,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 }) {
                                                     Text("Edit", color = AppPurple)
                                                 }
-                                                TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) {
+                                                TextButton(onClick = { taskPendingDelete = task }) {
                                                     Text("Delete", color = Color(0xFFFF9292))
                                                 }
                                             }
