@@ -341,6 +341,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var taskPendingDelete by remember { mutableStateOf<FocusTask?>(null) }
     var showClearCompletedConfirm by remember { mutableStateOf(false) }
     var showAssistant by remember { mutableStateOf(false) }
+    var assistantDraft by remember { mutableStateOf("") }
+    val assistantMessages = remember { mutableStateListOf<Pair<Boolean, String>>() }
 
     var isBreak by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(false) }
@@ -605,34 +607,76 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         }
                     },
                     text = {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(
-                                "A smarter way to plan, learn and stay focused.",
-                                color = Color.White,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Text(
-                                "The assistant interface is ready for its next phase. Live AI answers need a secure backend connection; your API key will never be stored inside the app.",
-                                color = AppMuted,
-                                style = MaterialTheme.typography.bodyMedium
-                            )
+                        Column(
+                            modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
                             Card(
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40)),
                                 shape = RoundedCornerShape(14.dp)
                             ) {
-                                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text("COMING TO YOUR ASSISTANT", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
-                                    Text("• Explain difficult study topics", color = Color.White, style = MaterialTheme.typography.bodySmall)
-                                    Text("• Build a realistic daily study plan", color = Color.White, style = MaterialTheme.typography.bodySmall)
-                                    Text("• Generate chapter-wise practice quizzes", color = Color.White, style = MaterialTheme.typography.bodySmall)
-                                    Text("• Review your focus and task progress", color = Color.White, style = MaterialTheme.typography.bodySmall)
+                                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text("A smarter study companion", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                    Text("Ask for topic explanations, daily study plans or chapter-wise quizzes. Secure AI connection is not configured yet.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
-                            Text("Preview · Secure AI connection required", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                            if (assistantMessages.isEmpty()) {
+                                Text("TRY ASKING", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+                                listOf("Explain a difficult topic", "Make a study plan for today", "Create 5 chapter MCQs").forEach { suggestion ->
+                                    OutlinedButton(
+                                        onClick = { assistantDraft = suggestion },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) { Text(suggestion) }
+                                }
+                            }
+                            assistantMessages.forEach { message ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = if (message.first) Arrangement.End else Arrangement.Start
+                                ) {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(0.88f),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = if (message.first) Color(0xFF40345E) else AppCard
+                                        ),
+                                        shape = RoundedCornerShape(14.dp)
+                                    ) {
+                                        Text(
+                                            message.second,
+                                            modifier = Modifier.padding(12.dp),
+                                            color = Color.White,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
+                                }
+                            }
+                            OutlinedTextField(
+                                value = assistantDraft,
+                                onValueChange = { assistantDraft = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = { Text("Type your study question…") },
+                                minLines = 1,
+                                maxLines = 3
+                            )
+                            Button(
+                                onClick = {
+                                    val question = assistantDraft.trim()
+                                    if (question.isNotEmpty()) {
+                                        assistantMessages.add(true to question)
+                                        assistantMessages.add(false to "Your message is ready, but live AI is not connected yet. We'll enable replies after the secure backend is configured. No fake AI answer has been generated.")
+                                        assistantDraft = ""
+                                    }
+                                },
+                                enabled = assistantDraft.isNotBlank(),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("Send message")
+                            }
+                            Text("Preview mode · Messages stay on this screen only.", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                         }
                     },
                     confirmButton = {
-                        TextButton(onClick = { showAssistant = false }) { Text("Got it") }
+                        TextButton(onClick = { showAssistant = false }) { Text("Close") }
                     },
                     containerColor = AppCard,
                     titleContentColor = Color.White
