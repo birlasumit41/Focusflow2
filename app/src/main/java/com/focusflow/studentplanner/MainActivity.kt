@@ -901,6 +901,46 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     when (selectedTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
+                            if (editingTask != null) {
+                                AlertDialog(
+                                    onDismissRequest = { editingTask = null },
+                                    title = { Text("Edit Task") },
+                                    text = {
+                                        Column {
+                                            OutlinedTextField(
+                                                value = editTaskName,
+                                                onValueChange = { editTaskName = it },
+                                                label = { Text("Task name") },
+                                                singleLine = true
+                                            )
+                                            Spacer(Modifier.height(10.dp))
+                                            Text("Priority", color = AppMuted)
+                                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                listOf("Low", "Medium", "High").forEach { level ->
+                                                    FilterChip(
+                                                        selected = editPriority == level,
+                                                        onClick = { editPriority = level },
+                                                        label = { Text(level) }
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    },
+                                    confirmButton = {
+                                        TextButton(onClick = {
+                                            editingTask?.let { task ->
+                                                if (editTaskName.isNotBlank()) {
+                                                    updateTask(task.copy(title = editTaskName.trim(), priority = editPriority))
+                                                }
+                                            }
+                                            editingTask = null
+                                        }) { Text("Save") }
+                                    },
+                                    dismissButton = {
+                                        TextButton(onClick = { editingTask = null }) { Text("Cancel") }
+                                    }
+                                )
+                            }
                             if (isTaskSearchActive) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -960,6 +1000,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
                                                     Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                }
+                                                TextButton(onClick = {
+                                                    editingTask = task
+                                                    editTaskName = task.title
+                                                    editPriority = task.priority
+                                                }) {
+                                                    Text("Edit", color = AppPurple)
                                                 }
                                                 TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) {
                                                     Text("Delete", color = Color(0xFFFF9292))
