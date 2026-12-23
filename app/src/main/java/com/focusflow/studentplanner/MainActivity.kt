@@ -1732,7 +1732,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40))
                             ) {
                                 Column(Modifier.padding(22.dp)) {
-                                    Text("TODAY", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                                    Text("SELECTED DATE", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                                     Spacer(Modifier.height(8.dp))
                                     Text(dateLabel, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(6.dp))
@@ -1766,26 +1766,44 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 colors = CardDefaults.cardColors(containerColor = AppCard)
                             ) {
                                 Column(Modifier.padding(18.dp)) {
-                                    Text("Plan your schedule", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                    Text("Choose a day", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                     Spacer(Modifier.height(8.dp))
                                     Text(
-                                        "Open the Tasks tab and tap Reminder on a task to choose a date and time. Your scheduled reminder will be handled by your phone.",
+                                        "Pick a date to see tasks with reminders scheduled for that day. Set or change a reminder from any task in the Tasks tab.",
                                         color = AppMuted
                                     )
                                     Spacer(Modifier.height(12.dp))
-                                    OutlinedButton(
-                                        onClick = { selectedTab = AppTab.TASKS },
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Text("Go to Tasks")
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        OutlinedButton(
+                                            onClick = {
+                                                DatePickerDialog(
+                                                    context,
+                                                    { _, year, month, day ->
+                                                        val chosen = Calendar.getInstance().apply {
+                                                            set(year, month, day, 0, 0, 0)
+                                                            set(Calendar.MILLISECOND, 0)
+                                                        }
+                                                        calendarDateMillis = chosen.timeInMillis
+                                                    },
+                                                    selectedDay.get(Calendar.YEAR),
+                                                    selectedDay.get(Calendar.MONTH),
+                                                    selectedDay.get(Calendar.DAY_OF_MONTH)
+                                                ).show()
+                                            },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Choose date") }
+                                        OutlinedButton(
+                                            onClick = { selectedTab = AppTab.TASKS },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Go to Tasks") }
                                     }
                                 }
                             }
-                            Text("PENDING TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                            if (pendingTasks.isEmpty()) {
-                                Text("You're all caught up. Add a task whenever you're ready.", color = AppMuted)
+                            Text("TASKS ON THIS DATE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            if (selectedDateTasks.isEmpty()) {
+                                Text("No reminders scheduled for this date yet. Set a reminder on a task to see it here.", color = AppMuted)
                             } else {
-                                pendingTasks.take(5).forEach { task ->
+                                selectedDateTasks.forEach { task ->
                                     Card(
                                         modifier = Modifier.fillMaxWidth(),
                                         shape = RoundedCornerShape(16.dp),
