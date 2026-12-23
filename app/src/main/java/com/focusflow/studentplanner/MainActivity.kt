@@ -721,13 +721,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-                            Box(
-                                modifier = Modifier.size(54.dp),
-                                shape = RoundedCornerShape(16.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("◷", color = Color(0xFFC4A7FF), fontSize = 32.sp)
-                            }
+                            Text("◷", color = Color(0xFFC4A7FF), fontSize = 38.sp)
                             Column(Modifier.weight(1f)) {
                                 Text("FOCUS SNAPSHOT", color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
                                 Spacer(Modifier.height(4.dp))
