@@ -7,6 +7,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -604,7 +606,24 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
-                    .padding(horizontal = 18.dp),
+                    .padding(horizontal = 18.dp)
+                    .pointerInput(selectedTab) {
+                        var dragAmount = 0f
+                        detectHorizontalDragGestures(
+                            onHorizontalDrag = { _, amount -> dragAmount += amount },
+                            onDragEnd = {
+                                val tabs = AppTab.values()
+                                val current = tabs.indexOf(selectedTab)
+                                if (dragAmount < -80f && current < tabs.lastIndex) {
+                                    selectedTab = tabs[current + 1]
+                                } else if (dragAmount > 80f && current > 0) {
+                                    selectedTab = tabs[current - 1]
+                                }
+                                dragAmount = 0f
+                            },
+                            onHorizontalDragCancel = { dragAmount = 0f }
+                        )
+                    },
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 item {
@@ -919,7 +938,24 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp)
+                        .pointerInput(selectedTab) {
+                        var dragAmount = 0f
+                        detectHorizontalDragGestures(
+                            onHorizontalDrag = { _, amount -> dragAmount += amount },
+                            onDragEnd = {
+                                val tabs = AppTab.values()
+                                val current = tabs.indexOf(selectedTab)
+                                if (dragAmount < -80f && current < tabs.lastIndex) {
+                                    selectedTab = tabs[current + 1]
+                                } else if (dragAmount > 80f && current > 0) {
+                                    selectedTab = tabs[current - 1]
+                                }
+                                dragAmount = 0f
+                            },
+                            onHorizontalDragCancel = { dragAmount = 0f }
+                        )
+                    },
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     if (selectedTab != AppTab.TASKS) {
