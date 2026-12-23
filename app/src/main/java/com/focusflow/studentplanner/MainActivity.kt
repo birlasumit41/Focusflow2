@@ -1052,7 +1052,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 }
                                 dragAmount = 0f
                             },
-                            onHorizontalDragCancel = { dragAmount = 0f }
+                            onDragCancel = { dragAmount = 0f }
                         )
                     },
                     verticalArrangement = Arrangement.spacedBy(16.dp)
