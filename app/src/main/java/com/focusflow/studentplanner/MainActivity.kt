@@ -1144,6 +1144,37 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
                                     StatCard("LEFT", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
                                 }
+                                if (tasks.isNotEmpty()) {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(20.dp),
+                                        colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40))
+                                    ) {
+                                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text("YOUR PROGRESS", color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                                Text("${(progress * 100).toInt()}%", color = Color.White, fontWeight = FontWeight.Bold)
+                                            }
+                                            Spacer(Modifier.height(10.dp))
+                                            LinearProgressIndicator(
+                                                progress = progress,
+                                                modifier = Modifier.fillMaxWidth().height(8.dp),
+                                                color = Color(0xFFB99AFF),
+                                                trackColor = Color(0xFF393253)
+                                            )
+                                            Spacer(Modifier.height(8.dp))
+                                            Text(
+                                                if (completed == tasks.size) "Amazing! Every task is complete." else "$completed of ${tasks.size} tasks completed — keep going!",
+                                                color = AppMuted,
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                        }
+                                    }
+                                }
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = RoundedCornerShape(22.dp),
