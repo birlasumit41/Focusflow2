@@ -344,6 +344,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var taskPendingDelete by remember { mutableStateOf<FocusTask?>(null) }
     var showClearCompletedConfirm by remember { mutableStateOf(false) }
     var showAssistant by remember { mutableStateOf(false) }
+    var calendarDateMillis by remember { mutableLongStateOf(Calendar.getInstance().timeInMillis) }
     var assistantDraft by remember { mutableStateOf("") }
     val assistantMessages = remember { mutableStateListOf<Pair<Boolean, String>>() }
 
@@ -1093,6 +1094,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 task,
                                 calendar.timeInMillis
                             )
+                            updateTask(task.copy(reminderAt = calendar.timeInMillis))
 
                             android.widget.Toast.makeText(
                                 context,
@@ -1710,8 +1712,20 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             BrainGymCard(isBreak = isBreak)
                         }
                         AppTab.CALENDAR -> {
-                            val today = Calendar.getInstance()
-                            val dateLabel = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", java.util.Locale.getDefault()).format(today.time)
+                            val selectedDay = Calendar.getInstance().apply {
+                                timeInMillis = calendarDateMillis
+                                set(Calendar.HOUR_OF_DAY, 0)
+                                set(Calendar.MINUTE, 0)
+                                set(Calendar.SECOND, 0)
+                                set(Calendar.MILLISECOND, 0)
+                            }
+                            val selectedDayStart = selectedDay.timeInMillis
+                            val selectedDayEnd = selectedDayStart + 24L * 60L * 60L * 1000L
+                            val selectedDateTasks = tasks.filter { task ->
+                                val reminder = task.reminderAt
+                                reminder != null && reminder >= selectedDayStart && reminder < selectedDayEnd
+                            }
+                            val dateLabel = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", java.util.Locale.getDefault()).format(selectedDay.time)
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(24.dp),
