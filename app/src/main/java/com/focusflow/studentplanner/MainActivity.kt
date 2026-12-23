@@ -1459,6 +1459,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     }
                                 }
+                                if (completed > 0) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text("$completed completed task(s)", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                        TextButton(onClick = { showClearCompletedConfirm = true }) {
+                                            Text("Clear completed", color = Color(0xFFFF9292))
+                                        }
+                                    }
+                                }
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = RoundedCornerShape(22.dp),
