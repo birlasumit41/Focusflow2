@@ -368,6 +368,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     val progress = remember(tasks, completed) {
         if (tasks.isEmpty()) 0f else completed.toFloat() / tasks.size
     }
+    val pendingTasks = remember(tasks) { tasks.filterNot { it.done } }
 
     fun saveTasks(updated: List<FocusTask>) {
         scope.launch {
@@ -499,7 +500,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                    break
                 }
 
-                delay(250)
+                delay(1000)
             }
         }
     }
@@ -1634,7 +1635,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 }
                             }
                             Text("UP NEXT", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                            val pendingTasks = tasks.filterNot { it.done }
                             if (pendingTasks.isEmpty()) {
                                 Text("You're all caught up. Add a task whenever you're ready.", color = AppMuted)
                             } else {
