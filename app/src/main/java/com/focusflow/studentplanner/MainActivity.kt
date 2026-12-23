@@ -1080,13 +1080,32 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     Spacer(Modifier.height(20.dp))
-                                    Text(
-                                        "%02d:%02d".format(secondsLeft / 60, secondsLeft % 60),
-                                        style = MaterialTheme.typography.displayLarge,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = Color.White,
-                                        letterSpacing = 1.sp
-                                    )
+                                    Box(
+                                        modifier = Modifier.size(220.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        val timerTotal = if (isBreak) customBreak else customFocus
+                                        val timerProgress = if (timerTotal > 0L) {
+                                            (secondsLeft.toFloat() / timerTotal.toFloat()).coerceIn(0f, 1f)
+                                        } else 0f
+                                        CircularProgressIndicator(
+                                            progress = { timerProgress },
+                                            modifier = Modifier.fillMaxSize(),
+                                            strokeWidth = 11.dp,
+                                            color = Color(0xFFB99AFF),
+                                            trackColor = Color(0xFF40345E)
+                                        )
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(
+                                                "%02d:%02d".format(secondsLeft / 60, secondsLeft % 60),
+                                                style = MaterialTheme.typography.displayMedium,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                color = Color.White,
+                                                letterSpacing = 1.sp
+                                            )
+                                            Text(if (isRunning) "IN PROGRESS" else "READY WHEN YOU ARE", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+                                        }
+                                    }
                                     Spacer(Modifier.height(8.dp))
                                     Text(
                                         if (isRunning) "Stay focused..." else "Session $sessions completed",
