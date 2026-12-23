@@ -1035,7 +1035,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 )
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
-                                                    Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                    Text(
+                                                        "● ${task.priority} priority",
+                                                        color = when (task.priority) {
+                                                            "High" -> Color(0xFFFF8585)
+                                                            "Medium" -> Color(0xFFFFC66D)
+                                                            else -> Color(0xFF75D6B0)
+                                                        },
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        fontWeight = FontWeight.SemiBold
+                                                    )
                                                 }
                                                 TextButton(onClick = {
                                                     editingTask = task
@@ -1168,7 +1177,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
-                                                    Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                    Text(
+                                                        "● ${task.priority} priority",
+                                                        color = when (task.priority) {
+                                                            "High" -> Color(0xFFFF8585)
+                                                            "Medium" -> Color(0xFFFFC66D)
+                                                            else -> Color(0xFF75D6B0)
+                                                        },
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        fontWeight = FontWeight.SemiBold
+                                                    )
                                                 }
                                                 TextButton(onClick = {
                                                     editingTask = task
@@ -1373,7 +1391,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                             Column(Modifier.weight(1f)) {
                                                 Text(task.title, fontWeight = FontWeight.SemiBold)
-                                                Text("${task.priority} priority", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                                Text(
+                                                        "● ${task.priority} priority",
+                                                        color = when (task.priority) {
+                                                            "High" -> Color(0xFFFF8585)
+                                                            "Medium" -> Color(0xFFFFC66D)
+                                                            else -> Color(0xFF75D6B0)
+                                                        },
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        fontWeight = FontWeight.SemiBold
+                                                    )
                                             }
                                             Checkbox(
                                                 checked = task.done,
