@@ -1096,7 +1096,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
-                            Text("Your next 4 tasks", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                            Text("Your top 4 tasks • priority sorted", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                         }
                         TextButton(onClick = { selectedTab = AppTab.TASKS }) {
                             Text("View all  →", color = AppPurple, fontWeight = FontWeight.Bold)
@@ -1136,11 +1136,38 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 )
 
-                                Text(
-                                    task.title,
+                                Column(
                                     modifier = Modifier.weight(1f),
-                                    color = Color.White
-                                )
+                                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                                ) {
+                                    Text(
+                                        task.title,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            task.priority.uppercase(),
+                                            color = when (task.priority) {
+                                                "High" -> Color(0xFFFF8585)
+                                                "Medium" -> Color(0xFFFFC66D)
+                                                else -> Color(0xFF75D6B0)
+                                            },
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        if (task.reminderAt != null) {
+                                            Text(
+                                                "• " + formatTaskReminder(task.reminderAt).removePrefix("Reminder • "),
+                                                color = if (!task.done && task.reminderAt < System.currentTimeMillis()) Color(0xFFFFC66D) else AppMuted,
+                                                style = MaterialTheme.typography.labelSmall
+                                            )
+                                        }
+                                    }
+                                }
                                 
                                 TextButton(
                                     onClick = {
