@@ -1725,7 +1725,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text("Daily completion", color = AppMuted, style = MaterialTheme.typography.labelMedium)
+                                        Text("Overall task completion", color = AppMuted, style = MaterialTheme.typography.labelMedium)
                                         Text("${(progress * 100).toInt()}%", color = Color.White, fontWeight = FontWeight.Bold)
                                     }
                                     Spacer(Modifier.height(8.dp))
@@ -1764,7 +1764,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                             }
-                            Text("UP NEXT", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Text("PENDING TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             if (pendingTasks.isEmpty()) {
                                 Text("You're all caught up. Add a task whenever you're ready.", color = AppMuted)
                             } else {
