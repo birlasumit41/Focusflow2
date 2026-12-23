@@ -622,6 +622,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         lineHeight = 36.sp
                     )
                     Text(
+                        java.text.SimpleDateFormat("EEEE, d MMMM", java.util.Locale.getDefault()).format(Calendar.getInstance().time),
+                        color = Color(0xFFC9B7F5),
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
                         "A little progress every day adds up.",
                         color = AppMuted,
                         style = MaterialTheme.typography.bodyMedium
@@ -1001,7 +1008,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             singleLine = true
                                         )
                                         Spacer(Modifier.height(12.dp))
-                                        Text("Category", color = AppMuted, style = MaterialTheme.typography.labelLarge)
+                                        Text("Priority", color = AppMuted, style = MaterialTheme.typography.labelLarge)
                                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                             listOf("Low", "Medium", "High").forEach { level ->
                                                 FilterChip(
