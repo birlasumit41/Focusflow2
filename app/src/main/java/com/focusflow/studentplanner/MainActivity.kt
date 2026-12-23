@@ -395,7 +395,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             bottomBar = {
     NavigationBar(
     containerColor = AppCard,
-    modifier = Modifier.height(76.dp)
+    modifier = Modifier.height(84.dp),
+    tonalElevation = 8.dp
 ) {
         AppTab.values().forEach { tab ->
             NavigationBarItem(
@@ -412,12 +413,24 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppTab.CALENDAR -> "▦"
                             AppTab.PROFILE -> "●"
                         },
-                        fontSize = if (tab == AppTab.FOCUS) 30.sp else 24.sp
+                        fontSize = if (tab == AppTab.FOCUS) 35.sp else 25.sp,
+                        fontWeight = if (selectedTab == tab) FontWeight.Bold else FontWeight.Normal
                     )
                 },
                 label = {
-                    Text(tab.title)
-                }
+                    Text(
+                        tab.title,
+                        fontSize = 11.sp,
+                        fontWeight = if (selectedTab == tab) FontWeight.SemiBold else FontWeight.Medium
+                    )
+                },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = AppPurple,
+                    selectedTextColor = AppPurple,
+                    indicatorColor = Color(0xFF30264D),
+                    unselectedIconColor = AppMuted,
+                    unselectedTextColor = AppMuted
+                )
             )
         }
     }
@@ -428,12 +441,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         Column {
                             Text(
                                 "FocusFlow",
-                                fontWeight = FontWeight.Bold
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                letterSpacing = 0.2.sp
                             )
                             Text(
                                 "Make every moment count",
                                 color = AppMuted,
-                                style = MaterialTheme.typography.labelSmall
+                                style = MaterialTheme.typography.labelMedium
                             )
                         }
                     },
@@ -580,11 +595,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     Text(
                         "Your productivity",
                         style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        "Small steps. Big achievements.",
-                        color = AppMuted
+                        "Plan with purpose. Make today count.",
+                        color = AppMuted,
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
 
@@ -593,11 +609,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         colors = CardDefaults.cardColors(
                             containerColor = AppCard
                         ),
-                        shape = RoundedCornerShape(22.dp),
+                        shape = RoundedCornerShape(24.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Column(Modifier.padding(20.dp)) {
-                            Text("DAILY PROGRESS", color = AppPurple)
+                        Column(Modifier.padding(22.dp)) {
+                            Text(
+                                "DAILY PROGRESS",
+                                color = AppPurple,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.sp
+                            )
                             Spacer(Modifier.height(10.dp))
                             Text(
                                 "$completed / ${tasks.size} tasks completed",
@@ -911,10 +932,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         AppTab.FOCUS -> {
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(28.dp),
+                                shape = RoundedCornerShape(30.dp),
                                 colors = CardDefaults.cardColors(
                                     containerColor = Color(0xFF211B40)
-                                )
+                                ),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                             ) {
                                 Column(
                                     modifier = Modifier
@@ -923,17 +945,19 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        if (isBreak) "BREAK TIME" else "FOCUS SESSION",
+                                        if (isBreak) "☕  BREAK TIME" else "✦  FOCUS SESSION",
                                         color = Color(0xFFB99AFF),
                                         fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.2.sp,
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     Spacer(Modifier.height(20.dp))
                                     Text(
                                         "%02d:%02d".format(secondsLeft / 60, secondsLeft % 60),
                                         style = MaterialTheme.typography.displayLarge,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.White
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = Color.White,
+                                        letterSpacing = 1.sp
                                     )
                                     Spacer(Modifier.height(8.dp))
                                     Text(
