@@ -229,7 +229,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var taskName by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf("Medium") }
     var taskSearch by remember { mutableStateOf("") }
-    var taskFilter by remember { mutableStateOf("All") }\n    var isTaskSearchActive by remember { mutableStateOf(false) }
+    var taskFilter by remember { mutableStateOf("All") }
+    var isTaskSearchActive by remember { mutableStateOf(false) }
     var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
     var reminderTime by remember { mutableLongStateOf(0L) }
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
