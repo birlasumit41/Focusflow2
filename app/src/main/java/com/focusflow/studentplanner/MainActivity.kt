@@ -500,6 +500,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
 
             context.sendBroadcast(completeIntent)
+            // Persist the expired state so reopening the app cannot revive an old session.
+            saveTimer(0L, false, 0L, isBreak, sessions)
         }
 
         timerReady = true
@@ -515,9 +517,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 secondsLeft = remaining
 
                 if (remaining <= 0L) {
-                   isRunning = false
-                   endTime = 0L
-                   break
+                    secondsLeft = 0L
+                    isRunning = false
+                    endTime = 0L
+                    cancelTimerAlarm()
+                    saveTimer(0L, false, 0L, isBreak, sessions)
+                    break
                 }
 
                 delay(1000)
