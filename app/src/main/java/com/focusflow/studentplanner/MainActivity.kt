@@ -872,25 +872,51 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
                             Text("Keep every important thing in one place.", color = AppMuted)
-                            Card(
+
+                            Text(
+                                "FIND A TASK",
+                                color = AppPurple,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.sp
+                            )
+                            OutlinedTextField(
+                                value = taskSearch,
+                                onValueChange = { taskSearch = it },
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(22.dp),
-                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                                placeholder = { Text("Search your tasks...") },
+                                singleLine = true,
+                                shape = RoundedCornerShape(16.dp),
+                                trailingIcon = {
+                                    if (taskSearch.isNotEmpty()) {
+                                        TextButton(onClick = { taskSearch = "" }) {
+                                            Text("Clear")
+                                        }
+                                    }
+                                }
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Column(Modifier.padding(18.dp)) {
-                                    Text("CREATE A TASK", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                                    Spacer(Modifier.height(12.dp))
-                                    OutlinedTextField(
-                                        value = taskName,
-                                        onValueChange = { taskName = it },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        placeholder = { Text("What do you need to do?") },
-                                        shape = RoundedCornerShape(14.dp),
-                                        singleLine = true
+                                listOf("All", "Pending", "Completed", "High").forEach { filter ->
+                                    FilterChip(
+                                        selected = taskFilter == filter,
+                                        onClick = { taskFilter = filter },
+                                        label = { Text(filter, fontSize = 11.sp) },
+                                        modifier = Modifier.weight(1f)
                                     )
-                                    Spacer(Modifier.height(12.dp))
-                                    Text("Priority", color = AppMuted, style = MaterialTheme.typography.labelLarge)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                }
+                            }
+                            Text(
+                                if (taskSearch.isBlank() && taskFilter == "All")
+                                    "${tasks.size} tasks in your planner"
+                                else
+                                    "${visibleTasks.size} matching tasks",
+                                color = AppMuted,
+                                style = MaterialTheme.typography.labelMedium
+                            )
+
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         listOf("Low", "Medium", "High").forEach { level ->
                                             FilterChip(
                                                 selected = priority == level,
@@ -926,25 +952,27 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
                                 StatCard("LEFT", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
                             }
+
                             Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                            OutlinedTextField(
-                                value = taskSearch,
-                                onValueChange = { taskSearch = it },
+                            Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text("Search your tasks...") },
-                                singleLine = true,
-                                shape = RoundedCornerShape(14.dp)
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                                listOf("All", "Pending", "Completed", "High").forEach { filter ->
-                                    FilterChip(
-                                        selected = taskFilter == filter,
-                                        onClick = { taskFilter = filter },
-                                        label = { Text(filter) }
+                                shape = RoundedCornerShape(22.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Column(Modifier.padding(18.dp)) {
+                                    Text("CREATE A TASK", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                    Spacer(Modifier.height(12.dp))
+                                    OutlinedTextField(
+                                        value = taskName,
+                                        onValueChange = { taskName = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        placeholder = { Text("What do you need to do?") },
+                                        shape = RoundedCornerShape(14.dp),
+                                        singleLine = true
                                     )
-                                }
-                            }
-                            if (tasks.isEmpty()) {
+                                    Spacer(Modifier.height(12.dp))
+                                    Text("Priority", color = AppMuted, style = MaterialTheme.typography.labelLarge)
+                                    if (tasks.isEmpty()) {
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
                                     colors = CardDefaults.cardColors(containerColor = AppCard),
@@ -1001,6 +1029,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                             }
+                        }
                         }
                         AppTab.FOCUS -> {
                             Card(
