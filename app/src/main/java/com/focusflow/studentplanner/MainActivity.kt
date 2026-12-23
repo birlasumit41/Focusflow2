@@ -186,6 +186,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         timeInMillis,
         pendingIntent
     )
+    android.util.Log.d(
+    "FocusFlow",
+    "Alarm successfully scheduled"
+)
 }
 
     val preferences by context.dataStore.data.collectAsState(
