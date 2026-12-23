@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -593,6 +594,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         }
                     },
                     actions = {
+                        IconButton(
+                            onClick = {
+                                selectedTab = AppTab.TASKS
+                                isTaskSearchActive = true
+                            }
+                        ) {
+                            Icon(Icons.Filled.Search, contentDescription = "Search tasks", tint = AppPurple)
+                        }
                         IconButton(onClick = { showAssistant = true }) {
                             Text("✦", fontSize = 22.sp, color = AppPurple)
                         }
@@ -1834,10 +1843,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Spacer(Modifier.height(8.dp))
                                         Text("QUICK FOCUS PRESETS", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
                                         Row(
-                                            modifier = Modifier.fillMaxWidth(),
+                                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            listOf(25L, 50L, 90L).forEach { minutes ->
+                                            listOf(25L, 50L, 90L, 120L, 180L, 240L, 300L).forEach { minutes ->
                                                 FilterChip(
                                                     selected = customFocus == minutes * 60L,
                                                     onClick = {
@@ -1852,8 +1861,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         }
                                                     },
                                                     enabled = timerReady && !isRunning,
-                                                    label = { Text("${minutes} min") },
-                                                    modifier = Modifier.weight(1f)
+                                                    label = { Text("${minutes} min") }
                                                 )
                                             }
                                         }
