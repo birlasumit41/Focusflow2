@@ -1446,11 +1446,27 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             }
                                         }
                                     } else {
-                                        Text(
-                                            "No matching tasks. Try another search or filter.",
-                                            color = AppMuted,
-                                            modifier = Modifier.padding(vertical = 20.dp)
-                                        )
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Text(
+                                                "No matching tasks",
+                                                color = Color.White,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            Text(
+                                                "Try a different keyword or clear the current filters.",
+                                                color = AppMuted,
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                            TextButton(onClick = {
+                                                taskSearch = ""
+                                                taskFilter = "All"
+                                            }) {
+                                                Text("Clear search & filters", color = AppPurple)
+                                            }
+                                        }
                                     }
                                 } else {
                                     LazyColumn(
@@ -1651,7 +1667,24 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 if (tasks.isEmpty()) {
                                     Text("Nothing on your list yet. Add your first task above.", color = AppMuted)
                                 } else if (visibleTasks.isEmpty()) {
-                                    Text("No tasks in this filter. Try another one.", color = AppMuted)
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text("No matching tasks", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                        Text(
+                                            "Try another keyword or clear the current filters.",
+                                            color = AppMuted,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                        TextButton(onClick = {
+                                            taskSearch = ""
+                                            taskFilter = "All"
+                                            isTaskSearchActive = false
+                                        }) {
+                                            Text("Clear search & filters", color = AppPurple)
+                                        }
+                                    }
                                 } else {
                                     LazyColumn(
                                         modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
