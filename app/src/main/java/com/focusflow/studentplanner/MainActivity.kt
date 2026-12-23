@@ -942,7 +942,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
-                    .padding(horizontal = 18.dp)
+                    .padding(horizontal = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 item {
