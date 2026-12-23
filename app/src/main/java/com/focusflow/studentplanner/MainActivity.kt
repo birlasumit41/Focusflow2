@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.rememberScrollState
@@ -1285,15 +1286,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }) { Text("Close", color = AppPurple) }
                                 }
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     listOf("All", "Pending", "Completed", "High").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = { taskFilter = filter },
-                                            label = { Text(filter, fontSize = 11.sp) },
-                                            modifier = Modifier.weight(1f)
+                                            label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
                                 }
@@ -1510,15 +1510,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     listOf("All", "Pending", "Completed", "High").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = { taskFilter = filter },
-                                            label = { Text(filter, fontSize = 11.sp) },
-                                            modifier = Modifier.weight(1f)
+                                            label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
                                 }
