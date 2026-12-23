@@ -412,7 +412,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppTab.CALENDAR -> "▦"
                             AppTab.PROFILE -> "●"
                         },
-                        fontSize = 24.sp
+                        fontSize = if (tab == AppTab.FOCUS) 30.sp else 24.sp
                     )
                 },
                 label = {
@@ -444,50 +444,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 )
             }
         ) { padding ->
-            if (selectedTab == AppTab.HOME) {
-            if (editingTask != null) {
-    AlertDialog(
-        onDismissRequest = { editingTask = null },
-        title = { Text("Edit Task") },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = editTaskName,
-                    onValueChange = { editTaskName = it },
-                    label = { Text("Task name") }
-                )
-                Spacer(Modifier.height(10.dp))
-                listOf("Low", "Medium", "High").forEach {
-                    FilterChip(
-                        selected = editPriority == it,
-                        onClick = { editPriority = it },
-                        label = { Text(it) }
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                editingTask?.let {
-                    updateTask(
-                        it.copy(
-                            title = editTaskName.trim(),
-                            priority = editPriority
-                        )
-                    )
-                }
-                editingTask = null
-            }) {
-                Text("Save")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = { editingTask = null }) {
-                Text("Cancel")
-            }
-        }
-    )
-            }
             if (showCustomTimer) {
     AlertDialog(
         onDismissRequest = { showCustomTimer = false },
@@ -567,6 +523,51 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         }
     )
             }
+            if (selectedTab == AppTab.HOME) {
+            if (editingTask != null) {
+    AlertDialog(
+        onDismissRequest = { editingTask = null },
+        title = { Text("Edit Task") },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = editTaskName,
+                    onValueChange = { editTaskName = it },
+                    label = { Text("Task name") }
+                )
+                Spacer(Modifier.height(10.dp))
+                listOf("Low", "Medium", "High").forEach {
+                    FilterChip(
+                        selected = editPriority == it,
+                        onClick = { editPriority = it },
+                        label = { Text(it) }
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                editingTask?.let {
+                    updateTask(
+                        it.copy(
+                            title = editTaskName.trim(),
+                            priority = editPriority
+                        )
+                    )
+                }
+                editingTask = null
+            }) {
+                Text("Save")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { editingTask = null }) {
+                Text("Cancel")
+            }
+        }
+    )
+            }
+
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -643,173 +644,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         )
                     }
                 }
-
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFF211B40)
-                        )
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                if (isBreak) "BREAK TIME" else "FOCUS SESSION",
-                                color = Color(0xFFB99AFF),
-                                fontWeight = FontWeight.Bold
-                            )
-
-                            Spacer(Modifier.height(12.dp))
-
-                            Text(
-                                "%02d:%02d".format(
-                                    secondsLeft / 60,
-                                    secondsLeft % 60
-                                ),
-                                style = MaterialTheme.typography.displayLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-
-                            Text(
-                                if (isRunning) "Stay focused..."
-                                else "Session $sessions completed",
-                                color = AppMuted
-                            )
-
-                            Spacer(Modifier.height(18.dp))
-
-                            LinearProgressIndicator(
-                                progress = {
-                                    val total = if (isBreak)
-                                         customBreak else customFocus
-                                    1f - (secondsLeft.toFloat() / total)
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(8.dp),
-                                color = AppPurple,
-                                trackColor = Color(0xFF40345E)
-                            )
-
-                            Spacer(Modifier.height(18.dp))
-
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Button(
-                                    enabled = timerReady,
-                                    onClick = {
-                                        if (isRunning) {
-                                            val remaining = (
-                                                (endTime - System.currentTimeMillis() + 999) / 1000
-                                            ).coerceAtLeast(0L)
-
-                                            secondsLeft = remaining
-                                            isRunning = false
-                                            endTime = 0L
-
-                                            cancelTimerAlarm()
-
-                                            saveTimer(
-                                                remaining,
-                                                false,
-                                                0L,
-                                                isBreak,
-                                                sessions
-                                            )
-                                        } else if (secondsLeft > 0L) {
-                                            endTime =
-                                                System.currentTimeMillis() +
-                                                secondsLeft * 1000L
-
-                                            isRunning = true
-                                            
-                                            scheduleTimerAlarm(endTime)
-
-                                            saveTimer(
-                                                secondsLeft,
-                                                true,
-                                                endTime,
-                                                isBreak,
-                                                sessions
-                                            )
-                                        }
-                                    }
-                                ) {
-                                    Text(if (isRunning) "Pause" else "Start")
-                                }
-
-                                OutlinedButton(
-                                    enabled = timerReady,
-                                    onClick = {
-                                        isRunning = false
-                                        endTime = 0L
-                                        secondsLeft = if (isBreak)
-                                          customBreak else customFocus
-
-                                        cancelTimerAlarm()
-
-                                        saveTimer(
-                                            secondsLeft,
-                                            false,
-                                            0L,
-                                            isBreak,
-                                            sessions
-                                        )
-                                    }
-                                ) {
-                                    Text("Reset")
-                                }
-                            }
-
-                            TextButton(
-                                enabled = timerReady && !isRunning,
-                                onClick = {
-                                    isBreak = !isBreak
-                                    cancelTimerAlarm()
-                                    
-                                    secondsLeft = if (isBreak)
-                                       customBreak else customFocus
-
-                                    saveTimer(
-                                        secondsLeft,
-                                        false,
-                                        0L,
-                                        isBreak,
-                                        sessions
-                                    )
-                                }
-                            ) {
-                                Text(
-                                    if (isBreak) "Switch to Focus"
-                                    else "Switch to Break",
-                                    color = Color(0xFFB99AFF)
-                                )
-                            }
-                        }
-                    }
-                }
-                                item {
-                    TextButton(
-                        enabled = timerReady && !isRunning,
-                        onClick = {
-                            focusInput = (customFocus / 60L).toString()
-                            breakInput = (customBreak / 60L).toString()
-                            showCustomTimer = true
-                        }
-                    ) {
-                        Text(
-                            "⚙ Customize Timer",
-                            color = AppPurple
-                        )
-                    }
-                                }
 
                 item {
                     Text(
@@ -1075,32 +909,112 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                         }
                         AppTab.FOCUS -> {
-                            Text(if (isBreak) "BREAK TIME" else "FOCUS SESSION", color = AppPurple)
-                            Text("%02d:%02d".format(secondsLeft / 60, secondsLeft % 60), style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
-                            Text("Sessions completed: " + sessions, color = AppMuted)
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Button(enabled = timerReady, onClick = {
-                                    if (isRunning) {
-                                        val remaining = ((endTime - System.currentTimeMillis() + 999) / 1000).coerceAtLeast(0L)
-                                        secondsLeft = remaining; isRunning = false; endTime = 0L; cancelTimerAlarm()
-                                        saveTimer(remaining, false, 0L, isBreak, sessions)
-                                    } else if (secondsLeft > 0L) {
-                                        endTime = System.currentTimeMillis() + secondsLeft * 1000L; isRunning = true
-                                        scheduleTimerAlarm(endTime); saveTimer(secondsLeft, true, endTime, isBreak, sessions)
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(28.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = Color(0xFF211B40)
+                                )
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(24.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(
+                                        if (isBreak) "BREAK TIME" else "FOCUS SESSION",
+                                        color = Color(0xFFB99AFF),
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Spacer(Modifier.height(20.dp))
+                                    Text(
+                                        "%02d:%02d".format(secondsLeft / 60, secondsLeft % 60),
+                                        style = MaterialTheme.typography.displayLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(
+                                        if (isRunning) "Stay focused..." else "Session $sessions completed",
+                                        color = AppMuted
+                                    )
+                                    Spacer(Modifier.height(24.dp))
+                                    LinearProgressIndicator(
+                                        progress = {
+                                            val total = if (isBreak) customBreak else customFocus
+                                            if (total > 0L) 1f - (secondsLeft.toFloat() / total) else 0f
+                                        },
+                                        modifier = Modifier.fillMaxWidth().height(8.dp),
+                                        color = AppPurple,
+                                        trackColor = Color(0xFF40345E)
+                                    )
+                                    Spacer(Modifier.height(24.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    ) {
+                                        Button(
+                                            enabled = timerReady,
+                                            modifier = Modifier.weight(1f).height(52.dp),
+                                            onClick = {
+                                                if (isRunning) {
+                                                    val remaining = ((endTime - System.currentTimeMillis() + 999) / 1000).coerceAtLeast(0L)
+                                                    secondsLeft = remaining
+                                                    isRunning = false
+                                                    endTime = 0L
+                                                    cancelTimerAlarm()
+                                                    saveTimer(remaining, false, 0L, isBreak, sessions)
+                                                } else if (secondsLeft > 0L) {
+                                                    endTime = System.currentTimeMillis() + secondsLeft * 1000L
+                                                    isRunning = true
+                                                    scheduleTimerAlarm(endTime)
+                                                    saveTimer(secondsLeft, true, endTime, isBreak, sessions)
+                                                }
+                                            }
+                                        ) {
+                                            Text(if (isRunning) "Pause" else "Start")
+                                        }
+                                        OutlinedButton(
+                                            enabled = timerReady,
+                                            modifier = Modifier.weight(1f).height(52.dp),
+                                            onClick = {
+                                                isRunning = false
+                                                endTime = 0L
+                                                secondsLeft = if (isBreak) customBreak else customFocus
+                                                cancelTimerAlarm()
+                                                saveTimer(secondsLeft, false, 0L, isBreak, sessions)
+                                            }
+                                        ) {
+                                            Text("Reset")
+                                        }
                                     }
-                                }) { Text(if (isRunning) "Pause" else "Start") }
-                                OutlinedButton(enabled = timerReady, onClick = {
-                                    isRunning = false; endTime = 0L; secondsLeft = if (isBreak) customBreak else customFocus
-                                    cancelTimerAlarm(); saveTimer(secondsLeft, false, 0L, isBreak, sessions)
-                                }) { Text("Reset") }
+                                    Spacer(Modifier.height(12.dp))
+                                    TextButton(
+                                        enabled = timerReady && !isRunning,
+                                        onClick = {
+                                            isBreak = !isBreak
+                                            cancelTimerAlarm()
+                                            secondsLeft = if (isBreak) customBreak else customFocus
+                                            saveTimer(secondsLeft, false, 0L, isBreak, sessions)
+                                        }
+                                    ) {
+                                        Text(if (isBreak) "Switch to Focus" else "Switch to Break")
+                                    }
+                                    OutlinedButton(
+                                        enabled = timerReady && !isRunning,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        onClick = {
+                                            focusInput = (customFocus / 60L).toString()
+                                            breakInput = (customBreak / 60L).toString()
+                                            showCustomTimer = true
+                                        }
+                                    ) {
+                                        Text("⚙  Customize Timer")
+                                    }
+                                }
                             }
-                            TextButton(enabled = timerReady && !isRunning, onClick = {
-                                isBreak = !isBreak; secondsLeft = if (isBreak) customBreak else customFocus
-                                saveTimer(secondsLeft, false, 0L, isBreak, sessions)
-                            }) { Text(if (isBreak) "Switch to Focus" else "Switch to Break") }
-                            TextButton(enabled = timerReady && !isRunning, onClick = {
-                                focusInput = (customFocus / 60L).toString(); breakInput = (customBreak / 60L).toString(); showCustomTimer = true
-                            }) { Text("Customize Timer") }
                         }
                         AppTab.CALENDAR -> {
                             Text("Calendar planning", color = AppMuted)
