@@ -1227,8 +1227,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         )
                                     }
                                 } else {
-                                    visibleTasks.forEach { task ->
-                                        Card(
+                                    LazyColumn(
+                                        modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        items(visibleTasks, key = { it.id }) { task ->
+                                            Card(
                                             colors = CardDefaults.cardColors(
                                                 containerColor = if (task.done) Color(0xFF202A35) else AppCard
                                             ),
@@ -1267,6 +1271,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     Text("Delete", color = Color(0xFFFF9292))
                                                 }
                                             }
+                                        }
                                         }
                                     }
                                 }
@@ -1405,8 +1410,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 } else if (visibleTasks.isEmpty()) {
                                     Text("No tasks in this filter. Try another one.", color = AppMuted)
                                 } else {
-                                    visibleTasks.forEach { task ->
-                                        Card(
+                                    LazyColumn(
+                                        modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        items(visibleTasks, key = { it.id }) { task ->
+                                            Card(
                                             colors = CardDefaults.cardColors(
                                                 containerColor = if (task.done) Color(0xFF202A35) else AppCard
                                             ),
@@ -1442,6 +1451,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     Text("Delete", color = Color(0xFFFF9292))
                                                 }
                                             }
+                                        }
                                         }
                                     }
                                 }
