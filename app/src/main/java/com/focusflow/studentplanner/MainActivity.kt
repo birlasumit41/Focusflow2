@@ -391,6 +391,34 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     ) {
         Scaffold(
             containerColor = AppBg,
+            bottomBar = {
+    NavigationBar(
+        containerColor = AppCard
+    ) {
+        AppTab.values().forEach { tab ->
+            NavigationBarItem(
+                selected = selectedTab == tab,
+                onClick = {
+                    selectedTab = tab
+                },
+                icon = {
+                    Text(
+                        when (tab) {
+                            AppTab.HOME -> "⌂"
+                            AppTab.TASKS -> "☷"
+                            AppTab.FOCUS -> "◷"
+                            AppTab.CALENDAR -> "▦"
+                            AppTab.PROFILE -> "●"
+                        }
+                    )
+                },
+                label = {
+                    Text(tab.title)
+                }
+            )
+        }
+    }
+},
             topBar = {
                 TopAppBar(
                     title = {
