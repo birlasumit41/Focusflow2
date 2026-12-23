@@ -540,7 +540,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppTab.CALENDAR -> "▦"
                             AppTab.PROFILE -> "●"
                         },
-                        fontSize = if (tab == AppTab.FOCUS) 37.sp else 25.sp,
+                        fontSize = 26.sp,
                         fontWeight = if (selectedTab == tab) FontWeight.Bold else FontWeight.Normal
                     )
                 },
