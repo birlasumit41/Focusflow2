@@ -373,6 +373,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 "Pending" -> !task.done
                 "Completed" -> task.done
                 "High" -> task.priority == "High"
+                "Reminders" -> task.reminderAt != null
                 else -> true
             }
             matchesSearch && matchesFilter
@@ -1301,7 +1302,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    listOf("All", "Pending", "Completed", "High").forEach { filter ->
+                                    listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = { taskFilter = filter },
@@ -1387,6 +1388,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         fontWeight = FontWeight.SemiBold
                                                     )
                                                     task.reminderAt?.let { reminder ->
+                                                        if (!task.done && reminder < System.currentTimeMillis()) {
+                                                            Text("⚠ Reminder time passed", color = Color(0xFFFFA36B), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                                                        }
                                                         Text(formatTaskReminder(reminder), color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                                     }
                                                 }
@@ -1537,7 +1541,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    listOf("All", "Pending", "Completed", "High").forEach { filter ->
+                                    listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = { taskFilter = filter },
