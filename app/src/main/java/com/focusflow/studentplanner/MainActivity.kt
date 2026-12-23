@@ -1883,6 +1883,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Spacer(Modifier.height(8.dp))
                                     Text("Your productivity", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Text("Consistency beats intensity.", color = AppMuted)
+                                    Spacer(Modifier.height(16.dp))
+                                    Text("${(progress * 100).toInt()}%", color = Color.White, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+                                    Text("OVERALL COMPLETION", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+                                    Spacer(Modifier.height(10.dp))
+                                    LinearProgressIndicator(
+                                        progress = { progress },
+                                        modifier = Modifier.fillMaxWidth().height(8.dp),
+                                        color = AppPurple,
+                                        trackColor = Color(0xFF34304A)
+                                    )
                                 }
                             }
                             Text("YOUR OVERVIEW", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
@@ -1892,7 +1902,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 StatCard("FOCUS SESSIONS", sessions.toString(), AppCard, Modifier.weight(1f))
-                                StatCard("TO DO", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
+                                StatCard("PENDING", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
                             }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
@@ -1900,27 +1910,27 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 colors = CardDefaults.cardColors(containerColor = AppCard)
                             ) {
                                 Column(Modifier.padding(18.dp)) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween
-                                    ) {
-                                        Text("Task completion", fontWeight = FontWeight.Bold)
-                                        Text("${(progress * 100).toInt()}%", color = AppPurple, fontWeight = FontWeight.Bold)
-                                    }
-                                    Spacer(Modifier.height(12.dp))
-                                    LinearProgressIndicator(
-                                        progress = { progress },
-                                        modifier = Modifier.fillMaxWidth().height(8.dp),
-                                        color = AppPurple,
-                                        trackColor = Color(0xFF34304A)
-                                    )
-                                    Spacer(Modifier.height(8.dp))
+                                    Text("Keep your momentum", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                    Spacer(Modifier.height(6.dp))
                                     Text(
-                                        if (tasks.isEmpty()) "Add your first task to start tracking progress."
-                                        else "$completed of ${tasks.size} tasks completed",
-                                        color = AppMuted,
-                                        style = MaterialTheme.typography.bodySmall
+                                        when {
+                                            tasks.isEmpty() -> "Create your first task and start building a routine."
+                                            completed == tasks.size -> "All tasks completed. Great work—plan your next step."
+                                            else -> "You have ${tasks.size - completed} task(s) left. One step at a time."
+                                        },
+                                        color = AppMuted
                                     )
+                                    Spacer(Modifier.height(14.dp))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        Button(
+                                            onClick = { selectedTab = AppTab.TASKS },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Open Tasks") }
+                                        OutlinedButton(
+                                            onClick = { selectedTab = AppTab.FOCUS },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Focus") }
+                                    }
                                 }
                             }
                             Card(
