@@ -1028,7 +1028,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         )
                     }
                 } else {
-                    items(tasks, key = { it.id }) { task ->
+                    items(tasks.take(4), key = { it.id }) { task ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(
@@ -1132,8 +1132,20 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     }
                 }
 
+                if (tasks.size > 4) {
+                    item {
+                        OutlinedButton(
+                            onClick = { selectedTab = AppTab.TASKS },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Text("View all ${tasks.size} tasks  →", color = AppPurple, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+
                 item {
-                    Spacer(Modifier.height(20.dp))
+                    Spacer(Modifier.height(12.dp))
                     Text(
                         "Stay consistent. Keep growing.",
                         color = AppMuted
