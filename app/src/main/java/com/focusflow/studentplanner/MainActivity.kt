@@ -570,7 +570,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     .padding(horizontal = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                if (selectedTab == AppTab.HOME) {
                 item {
                     Spacer(Modifier.height(8.dp))
                     Text(
