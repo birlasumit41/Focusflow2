@@ -34,6 +34,7 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.snapshotFlow
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -290,7 +291,7 @@ fun FocusFlowApp() {
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
     }
     LaunchedEffect(pagerState) {
-        kotlinx.coroutines.flow.snapshotFlow { pagerState.currentPage }.collect { page ->
+        snapshotFlow { pagerState.currentPage }.collect { page ->
             val tab = AppTab.values().getOrNull(page)
             if (tab != null && selectedTab != tab) selectedTab = tab
         }
@@ -1338,8 +1339,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp)
-
+                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     if (pageTab != AppTab.TASKS) {
