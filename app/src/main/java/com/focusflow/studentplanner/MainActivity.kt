@@ -159,6 +159,105 @@ private fun StatCard(
     }
 }
 
+@Composable
+private fun BrainGymCard(isBreak: Boolean) {
+    var gameOpen by remember { mutableStateOf(false) }
+    var cards by remember { mutableStateOf(listOf("🍀", "⭐", "🌙", "🔥", "🍀", "⭐", "🌙", "🔥").shuffled()) }
+    var opened by remember { mutableStateOf(listOf<Int>()) }
+    var matched by remember { mutableStateOf(setOf<Int>()) }
+    var moves by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(opened) {
+        if (opened.size == 2) {
+            if (cards[opened[0]] == cards[opened[1]]) {
+                matched = matched + opened
+                opened = emptyList()
+            } else {
+                delay(650)
+                opened = emptyList()
+            }
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF19243A))
+    ) {
+        Column(Modifier.fillMaxWidth().padding(18.dp)) {
+            Text("🧠  FOCUSFLOW BRAIN GYM", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                if (isBreak) "Give your mind a fun little workout." else "Mini mind games unlock during your break.",
+                color = AppMuted,
+                style = MaterialTheme.typography.bodySmall
+            )
+            Spacer(Modifier.height(12.dp))
+            Button(
+                onClick = { gameOpen = true },
+                enabled = isBreak,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(if (isBreak) "Play Memory Match" else "Available in Break Mode")
+            }
+        }
+    }
+
+    if (gameOpen) {
+        AlertDialog(
+            onDismissRequest = { gameOpen = false },
+            title = {
+                Column {
+                    Text("Memory Match 🧠")
+                    Text("Find all matching pairs • Moves: $moves", color = AppMuted, style = MaterialTheme.typography.labelMedium)
+                }
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    cards.chunked(4).forEachIndexed { rowIndex, rowCards ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            rowCards.forEachIndexed { columnIndex, emoji ->
+                                val index = rowIndex * 4 + columnIndex
+                                Card(
+                                    onClick = {
+                                        if (index !in matched && index !in opened && opened.size < 2) {
+                                            moves++
+                                            opened = opened + index
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f).height(58.dp),
+                                    colors = CardDefaults.cardColors(
+                                        containerColor = if (index in matched) Color(0xFF24513F)
+                                            else if (index in opened) Color(0xFF40345E) else AppCard
+                                    )
+                                ) {
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                        Text(if (index in matched || index in opened) emoji else "?", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (matched.size == cards.size) {
+                        Text("Brilliant! All pairs found in $moves moves 🎉", color = Color(0xFF75D6B0), fontWeight = FontWeight.Bold)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    cards = listOf("🍀", "⭐", "🌙", "🔥", "🍀", "⭐", "🌙", "🔥").shuffled()
+                    opened = emptyList()
+                    matched = emptySet()
+                    moves = 0
+                }) { Text("Restart") }
+            },
+            dismissButton = {
+                TextButton(onClick = { gameOpen = false }) { Text("Close") }
+            }
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FocusFlowApp() {
@@ -1477,6 +1576,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                             }
+                            Spacer(Modifier.height(18.dp))
+                            BrainGymCard(isBreak = isBreak)
                         }
                         AppTab.CALENDAR -> {
                             val today = Calendar.getInstance()
