@@ -1651,33 +1651,49 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(18.dp)
                                         ) {
-                                            Row(
-                                                Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                                                verticalAlignment = Alignment.CenterVertically
+                                            Column(
+                                                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)
                                             ) {
-                                                Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
-                                                Column(Modifier.weight(1f)) {
-                                                    Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
-                                                    Text(
-                                                        if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
-                                                        color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
-                                                            "High" -> Color(0xFFFF8585)
-                                                            "Medium" -> Color(0xFFFFC66D)
-                                                            else -> Color(0xFF75D6B0)
-                                                        },
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        fontWeight = FontWeight.SemiBold
-                                                    )
+                                                Row(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
+                                                    Column(Modifier.weight(1f)) {
+                                                        Text(
+                                                            task.title,
+                                                            color = if (task.done) AppMuted else Color.White,
+                                                            fontWeight = FontWeight.SemiBold,
+                                                            style = MaterialTheme.typography.bodyLarge
+                                                        )
+                                                        Spacer(Modifier.height(3.dp))
+                                                        Text(
+                                                            if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
+                                                            color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
+                                                                "High" -> Color(0xFFFF8585)
+                                                                "Medium" -> Color(0xFFFFC66D)
+                                                                else -> Color(0xFF75D6B0)
+                                                            },
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            fontWeight = FontWeight.SemiBold
+                                                        )
+                                                    }
                                                 }
-                                                TextButton(onClick = {
-                                                    editingTask = task
-                                                    editTaskName = task.title
-                                                    editPriority = task.priority
-                                                }) {
-                                                    Text("Edit", color = AppPurple)
-                                                }
-                                                TextButton(onClick = { taskPendingDelete = task }) {
-                                                    Text("Delete", color = Color(0xFFFF9292))
+                                                Row(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    horizontalArrangement = Arrangement.End,
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    TextButton(onClick = {
+                                                        editingTask = task
+                                                        editTaskName = task.title
+                                                        editPriority = task.priority
+                                                    }) {
+                                                        Text("Edit", color = AppPurple)
+                                                    }
+                                                    TextButton(onClick = { taskPendingDelete = task }) {
+                                                        Text("Delete", color = Color(0xFFFF9292))
+                                                    }
                                                 }
                                             }
                                         }
