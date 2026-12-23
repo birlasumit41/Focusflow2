@@ -236,6 +236,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var editingTask by remember { mutableStateOf<FocusTask?>(null) }
     var editTaskName by remember { mutableStateOf("") }
     var editPriority by remember { mutableStateOf("Medium") }
+    var taskPendingDelete by remember { mutableStateOf<FocusTask?>(null) }
+    var showClearCompletedConfirm by remember { mutableStateOf(false) }
 
     var isBreak by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(false) }
@@ -901,6 +903,40 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     when (selectedTab) {
                         AppTab.HOME -> Unit
                         AppTab.TASKS -> {
+                            if (taskPendingDelete != null) {
+                                AlertDialog(
+                                    onDismissRequest = { taskPendingDelete = null },
+                                    title = { Text("Delete task?") },
+                                    text = { Text("This task will be permanently removed from your list.") },
+                                    confirmButton = {
+                                        TextButton(onClick = {
+                                            taskPendingDelete?.let { task ->
+                                                saveTasks(tasks.filterNot { it.id == task.id })
+                                            }
+                                            taskPendingDelete = null
+                                        }) { Text("Delete", color = Color(0xFFFF9292)) }
+                                    },
+                                    dismissButton = {
+                                        TextButton(onClick = { taskPendingDelete = null }) { Text("Cancel") }
+                                    }
+                                )
+                            }
+                            if (showClearCompletedConfirm) {
+                                AlertDialog(
+                                    onDismissRequest = { showClearCompletedConfirm = false },
+                                    title = { Text("Clear completed tasks?") },
+                                    text = { Text("All $completed completed tasks will be removed. Pending tasks will stay safe.") },
+                                    confirmButton = {
+                                        TextButton(onClick = {
+                                            saveTasks(tasks.filterNot { it.done })
+                                            showClearCompletedConfirm = false
+                                        }) { Text("Clear tasks", color = Color(0xFFFF9292)) }
+                                    },
+                                    dismissButton = {
+                                        TextButton(onClick = { showClearCompletedConfirm = false }) { Text("Keep tasks") }
+                                    }
+                                )
+                            }
                             if (editingTask != null) {
                                 AlertDialog(
                                     onDismissRequest = { editingTask = null },
@@ -1008,7 +1044,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 }) {
                                                     Text("Edit", color = AppPurple)
                                                 }
-                                                TextButton(onClick = { saveTasks(tasks.filterNot { it.id == task.id }) }) {
+                                                TextButton(onClick = { taskPendingDelete = task }) {
                                                     Text("Delete", color = Color(0xFFFF9292))
                                                 }
                                             }
@@ -1095,7 +1131,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Text("${tasks.size - completed} pending • $completed completed", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                     }
                                     if (completed > 0) {
-                                        TextButton(onClick = { saveTasks(tasks.filterNot { it.done }) }) {
+                                        TextButton(onClick = { showClearCompletedConfirm = true }) {
                                             Text("Clear completed", color = Color(0xFFFF9292), fontSize = 11.sp)
                                         }
                                     }
