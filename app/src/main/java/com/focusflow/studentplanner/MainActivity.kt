@@ -350,8 +350,24 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var isTaskSearchActive by remember { mutableStateOf(false) }
 
     // Keep the task search panel scoped to the Tasks tab.
-    LaunchedEffect(selectedTab) {
-        if (selectedTab != AppTab.TASKS && isTaskSearchActive) {
+    LaunchedEffect(
+        selectedTab,
+        showAssistant,
+        showCustomTimer,
+        editingTask,
+        reminderTask,
+        taskPendingDelete,
+        showClearCompletedConfirm
+    ) {
+        val anotherScreenOrDialogOpened =
+            selectedTab != AppTab.TASKS ||
+            showAssistant ||
+            showCustomTimer ||
+            editingTask != null ||
+            reminderTask != null ||
+            taskPendingDelete != null ||
+            showClearCompletedConfirm
+        if (anotherScreenOrDialogOpened && isTaskSearchActive) {
             isTaskSearchActive = false
             taskSearch = ""
             taskFilter = "All"
