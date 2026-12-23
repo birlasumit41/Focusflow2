@@ -1720,6 +1720,21 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text(dateLabel, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(6.dp))
                                     Text("Small steps. Meaningful progress.", color = AppMuted)
+                                    Spacer(Modifier.height(16.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text("Daily completion", color = AppMuted, style = MaterialTheme.typography.labelMedium)
+                                        Text("${(progress * 100).toInt()}%", color = Color.White, fontWeight = FontWeight.Bold)
+                                    }
+                                    Spacer(Modifier.height(8.dp))
+                                    LinearProgressIndicator(
+                                        progress = progress,
+                                        modifier = Modifier.fillMaxWidth().height(8.dp),
+                                        color = Color(0xFFB99AFF),
+                                        trackColor = Color(0xFF393253)
+                                    )
                                 }
                             }
                             Text("YOUR DAY AT A GLANCE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
