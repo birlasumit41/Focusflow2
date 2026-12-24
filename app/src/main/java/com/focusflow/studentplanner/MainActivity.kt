@@ -623,12 +623,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     }
 
     val completed = remember(tasks) { tasks.count { it.done } }
-    val trimmedTaskSearch = taskSearch.trim()
-    val visibleTasks = remember(tasks, trimmedTaskSearch, taskFilter) {
+    // Build searchable text only when task data changes, not on every keystroke.
+    val taskSearchIndex = remember(tasks) {
+        tasks.associate { task ->
+            task.id to "${task.title} ${task.priority}".lowercase(java.util.Locale.ROOT)
+        }
+    }
+    val normalizedTaskSearch = taskSearch.trim().lowercase(java.util.Locale.ROOT)
+    val visibleTasks = remember(tasks, taskSearchIndex, normalizedTaskSearch, taskFilter) {
         tasks.filter { task ->
-            val matchesSearch = trimmedTaskSearch.isBlank() ||
-                task.title.contains(trimmedTaskSearch, ignoreCase = true) ||
-                task.priority.contains(trimmedTaskSearch, ignoreCase = true)
+            val matchesSearch = normalizedTaskSearch.isBlank() ||
+                taskSearchIndex[task.id]?.contains(normalizedTaskSearch) == true
             val matchesFilter = when (taskFilter) {
                 "Pending" -> !task.done
                 "Completed" -> task.done
