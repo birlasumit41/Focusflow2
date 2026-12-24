@@ -29,6 +29,8 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 - Fictional issue submission with a non-official demo reference ID.
 - Issue explorer with live text search plus category and status filters.
 - Demo staff dashboard with status updates and a timestamped status history.
+- Citizen tracking screen: look up a sample or newly created demo report by reference ID and view its current status and chronological history.
+- Tracking lookup works only with records available in the current open page session; it is not a permanent or official complaint-tracking service.
 - User-entered locality and description are HTML-escaped before display.
 - Demo records exist only in the current page session; refresh clears them.
 
@@ -36,6 +38,7 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 - Welcome / choose locality
 - New report form
 - Submission confirmation + tracking ID
+- Track a report by demo reference ID
 - My reports
 - Public issue explorer
 - Demo staff dashboard
@@ -55,4 +58,4 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 - Demo mode uses fictional reports only.
 
 ## Next build milestone
-Create a clickable, offline-friendly prototype using fictional sample data. Do not integrate real government portals or claim official complaint registration until written authorization and a verified integration path exist.
+Improve the citizen experience with a clear report-detail view, accessible status labels, and a privacy review. Keep the prototype fictional and session-only until a secure backend, retention policy, and authorized pilot are designed. Do not integrate real government portals or claim official complaint registration until written authorization and a verified integration path exist.
