@@ -513,14 +513,17 @@ fun FocusFlowApp() {
             pagerState.isScrollInProgress
 
         if (isAwayFromSettledHome) {
+            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             selectedTab = AppTab.HOME
             exitBackPressedOnce = false
             scope.launch {
                 pagerState.animateScrollToPage(0)
             }
         } else if (exitBackPressedOnce) {
+            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
             (context as? android.app.Activity)?.finish()
         } else {
+            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             exitBackPressedOnce = true
             android.widget.Toast.makeText(
                 context,
