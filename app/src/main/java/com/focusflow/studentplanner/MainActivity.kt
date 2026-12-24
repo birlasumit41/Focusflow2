@@ -290,7 +290,7 @@ fun FocusFlowApp() {
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
     }
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }.collect { page ->
+        snapshotFlow { pagerState.settledPage }.collect { page ->
             val tab = AppTab.values().getOrNull(page)
             if (tab != null && selectedTab != tab) selectedTab = tab
         }
