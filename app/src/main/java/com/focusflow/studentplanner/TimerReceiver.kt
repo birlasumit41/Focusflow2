@@ -166,11 +166,6 @@ class TimerReceiver : BroadcastReceiver() {
             Context.ALARM_SERVICE
         ) as AlarmManager
 
-        if (Build.VERSION.SDK_INT >= 31 &&
-            !alarmManager.canScheduleExactAlarms()) {
-            return
-        }
-
         val alarmIntent = Intent(
             context, TimerReceiver::class.java
         ).apply {
@@ -185,10 +180,19 @@ class TimerReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_IMMUTABLE
         )
 
-        alarmManager.setExactAndAllowWhileIdle(
-            AlarmManager.RTC_WAKEUP,
-            endTime,
-            pendingIntent
-        )
+        if (Build.VERSION.SDK_INT >= 31 &&
+            !alarmManager.canScheduleExactAlarms()) {
+            alarmManager.setAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                endTime,
+                pendingIntent
+            )
+        } else {
+            alarmManager.setExactAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                endTime,
+                pendingIntent
+            )
+        }
     }
 }
