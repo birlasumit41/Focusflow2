@@ -1037,8 +1037,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                             OutlinedTextField(
                                 value = assistantDraft,
-                                onValueChange = { assistantDraft = it },
-                                modifier = Modifier.fillMaxWidth(),                                placeholder = { Text("Type your study question…") },
+                                onValueChange = { assistantDraft = it.take(500) },
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = { Text("Type your study question…") },
+                                supportingText = { Text("${assistantDraft.length}/500 characters") },
                                 minLines = 1,
                                 maxLines = 3
                             )
