@@ -132,9 +132,17 @@ private fun buildSmartReply(
     val query = question.lowercase(java.util.Locale.ROOT)
     val pending = tasks.filterNot { it.done }
     val priorityOrder = mapOf("high" to 0, "medium" to 1, "low" to 2)
-    val orderedTasks = pending.sortedBy {
-        priorityOrder[it.priority.lowercase(java.util.Locale.ROOT)] ?: 1
-    }
+    val now = System.currentTimeMillis()
+    val orderedTasks = pending.sortedWith(
+        compareBy<FocusTask> { task ->
+            when {
+                task.reminderAt != null && task.reminderAt < now -> 0
+                task.reminderAt != null -> 1
+                else -> 2
+            }
+        }.thenBy { it.reminderAt ?: Long.MAX_VALUE }
+            .thenBy { priorityOrder[it.priority.lowercase(java.util.Locale.ROOT)] ?: 1 }
+    )
 
     return when {
         query.contains("plan") || query.contains("today") || query.contains("schedule") -> {
@@ -147,7 +155,12 @@ private fun buildSmartReply(
             } else {
                 val plan = orderedTasks.take(4).mapIndexed { index, task ->
                     val duration = if (task.priority.equals("High", true)) 30 else 25
-                    "${index + 1}. ${task.title} — ${task.priority} priority, about ${duration} min"
+                    val deadline = task.reminderAt?.let { reminder ->
+                        val label = java.text.SimpleDateFormat("dd MMM, h:mm a", java.util.Locale.getDefault())
+                            .format(java.util.Date(reminder))
+                        if (reminder < now) " • overdue: $label" else " • due: $label"
+                    } ?: ""
+                    "${index + 1}. ${task.title} — ${task.priority} priority, about ${duration} min$deadline"
                 }.joinToString("\n")
                 "Here is a simple plan based on your pending tasks:\n\n$plan\n\nTake a 5-minute break between focus blocks. Start with the first task and adjust the timing if a topic needs more time."
             }
