@@ -2422,6 +2422,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text(dateLabel, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(6.dp))
                                     Text("Small steps. Meaningful progress.", color = AppMuted)
+                                    if (selectedDateTasks.isEmpty()) {
+                                        Spacer(Modifier.height(8.dp))
+                                        Text(
+                                            "No tasks have reminders on this date yet. Add a reminder in the Tasks tab to see your daily plan here.",
+                                            color = AppMuted,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
                                     Spacer(Modifier.height(16.dp))
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
