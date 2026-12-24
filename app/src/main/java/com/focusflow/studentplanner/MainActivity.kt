@@ -1591,6 +1591,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 else it
                                             }
                                         )
+                                    },
+                                    modifier = Modifier.semantics {
+                                        contentDescription = if (task.done) {
+                                            "Mark ${task.title} as not completed"
+                                        } else {
+                                            "Mark ${task.title} as completed"
+                                        }
                                     }
                                 )
 
@@ -1948,6 +1955,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     onCheckedChange = {
                                                         hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         updateTask(task.copy(done = it))
+                                                    },
+                                                    modifier = Modifier.semantics {
+                                                        contentDescription = if (task.done) {
+                                                            "Mark ${task.title} as not completed"
+                                                        } else {
+                                                            "Mark ${task.title} as completed"
+                                                        }
                                                     }
                                                 )
                                                 Column(Modifier.weight(1f)) {
@@ -2180,6 +2194,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         onCheckedChange = {
                                                             hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                             updateTask(task.copy(done = it))
+                                                        },
+                                                        modifier = Modifier.semantics {
+                                                            contentDescription = if (task.done) {
+                                                                "Mark ${task.title} as not completed"
+                                                            } else {
+                                                                "Mark ${task.title} as completed"
+                                                            }
                                                         }
                                                     )
                                                     Column(Modifier.weight(1f)) {
