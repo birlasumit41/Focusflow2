@@ -544,8 +544,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
 
             context.sendBroadcast(completeIntent)
-            // Persist the expired state so reopening the app cannot revive an old session.
-            saveTimer(0L, false, 0L, isBreak, sessions)
+            // Count an expired focus session once when restoring the app.
+            val restoredSessions = if (isBreak) sessions else sessions + 1
+            sessions = restoredSessions
+            saveTimer(0L, false, 0L, isBreak, restoredSessions)
         }
 
         timerReady = true
@@ -565,7 +567,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     isRunning = false
                     endTime = 0L
                     cancelTimerAlarm()
-                    saveTimer(0L, false, 0L, isBreak, sessions)
+                    val completedSessions = if (isBreak) sessions else sessions + 1
+                    sessions = completedSessions
+                    saveTimer(0L, false, 0L, isBreak, completedSessions)
                     break
                 }
 
