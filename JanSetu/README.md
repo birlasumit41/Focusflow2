@@ -27,6 +27,8 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 
 ## Prototype features currently implemented
 - Fictional issue submission with a non-official demo reference ID.
+- Inline validation rejects blank-only locality and issue descriptions, even when fields contain spaces.
+- Clear submission confirmation displays the generated reference ID, with copy, status-tracking, and My Reports shortcuts; clipboard fallback selects the ID for manual copying.
 - Issue explorer with live text search plus category and status filters.
 - Direct report-detail access from each explorer result, including current status and timestamped history.
 - Demo staff dashboard with status updates and a timestamped status history.
