@@ -1081,8 +1081,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             Column {
                 OutlinedTextField(
                     value = focusInput,
-                    onValueChange = { focusInput = it },
-                    label = { Text("Focus time (minutes, max 300)") },
+                    onValueChange = { focusInput = it.filter(Char::isDigit).take(3) },
+                    label = { Text("Focus time (minutes, 1–300)") },
                     singleLine = true
                 )
 
@@ -1090,8 +1090,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                 OutlinedTextField(
                     value = breakInput,
-                    onValueChange = { breakInput = it },
-                    label = { Text("Break time (minutes)") },
+                    onValueChange = { breakInput = it.filter(Char::isDigit).take(2) },
+                    label = { Text("Break time (minutes, 1–60)") },
                     singleLine = true
                 )
             }
