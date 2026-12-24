@@ -771,7 +771,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     onDismissRequest = { showAssistant = false },
                     title = {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("✦ FocusFlow AI")
+                            Text("✦ FocusFlow Study Assistant")
                             Text("YOUR STUDY COMPANION", color = AppPurple, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                         }
                     },
@@ -785,8 +785,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 shape = RoundedCornerShape(14.dp)
                             ) {
                                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text("A smarter study companion", color = Color.White, fontWeight = FontWeight.SemiBold)
-                                    Text("Get offline help with study planning, task priorities, focus routines, and breaks. Live AI for topic explanations and quizzes is planned for a future update.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                    Text("Your personal study companion", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                    Text("Get instant offline help using your saved tasks and reminders. Topic explanations and chapter quizzes need a future live-AI connection.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             Row(
@@ -812,10 +812,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                             if (assistantMessages.isEmpty()) {
                                 listOf(
-                                    "Explain a difficult topic",
                                     "Make a study plan for today",
-                                    "Create 5 chapter MCQs",
                                     "Help me prioritize my tasks",
+                                    "Show my upcoming reminders",
+                                    "Do I have any overdue tasks?",
+                                    "Show my study progress",
                                     "Suggest a 5-minute break",
                                     "Give me focus tips"
                                 ).forEach { suggestion ->
@@ -867,7 +868,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             ) {
                                 Text("Send message")
                             }
-                            Text("Preview mode · Messages stay on this screen only.", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                            Text("Offline assistant · Replies use your saved FocusFlow data.", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                         }
                     },
                     confirmButton = {
