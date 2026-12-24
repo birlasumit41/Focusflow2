@@ -49,7 +49,7 @@ The current automated unit tests cover the shared task-priority ranking helper. 
 
 ## JanSetu prototype (separate planning branch)
 
-The `jan-setu-mvp-planning` branch also contains an isolated, browser-based JanSetu concept at `jan-setu-prototype/index.html`.
+The `jan-setu-mvp-planning` branch also contains an isolated, browser-based JanSetu concept at `jan-setu-prototype/index.html` and a backend/security design at `JANSETU_BACKEND_BLUEPRINT.md`.
 
 - Submit a sample civic issue, choose Normal/High/Urgent priority, and receive a demo tracking reference.
 - Look up the sample report with its creation time and timestamped status history.
