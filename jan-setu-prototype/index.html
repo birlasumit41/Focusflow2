@@ -39,7 +39,7 @@ footer{text-align:center;color:#71869a;font-size:12px;margin-top:22px}
 <header><div class="brand"><div class="mark" aria-hidden="true">ज</div><div><strong>JanSetu</strong><small>Citizen services • Prototype</small></div></div><span class="pill">DEMO • Sample data only</span></header>
 <main>
 <section class="hero"><h1>Your issue. Your reference. Clear updates.</h1><p>A simple demonstration of how citizens could submit a local civic issue and follow its progress. This is a prototype, not an official government portal.</p></section>
-<nav class="tabs" aria-label="Prototype views"><button class="tab active" id="citizenTab" type="button">Citizen</button><button class="tab" id="officerTab" type="button">Officer demo</button></nav>
+<nav class="tabs" role="tablist" aria-label="Prototype views"><button class="tab active" id="citizenTab" type="button" role="tab" aria-selected="true" aria-controls="citizenView">Citizen</button><button class="tab" id="officerTab" type="button" role="tab" aria-selected="false" aria-controls="officerView" tabindex="-1">Officer demo</button></nav>
 <section id="citizenView" class="grid">
 <div class="panel">
 <h2>Submit a civic issue</h2>
@@ -74,7 +74,7 @@ const reports = new Map();
 const statusOptions = ["Submitted","Under review","In progress","Resolved"];
 const citizenTab=document.getElementById("citizenTab"),officerTab=document.getElementById("officerTab");
 const citizenView=document.getElementById("citizenView"),officerView=document.getElementById("officerView");
-function switchView(officer){citizenView.classList.toggle("hidden",officer);officerView.classList.toggle("hidden",!officer);citizenTab.classList.toggle("active",!officer);officerTab.classList.toggle("active",officer);if(officer)renderOfficer();}
+function switchView(officer){citizenView.classList.toggle("hidden",officer);officerView.classList.toggle("hidden",!officer);citizenTab.classList.toggle("active",!officer);officerTab.classList.toggle("active",officer);citizenTab.setAttribute("aria-selected",String(!officer));officerTab.setAttribute("aria-selected",String(officer));citizenTab.tabIndex=officer?-1:0;officerTab.tabIndex=officer?0:-1;if(officer)renderOfficer();}
 citizenTab.addEventListener("click",()=>switchView(false));officerTab.addEventListener("click",()=>switchView(true));document.getElementById("description").addEventListener("input",event=>{document.getElementById("descriptionCount").textContent=event.target.value.length+" / 600 characters";});document.getElementById("officerSearch").addEventListener("input",renderOfficer);document.getElementById("officerFilter").addEventListener("change",renderOfficer);document.getElementById("clearOfficerFilters").addEventListener("click",()=>{document.getElementById("officerSearch").value="";document.getElementById("officerFilter").value="All";renderOfficer();document.getElementById("officerAnnouncement").textContent="Filters cleared. Showing all demo reports.";});
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function makeReference(){let id;const year=String(new Date().getFullYear()).slice(-2);do{id="JS-"+year+"-"+Math.random().toString(36).slice(2,8).toUpperCase();}while(reports.has(id));return id;}
