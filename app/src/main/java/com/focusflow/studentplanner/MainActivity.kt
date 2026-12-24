@@ -34,6 +34,7 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.snapshotFlow
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -290,7 +291,7 @@ fun FocusFlowApp() {
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
     }
     LaunchedEffect(pagerState) {
-        kotlinx.coroutines.flow.snapshotFlow { pagerState.currentPage }.collect { page ->
+        snapshotFlow { pagerState.currentPage }.collect { page ->
             val tab = AppTab.values().getOrNull(page)
             if (tab != null && selectedTab != tab) selectedTab = tab
         }
@@ -497,8 +498,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
     val pendingIntent = PendingIntent.getBroadcast(
         context,
-        5001,
-        intent,
+        5001,        intent,
         PendingIntent.FLAG_UPDATE_CURRENT or
             PendingIntent.FLAG_IMMUTABLE
     )
@@ -997,8 +997,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatCard(
                             "TOTAL",
-                            tasks.size.toString(),
-                            AppCard,
+                            tasks.size.toString(),                            AppCard,
                             Modifier.weight(1f)
                         )
                         StatCard(
@@ -1338,8 +1337,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp)
-
+                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     if (pageTab != AppTab.TASKS) {
@@ -1497,8 +1495,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
-                                                "No matching tasks",
-                                                color = Color.White,
+                                                "No matching tasks",                                                color = Color.White,
                                                 fontWeight = FontWeight.SemiBold
                                             )
                                             Text(
@@ -1997,8 +1994,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Spacer(Modifier.height(16.dp))
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween
-                                    ) {
+                                        horizontalArrangement = Arrangement.SpaceBetween                                    ) {
                                         Text("Overall task completion", color = AppMuted, style = MaterialTheme.typography.labelMedium)
                                         Text("${(progress * 100).toInt()}%", color = Color.White, fontWeight = FontWeight.Bold)
                                     }
