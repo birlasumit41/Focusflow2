@@ -124,6 +124,55 @@ private fun encodeTasks(tasks: List<FocusTask>): String {
     return array.toString()
 }
 
+private fun buildSmartReply(
+    question: String,
+    tasks: List<FocusTask>,
+    sessions: Int
+): String {
+    val query = question.lowercase(java.util.Locale.ROOT)
+    val pending = tasks.filterNot { it.done }
+    val priorityOrder = mapOf("high" to 0, "medium" to 1, "low" to 2)
+    val orderedTasks = pending.sortedBy {
+        priorityOrder[it.priority.lowercase(java.util.Locale.ROOT)] ?: 1
+    }
+
+    return when {
+        query.contains("plan") || query.contains("today") || query.contains("schedule") -> {
+            if (orderedTasks.isEmpty()) {
+                if (tasks.isEmpty()) {
+                    "Your task list is empty. Add 2–3 study tasks first, then ask me to make a plan.\n\nSuggested start: 25 minutes of focused study, followed by a 5-minute break."
+                } else {
+                    "All your saved tasks are completed. Great work! Pick one small learning goal for your next focus session.\n\nTry: 25 minutes of study + 5 minutes of rest."
+                }
+            } else {
+                val plan = orderedTasks.take(4).mapIndexed { index, task ->
+                    val duration = if (task.priority.equals("High", true)) 30 else 25
+                    "${index + 1}. ${task.title} — ${task.priority} priority, about ${duration} min"
+                }.joinToString("\n")
+                "Here is a simple plan based on your pending tasks:\n\n$plan\n\nTake a 5-minute break between focus blocks. Start with the first task and adjust the timing if a topic needs more time."
+            }
+        }
+        query.contains("priorit") || query.contains("important") -> {
+            if (orderedTasks.isEmpty()) {
+                "You have no pending tasks right now. Add your next study tasks and set their priority to High, Medium, or Low."
+            } else {
+                "Start with these tasks in order:\n\n" + orderedTasks.take(5).mapIndexed { index, task ->
+                    "${index + 1}. ${task.title} (${task.priority})"
+                }.joinToString("\n") + "\n\nFinish one task before switching to the next."
+            }
+        }
+        query.contains("break") || query.contains("rest") -> {
+            "Try a 5-minute screen-free break: stand up, stretch gently, drink some water, and let your eyes rest. When the break ends, return to one clearly defined task."
+        }
+        query.contains("focus") || query.contains("distract") || query.contains("concentrat") -> {
+            "A simple focus routine:\n1. Choose one specific task.\n2. Keep only the materials you need nearby.\n3. Start a 25-minute focus session.\n4. Note distractions to handle later.\n5. Take a 5-minute break.\n\nYou've completed $sessions focus sessions in FocusFlow so far."
+        }
+        else -> {
+            "I can currently help offline with a study plan, task priorities, focus routines, and short breaks. For topic explanations and chapter MCQs, the secure live-AI connection still needs to be integrated.\n\nTry asking: “Make a study plan for today” or “Help me prioritize my tasks.”"
+        }
+    }
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -697,7 +746,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             ) {
                                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text("A smarter study companion", color = Color.White, fontWeight = FontWeight.SemiBold)
-                                    Text("Ask for topic explanations, daily study plans or chapter-wise quizzes. Secure AI connection is not configured yet.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                    Text("Get offline help with study planning, task priorities, focus routines, and breaks. Live AI for topic explanations and quizzes is planned for a future update.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             Row(
@@ -769,7 +818,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     val question = assistantDraft.trim()
                                     if (question.isNotEmpty()) {
                                         assistantMessages.add(true to question)
-                                        assistantMessages.add(false to "Your message is ready, but live AI is not connected yet. We'll enable replies after the secure backend is configured. No fake AI answer has been generated.")
+                                        assistantMessages.add(false to buildSmartReply(question, tasks, sessions))
                                         assistantDraft = ""
                                     }
                                 },
