@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>JanSetu — Citizen Services Prototype</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172b4d;background:#f3f6fa;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}
+header{background:#102a43;color:white;padding:22px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:#e5f3ff;color:#145da0;display:grid;place-items:center;font-weight:900;font-size:22px}
+.brand strong{display:block;font-size:19px;letter-spacing:.2px}.brand small{color:#c8d8e8}
+.pill{border:1px solid #6c879f;border-radius:999px;padding:7px 11px;font-size:12px;color:#e8f2fb}
+main{max-width:1080px;margin:28px auto;padding:0 18px 60px}.hero{background:linear-gradient(120deg,#164e78,#1f6b83);color:white;border-radius:22px;padding:28px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}.hero p{margin:0;color:#e1f1f8;max-width:660px;line-height:1.55}
+.tabs{display:flex;gap:8px;margin:20px 0}.tab{border:1px solid #d4deea;background:white;color:#34516e;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}.tab.active{background:#164e78;color:white;border-color:#164e78}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:18px}.panel{background:white;border:1px solid #e0e7ef;border-radius:18px;padding:22px;box-shadow:0 8px 28px #1936530a}
+h2{font-size:19px;margin:0 0 16px}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:750;color:#38536e;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #cbd7e4;border-radius:10px;padding:12px;background:#fff;color:#172b4d;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2876a7;box-shadow:0 0 0 3px #2876a71a}textarea{min-height:110px;resize:vertical}
+button.primary{border:0;background:#17658a;color:white;border-radius:11px;padding:12px 17px;font-weight:750;cursor:pointer}
+button.secondary{border:1px solid #cbd7e4;background:white;color:#244764;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid #f3c969;outline-offset:2px}
+.note{font-size:12px;color:#6a7f95;line-height:1.5}.stat{background:#f1f7fb;border-radius:13px;padding:14px;margin:10px 0}.stat strong{display:block;font-size:24px;color:#164e78}.stat span{font-size:12px;color:#637c91}
+.trackrow{display:flex;gap:8px}.trackrow input{min-width:0}.result{margin-top:14px;border:1px solid #dce7ef;border-radius:13px;padding:15px;background:#fbfdff}
+.reference{font-weight:850;letter-spacing:.5px;color:#145d85;font-size:18px}.status{display:inline-block;background:#fff1cc;color:#80540a;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;margin-top:8px}
+.timeline{margin:16px 0 0 6px;padding-left:18px;border-left:2px solid #d8e5ef}.event{position:relative;margin:0 0 15px}.event:before{content:"";position:absolute;left:-25px;top:4px;width:10px;height:10px;border-radius:50%;background:#2876a7}.event small{display:block;color:#71869a;margin-top:3px}
+.hidden{display:none!important}.officer-row{border:1px solid #e0e7ef;border-radius:12px;padding:13px;margin:10px 0}.officer-row strong{display:block}.officer-row small{color:#6a7f95}
+footer{text-align:center;color:#71869a;font-size:12px;margin-top:22px}
+@media(max-width:760px){header{padding:16px 18px}.pill{display:none}.grid{grid-template-columns:1fr}.hero{padding:22px}.panel{padding:18px}.trackrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">ज</div><div><strong>JanSetu</strong><small>Citizen services • Prototype</small></div></div><span class="pill">DEMO • Sample data only</span></header>
+<main>
+<section class="hero"><h1>Your issue. Your reference. Clear updates.</h1><p>A simple demonstration of how citizens could submit a local civic issue and follow its progress. This is a prototype, not an official government portal.</p></section>
+<nav class="tabs" aria-label="Prototype views"><button class="tab active" id="citizenTab" type="button">Citizen</button><button class="tab" id="officerTab" type="button">Officer demo</button></nav>
+<section id="citizenView" class="grid">
+<div class="panel">
+<h2>Submit a civic issue</h2>
+<form id="reportForm">
+<div class="field"><label for="category">Issue category</label><select id="category" required><option value="">Choose a category</option><option>Roads and potholes</option><option>Street lighting</option><option>Water supply</option><option>Waste collection</option><option>Drainage</option><option>Other</option></select></div>
+<div class="field"><label for="area">Area or landmark</label><input id="area" maxlength="90" placeholder="e.g. Main market, Ward 12" required></div>
+<div class="field"><label for="description">Describe the issue</label><textarea id="description" maxlength="600" placeholder="Share only the details needed to understand the issue." required></textarea></div>
+<button class="primary" type="submit">Create demo report</button>
+<p class="note">Demo only: details stay in this page's temporary memory and disappear when it is refreshed. Do not enter names, phone numbers, addresses, or sensitive information.</p>
+</form>
+<div id="createdNotice" class="result hidden" role="status" aria-live="polite"></div>
+</div>
+<aside class="panel">
+<h2>Track a report</h2>
+<p class="note">Enter the reference shown after submitting a demo report.</p>
+<div class="trackrow"><input id="trackingInput" aria-label="Tracking reference" placeholder="e.g. JS-26-AB12CD"><button class="primary" id="trackButton" type="button">Track</button></div>
+<div id="trackingResult" aria-live="polite"></div>
+<div class="stat"><strong id="reportCount">0</strong><span>Demo reports created in this session</span></div>
+</aside>
+</section>
+<section id="officerView" class="panel hidden">
+<h2>Officer workspace — demonstration</h2>
+<p class="note">This view simulates staff status updates. A real service must require verified staff sign-in and server-side permissions.</p>
+<div id="officerList"></div>
+</section>
+<footer>JanSetu MVP concept • No official affiliation • No real reports are submitted</footer>
+</main>
+<script>
+const reports = new Map();
+const statusOptions = ["Submitted","Under review","In progress","Resolved"];
+const citizenTab=document.getElementById("citizenTab"),officerTab=document.getElementById("officerTab");
+const citizenView=document.getElementById("citizenView"),officerView=document.getElementById("officerView");
+function switchView(officer){citizenView.classList.toggle("hidden",officer);officerView.classList.toggle("hidden",!officer);citizenTab.classList.toggle("active",!officer);officerTab.classList.toggle("active",officer);if(officer)renderOfficer();}
+citizenTab.addEventListener("click",()=>switchView(false));officerTab.addEventListener("click",()=>switchView(true));
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function makeReference(){return "JS-26-"+Math.random().toString(36).slice(2,8).toUpperCase();}
+function timelineHtml(events){return '<div class="timeline">'+events.map(e=>'<div class="event"><strong>'+escapeHtml(e.status)+'</strong><small>'+escapeHtml(e.time)+'</small></div>').join("")+'</div>';}
+function renderReport(report){return '<div class="result"><div class="reference">'+escapeHtml(report.id)+'</div><div class="status">'+escapeHtml(report.status)+'</div><p><strong>'+escapeHtml(report.category)+'</strong><br>'+escapeHtml(report.area)+'</p><p>'+escapeHtml(report.description)+'</p><h3 style="font-size:14px;margin:16px 0 0">Status history</h3>'+timelineHtml(report.history)+'</div>';}
+document.getElementById("reportForm").addEventListener("submit",event=>{event.preventDefault();const category=document.getElementById("category").value,area=document.getElementById("area").value.trim(),description=document.getElementById("description").value.trim();if(!category||!area||!description)return;const id=makeReference(),time=new Date().toLocaleString();const report={id,category,area,description,status:"Submitted",history:[{status:"Report submitted",time}]};reports.set(id,report);document.getElementById("createdNotice").classList.remove("hidden");document.getElementById("createdNotice").innerHTML='<span class="note">Your demo tracking reference</span><div class="reference">'+id+'</div><p class="note">Copy this reference to track the sample report. This is not sent to any authority.</p>';document.getElementById("trackingInput").value=id;document.getElementById("reportCount").textContent=reports.size;document.getElementById("trackingResult").innerHTML=renderReport(report);event.target.reset();});
+function track(){const id=document.getElementById("trackingInput").value.trim().toUpperCase(),report=reports.get(id),target=document.getElementById("trackingResult");target.innerHTML=report?renderReport(report):'<div class="result">No demo report found for that reference. Check the code or create a sample report first.</div>';}
+document.getElementById("trackButton").addEventListener("click",track);document.getElementById("trackingInput").addEventListener("keydown",e=>{if(e.key==="Enter")track();});
+function renderOfficer(){const list=document.getElementById("officerList");if(!reports.size){list.innerHTML='<p class="note">No demo reports yet. Create one in the Citizen view.</p>';return;}list.innerHTML=[...reports.values()].map(r=>'<div class="officer-row"><strong>'+escapeHtml(r.id)+' · '+escapeHtml(r.category)+'</strong><small>'+escapeHtml(r.area)+'</small><p class="note">'+escapeHtml(r.description)+'</p><label class="note" for="status-'+r.id+'">Update status</label><div class="trackrow"><select id="status-'+r.id+'">'+statusOptions.map(s=>'<option '+(s===r.status?'selected':'')+'>'+s+'</option>').join("")+'</select><button class="secondary" data-update="'+r.id+'">Save update</button></div></div>').join("");list.querySelectorAll("[data-update]").forEach(button=>button.addEventListener("click",()=>{const report=reports.get(button.dataset.update),next=document.getElementById("status-"+report.id).value;if(next!==report.status){report.status=next;report.history.push({status:next,time:new Date().toLocaleString()});renderOfficer();if(document.getElementById("trackingInput").value.trim().toUpperCase()===report.id)track();}}));}
+</script>
+</body>
+</html>
