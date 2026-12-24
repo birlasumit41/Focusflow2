@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
@@ -421,6 +422,25 @@ fun FocusFlowApp() {
     mutableStateOf(AppTab.HOME)
     }
     val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { AppTab.values().size })
+    var exitBackPressedOnce by remember { mutableStateOf(false) }
+    BackHandler {
+        if (exitBackPressedOnce) {
+            (context as? android.app.Activity)?.finish()
+        } else {
+            exitBackPressedOnce = true
+            android.widget.Toast.makeText(
+                context,
+                "Press back again to exit",
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+    LaunchedEffect(exitBackPressedOnce) {
+        if (exitBackPressedOnce) {
+            delay(2000)
+            exitBackPressedOnce = false
+        }
+    }
     LaunchedEffect(selectedTab) {
         val targetPage = AppTab.values().indexOf(selectedTab)
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
