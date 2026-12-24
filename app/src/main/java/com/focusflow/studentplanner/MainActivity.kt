@@ -321,16 +321,24 @@ private fun StatCard(
 
 @Composable
 private fun BrainGymCard(isBreak: Boolean) {
+    val hapticFeedback = LocalHapticFeedback.current
     var gameOpen by remember { mutableStateOf(false) }
     var cards by remember { mutableStateOf(listOf("🍀", "⭐", "🌙", "🔥", "🍀", "⭐", "🌙", "🔥").shuffled()) }
     var opened by remember { mutableStateOf(listOf<Int>()) }
     var matched by remember { mutableStateOf(setOf<Int>()) }
     var moves by remember { mutableIntStateOf(0) }
+    var bestMoves by remember { mutableIntStateOf(Int.MAX_VALUE) }
 
     LaunchedEffect(opened) {
         if (opened.size == 2) {
             if (cards[opened[0]] == cards[opened[1]]) {
-                matched = matched + opened
+                val nextMatched = matched + opened
+                matched = nextMatched
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (nextMatched.size == cards.size) {
+                    bestMoves = minOf(bestMoves, moves)
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                }
                 opened = emptyList()
             } else {
                 delay(650)
@@ -370,6 +378,11 @@ private fun BrainGymCard(isBreak: Boolean) {
                 Column {
                     Text("Memory Match 🧠")
                     Text("Find all matching pairs • Moves: $moves", color = AppMuted, style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        if (bestMoves == Int.MAX_VALUE) "Best: —" else "Best: $bestMoves moves",
+                        color = Color(0xFFB99AFF),
+                        style = MaterialTheme.typography.labelSmall
+                    )
                 }
             },
             text = {
@@ -409,7 +422,7 @@ private fun BrainGymCard(isBreak: Boolean) {
                     opened = emptyList()
                     matched = emptySet()
                     moves = 0
-                }) { Text("Restart") }
+                }) { Text(if (matched.size == cards.size) "Play Again" else "Restart") }
             },
             dismissButton = {
                 TextButton(onClick = { gameOpen = false }) { Text("Close") }
