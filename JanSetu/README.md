@@ -29,6 +29,8 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 - Fictional issue submission with a non-official demo reference ID.
 - Inline validation rejects blank-only locality and issue descriptions, even when fields contain spaces.
 - Clear submission confirmation displays the generated reference ID, with copy, status-tracking, and My Reports shortcuts; clipboard fallback selects the ID for manual copying.
+- Privacy acknowledgement is required before a demo report can be submitted; it reminds users not to include faces, private documents, phone numbers, or exact home-address details.
+- Optional JPG, PNG, or WebP photo selection checks file type and a 5 MB limit; the prototype only displays the selected filename/size and does not upload or retain the image.
 - Issue explorer with live text search plus category and status filters.
 - Direct report-detail access from each explorer result, including current status and timestamped history.
 - Demo staff dashboard with status updates and a timestamped status history.
