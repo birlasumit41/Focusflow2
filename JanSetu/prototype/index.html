@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JanSetu — Civic issue demo</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#172033;background:#f4f6fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-size:25px;font-weight:800;color:#2447a8}.tag{font-size:12px;background:#fff1cf;color:#805500;padding:7px 10px;border-radius:20px}.intro{margin:22px 0;padding:24px;border-radius:18px;background:linear-gradient(120deg,#233f91,#5475d1);color:white}.intro h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}.intro p{margin:0;max-width:650px;line-height:1.5;color:#e9edff}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button,button{border:0;border-radius:10px;padding:11px 15px;font-weight:650;cursor:pointer}.tabs button{background:white;color:#34415e}.tabs button.active,button.primary{background:#294da9;color:white}.panel{background:white;border-radius:16px;padding:20px;box-shadow:0 5px 22px #1a2b5010}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.stat{padding:15px;background:#f4f6fc;border-radius:12px}.stat b{display:block;font-size:25px;color:#294da9}.muted{color:#68738a;font-size:13px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #d8deea;border-radius:9px;font:inherit;background:white}textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report{border:1px solid #e4e8f0;border-radius:12px;padding:14px;margin-top:10px}.reporthead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{font-size:11px;padding:5px 8px;background:#edf2ff;color:#294da9;border-radius:20px}.notice{padding:11px;background:#fff8e8;border-radius:10px;color:#76530b;font-size:12px;line-height:1.5;margin-top:15px}.hidden{display:none}.success{background:#e9f8ef;color:#17663b;padding:13px;border-radius:10px;margin-top:12px}.report button{padding:7px 10px;background:#eef2fb;color:#294da9;font-size:12px;margin-top:8px}@media(max-width:560px){.wrap{padding:14px}.formgrid{grid-template-columns:1fr}.intro{padding:19px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ JanSetu</div><span class="tag">DEMO · NOT AN OFFICIAL GOVERNMENT SERVICE</span></header>
+<section class="intro"><h1>Small reports. Better neighbourhoods.</h1><p>A simple civic issue reporting concept. Explore fictional reports, try a demo submission, and see how transparent status tracking could work.</p></section>
+<div class="grid" id="stats"></div>
+<nav class="tabs"><button class="active" data-tab="explore">Issue explorer</button><button data-tab="report">Report an issue</button><button data-tab="staff">Staff demo</button></nav>
+<section class="panel" id="explore"><h2>Community issue explorer</h2><p class="muted">Fictional sample entries only. Locations are approximate demo localities.</p><div id="reports"></div></section>
+<section class="panel hidden" id="report"><h2>Submit a demo report</h2><p class="muted">Do not enter real personal information. This prototype stores entries only in this open page session.</p><form id="issueForm">
+<div class="formgrid"><div><label for="category">Issue category</label><select id="category" required><option value="">Choose category</option><option>Roads</option><option>Streetlights</option><option>Water supply</option><option>Drainage</option><option>Waste collection</option><option>Public sanitation</option><option>Other civic infrastructure</option></select></div><div><label for="locality">Locality / ward (demo)</label><input id="locality" required maxlength="50" placeholder="e.g. Sample Nagar"></div></div>
+<label for="description">What is the issue?</label><textarea id="description" required maxlength="400" placeholder="Describe the issue without sharing private details."></textarea>
+<button class="primary" type="submit">Submit demo report</button><div id="confirmation" aria-live="polite"></div></form></section>
+<section class="panel hidden" id="staff"><h2>Staff dashboard — demo only</h2><p class="muted">This is a simulated workflow. No real staff account or government system is connected.</p><div id="staffReports"></div></section>
+<p class="notice"><b>Privacy & trust:</b> This demo uses fictional starter data and temporary in-page entries. It does not send complaints to any authority. A real pilot would need authorization, secure accounts, consent, access controls, and careful protection of reporter identity and exact home locations.</p>
+</main>
+<script>
+const data=[
+{id:"JS-DEMO-1042",category:"Streetlights",area:"Sample Nagar, Ward 4",desc:"Two streetlights reported as not working near the community park.",status:"Under review"},
+{id:"JS-DEMO-1043",category:"Waste collection",area:"Model Colony, Ward 2",desc:"Collection was missed at the public collection point.",status:"Assigned"},
+{id:"JS-DEMO-1044",category:"Roads",area:"Green Avenue, Ward 7",desc:"Pothole reported on the main neighbourhood road.",status:"Submitted"}
+];
+const $=id=>document.getElementById(id);
+function render(){ $("stats").innerHTML=[[""+data.length,"Demo reports"],[data.filter(x=>x.status==="Submitted").length,"New"],[data.filter(x=>x.status==="Under review").length,"Under review"],[data.filter(x=>x.status==="Assigned").length,"Assigned"]].map(x=>'<div class="stat"><b>'+x[0]+'</b><span class="muted">'+x[1]+'</span></div>').join("");
+$("reports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+x.area+' · '+x.id+'</p><p>'+escapeHtml(x.desc)+'</p></article>').join("");
+$("staffReports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.id+' · '+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+x.area+'</p><label for="s-'+x.id+'">Update demo status</label><select id="s-'+x.id+'" data-id="'+x.id+'"><option>Submitted</option><option>Under review</option><option>Assigned</option><option>Action reported</option><option>Closed</option></select></article>').join("");
+document.querySelectorAll("#staffReports select").forEach(s=>s.value=data.find(x=>x.id===s.dataset.id).status);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));["explore","report","staff"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.tab));}));
+$("issueForm").addEventListener("submit",e=>{e.preventDefault();const id="JS-"+Math.floor(100000+Math.random()*900000);data.unshift({id,category:$("category").value,area:$("locality").value.trim(),desc:$("description").value.trim(),status:"Submitted"});$("confirmation").innerHTML='<div class="success">Demo report created. Reference: <b>'+id+'</b><br>This is not an official complaint number.</div>';e.target.reset();render();});
+$("staffReports").addEventListener("change",e=>{if(e.target.matches("select[data-id]")){const item=data.find(x=>x.id===e.target.dataset.id);if(item){item.status=e.target.value;render();}}});
+render();
+</script></body></html>
