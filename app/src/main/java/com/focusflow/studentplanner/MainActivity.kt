@@ -1008,7 +1008,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             androidx.compose.foundation.pager.HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.fillMaxSize(),
-                userScrollEnabled = !showAssistant && !showCustomTimer
+                userScrollEnabled = !showAssistant &&
+                    !showCustomTimer &&
+                    editingTask == null &&
+                    reminderTask == null &&
+                    taskPendingDelete == null &&
+                    !showClearCompletedConfirm
             ) { page ->
                 val pageTab = AppTab.values()[page]
                 if (pageTab == AppTab.HOME) {
