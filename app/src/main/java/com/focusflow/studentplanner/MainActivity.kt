@@ -1992,7 +1992,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         if (it.isNotBlank()) isTaskSearchActive = true
                                     },
                                     modifier = Modifier.fillMaxWidth(),
-                                    placeholder = { Text("Search your tasks...") },
+                                    label = { Text("Search tasks") },
+                                    placeholder = { Text("Search by title or priority") },
                                     singleLine = true,
                                     shape = RoundedCornerShape(16.dp),
                                     trailingIcon = {
