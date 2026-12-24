@@ -1493,9 +1493,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
-                                                "No matching tasks",                                                color = Color.White,
+                                                "No matching tasks",
+                                                color = Color.White,
                                                 fontWeight = FontWeight.SemiBold
-                                            )                                            Text(
+                                            )
+                                            Text(
                                                 "Try a different keyword or clear the current filters.",
                                                 color = AppMuted,
                                                 style = MaterialTheme.typography.bodySmall
