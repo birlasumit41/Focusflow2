@@ -395,6 +395,7 @@ private fun BrainGymCard(isBreak: Boolean) {
                                     onClick = {
                                         if (index !in matched && index !in opened && opened.size < 2) {
                                             moves++
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             opened = opened + index
                                         }
                                     },
@@ -422,6 +423,7 @@ private fun BrainGymCard(isBreak: Boolean) {
                     opened = emptyList()
                     matched = emptySet()
                     moves = 0
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                 }) { Text(if (matched.size == cards.size) "Play Again" else "Restart") }
             },
             dismissButton = {
