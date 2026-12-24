@@ -86,6 +86,28 @@ private val AppCard = Color(0xFF171A30)
 private val AppPurple = Color(0xFF9B72FF)
 private val AppMuted = Color(0xFFAAAAC0)
 
+private fun performBackVibration(context: Context, confirmation: Boolean = false) {
+    val vibrator = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        context.getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator
+    } else {
+        @Suppress("DEPRECATION")
+        context.getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator
+    } ?: return
+
+    if (!vibrator.hasVibrator()) return
+
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        val timings = if (confirmation) longArrayOf(0, 45, 55, 65) else longArrayOf(0, 45)
+        val amplitudes = if (confirmation) intArrayOf(0, 150, 0, 190) else intArrayOf(0, 170)
+        vibrator.vibrate(
+            android.os.VibrationEffect.createWaveform(timings, amplitudes, -1)
+        )
+    } else {
+        @Suppress("DEPRECATION")
+        vibrator.vibrate(if (confirmation) 110L else 45L)
+    }
+}
+
 data class FocusTask(
     val id: Long,
     val title: String,
@@ -513,17 +535,17 @@ fun FocusFlowApp() {
             pagerState.isScrollInProgress
 
         if (isAwayFromSettledHome) {
-            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            performBackVibration(context)
             selectedTab = AppTab.HOME
             exitBackPressedOnce = false
             scope.launch {
                 pagerState.animateScrollToPage(0)
             }
         } else if (exitBackPressedOnce) {
-            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+            performBackVibration(context, confirmation = true)
             (context as? android.app.Activity)?.finish()
         } else {
-            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            performBackVibration(context)
             exitBackPressedOnce = true
             android.widget.Toast.makeText(
                 context,
