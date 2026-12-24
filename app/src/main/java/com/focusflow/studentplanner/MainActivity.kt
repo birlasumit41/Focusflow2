@@ -887,17 +887,28 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
         },
         confirmButton = {
-            TextButton(onClick = {
-                editingTask?.let {
-                    updateTask(
-                        it.copy(
-                            title = editTaskName.trim(),
-                            priority = editPriority
-                        )
-                    )
+            TextButton(
+                enabled = editTaskName.isNotBlank(),
+                onClick = {
+                    val currentTask = editingTask
+                    val cleanName = editTaskName.trim()
+                    if (currentTask != null && cleanName.isNotEmpty()) {
+                        val duplicate = tasks.any {
+                            it.id != currentTask.id && it.title.equals(cleanName, ignoreCase = true)
+                        }
+                        if (duplicate) {
+                            android.widget.Toast.makeText(
+                                context,
+                                "This task already exists.",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            updateTask(currentTask.copy(title = cleanName, priority = editPriority))
+                            editingTask = null
+                        }
+                    }
                 }
-                editingTask = null
-            }) {
+            ) {
                 Text("Save")
             }
         },
@@ -1422,14 +1433,28 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     },
                                     confirmButton = {
-                                        TextButton(onClick = {
-                                            editingTask?.let { task ->
-                                                if (editTaskName.isNotBlank()) {
-                                                    updateTask(task.copy(title = editTaskName.trim(), priority = editPriority))
+                                        TextButton(
+                                            enabled = editTaskName.isNotBlank(),
+                                            onClick = {
+                                                val currentTask = editingTask
+                                                val cleanName = editTaskName.trim()
+                                                if (currentTask != null && cleanName.isNotEmpty()) {
+                                                    val duplicate = tasks.any {
+                                                        it.id != currentTask.id && it.title.equals(cleanName, ignoreCase = true)
+                                                    }
+                                                    if (duplicate) {
+                                                        android.widget.Toast.makeText(
+                                                            context,
+                                                            "This task already exists.",
+                                                            android.widget.Toast.LENGTH_SHORT
+                                                        ).show()
+                                                    } else {
+                                                        updateTask(currentTask.copy(title = cleanName, priority = editPriority))
+                                                        editingTask = null
+                                                    }
                                                 }
                                             }
-                                            editingTask = null
-                                        }) { Text("Save") }
+                                        ) { Text("Save") }
                                     },
                                     dismissButton = {
                                         TextButton(onClick = { editingTask = null }) { Text("Cancel") }
