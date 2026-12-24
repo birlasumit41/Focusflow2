@@ -412,6 +412,58 @@ private fun BrainGymCard(isBreak: Boolean) {
     }
 }
 
+
+@Composable
+private fun FocusTimerReadout(
+    initialSeconds: Long,
+    isRunning: Boolean,
+    endTime: Long,
+    totalSeconds: Long
+) {
+    var displayedSeconds by remember { mutableLongStateOf(initialSeconds) }
+    LaunchedEffect(isRunning, endTime, initialSeconds) {
+        if (!isRunning) {
+            displayedSeconds = initialSeconds
+        } else {
+            while (true) {
+                displayedSeconds = ((endTime - System.currentTimeMillis() + 999) / 1000).coerceAtLeast(0L)
+                if (displayedSeconds <= 0L) break
+                delay(1000)
+            }
+        }
+    }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(modifier = Modifier.size(220.dp), contentAlignment = Alignment.Center) {
+            val timerProgress = if (totalSeconds > 0L) (displayedSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f) else 0f
+            CircularProgressIndicator(
+                progress = { timerProgress },
+                modifier = Modifier.fillMaxSize(),
+                strokeWidth = 11.dp,
+                color = Color(0xFFB99AFF),
+                trackColor = Color(0xFF40345E)
+            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    "%02d:%02d".format(displayedSeconds / 60, displayedSeconds % 60),
+                    style = MaterialTheme.typography.displayMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.White,
+                    letterSpacing = 1.sp
+                )
+                Text(if (isRunning) "IN PROGRESS" else "READY WHEN YOU ARE", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+            }
+        }
+        Spacer(Modifier.height(24.dp))
+        val progress = if (totalSeconds > 0L) 1f - displayedSeconds.toFloat() / totalSeconds else 0f
+        LinearProgressIndicator(
+            progress = { progress.coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth().height(8.dp),
+            color = AppPurple,
+            trackColor = Color(0xFF40345E)
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FocusFlowApp() {
@@ -727,7 +779,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     (endTime - System.currentTimeMillis() + 999) / 1000
                 ).coerceAtLeast(0L)
 
-                secondsLeft = remaining
 
                 if (remaining <= 0L) {
                     secondsLeft = 0L
@@ -2088,32 +2139,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     Spacer(Modifier.height(20.dp))
-                                    Box(
-                                        modifier = Modifier.size(220.dp),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        val timerTotal = if (isBreak) customBreak else customFocus
-                                        val timerProgress = if (timerTotal > 0L) {
-                                            (secondsLeft.toFloat() / timerTotal.toFloat()).coerceIn(0f, 1f)
-                                        } else 0f
-                                        CircularProgressIndicator(
-                                            progress = { timerProgress },
-                                            modifier = Modifier.fillMaxSize(),
-                                            strokeWidth = 11.dp,
-                                            color = Color(0xFFB99AFF),
-                                            trackColor = Color(0xFF40345E)
-                                        )
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text(
-                                                "%02d:%02d".format(secondsLeft / 60, secondsLeft % 60),
-                                                style = MaterialTheme.typography.displayMedium,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = Color.White,
-                                                letterSpacing = 1.sp
-                                            )
-                                            Text(if (isRunning) "IN PROGRESS" else "READY WHEN YOU ARE", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
-                                        }
-                                    }
+                                    FocusTimerReadout(
+                                        initialSeconds = secondsLeft,
+                                        isRunning = isRunning,
+                                        endTime = endTime,
+                                        totalSeconds = if (isBreak) customBreak else customFocus
+                                    )
                                     Spacer(Modifier.height(8.dp))
                                     Text(
                                         if (isRunning) "Stay focused..." else "Session $sessions completed",
@@ -2132,15 +2163,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Spacer(Modifier.height(24.dp))
-                                    LinearProgressIndicator(
-                                        progress = {
-                                            val total = if (isBreak) customBreak else customFocus
-                                            if (total > 0L) 1f - (secondsLeft.toFloat() / total) else 0f
-                                        },
-                                        modifier = Modifier.fillMaxWidth().height(8.dp),
-                                        color = AppPurple,
-                                        trackColor = Color(0xFF40345E)
-                                    )
                                     Spacer(Modifier.height(24.dp))
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
