@@ -152,6 +152,35 @@ private fun buildSmartReply(
                 "Here is a simple plan based on your pending tasks:\n\n$plan\n\nTake a 5-minute break between focus blocks. Start with the first task and adjust the timing if a topic needs more time."
             }
         }
+        query.contains("what should i study next") || query.contains("what next") ||
+            query.contains("next task") || query.contains("start now") -> {
+            val now = System.currentTimeMillis()
+            val nextTask = pending.sortedWith(
+                compareBy<FocusTask> { task ->
+                    when {
+                        task.reminderAt != null && task.reminderAt < now -> 0
+                        task.reminderAt != null -> 1
+                        else -> 2
+                    }
+                }.thenBy { it.reminderAt ?: Long.MAX_VALUE }
+                    .thenBy { priorityOrder[it.priority.lowercase(java.util.Locale.ROOT)] ?: 1 }
+            ).firstOrNull()
+            if (nextTask == null) {
+                if (tasks.isEmpty()) {
+                    "You haven't added any study tasks yet. Add a subject or chapter in the Tasks tab, then ask me what to study next."
+                } else {
+                    "All your saved tasks are complete. Add your next chapter or learning goal when you're ready."
+                }
+            } else {
+                val timing = when {
+                    nextTask.reminderAt != null && nextTask.reminderAt < now -> "Its reminder is overdue, so review the deadline first."
+                    nextTask.reminderAt != null -> "It has your nearest upcoming reminder."
+                    else -> "No reminder is set, so this is the highest-priority task available."
+                }
+                val duration = if (nextTask.priority.equals("High", true)) 30 else 25
+                "Your recommended next task is: ${nextTask.title} (${nextTask.priority} priority).\n\n$timing\nStart with a $duration-minute focus session, then take a 5-minute break."
+            }
+        }
         query.contains("priorit") || query.contains("important") -> {
             if (orderedTasks.isEmpty()) {
                 "You have no pending tasks right now. Add your next study tasks and set their priority to High, Medium, or Low."
@@ -813,6 +842,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             if (assistantMessages.isEmpty()) {
                                 listOf(
                                     "Make a study plan for today",
+                                    "What should I study next?",
                                     "Help me prioritize my tasks",
                                     "Show my upcoming reminders",
                                     "Do I have any overdue tasks?",
