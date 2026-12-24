@@ -34,7 +34,7 @@ document.querySelectorAll("#staffReports select").forEach(s=>s.value=data.find(x
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));["explore","report","staff"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.tab));}));
-$("issueForm").addEventListener("submit",e=>{e.preventDefault();const id="JS-"+Math.floor(100000+Math.random()*900000);data.unshift({id,category:$("category").value,area:$("locality").value.trim(),desc:$("description").value.trim(),status:"Submitted"});$("confirmation").innerHTML='<div class="success">Demo report created. Reference: <b>'+id+'</b><br>This is not an official complaint number.</div>';e.target.reset();render();});
+$("issueForm").addEventListener("submit",e=>{e.preventDefault();const id="JS-"+Math.floor(100000+Math.random()*900000);data.unshift({id,category:$("category").value,area:$("locality").value.trim(),desc:$("description").value.trim(),status:"Submitted",history:[{status:"Submitted",at:Date.now()}]});$("confirmation").innerHTML='<div class="success">Demo report created. Reference: <b>'+id+'</b><br>This is not an official complaint number.</div>';e.target.reset();render();});
 $("staffReports").addEventListener("change",e=>{if(e.target.matches("select[data-id]")){const item=data.find(x=>x.id===e.target.dataset.id);if(item&&item.status!==e.target.value){item.status=e.target.value;item.history.push({status:item.status,at:Date.now()});render();}}});
 $("issueSearch").addEventListener("input",render);
 $("categoryFilter").addEventListener("change",render);
