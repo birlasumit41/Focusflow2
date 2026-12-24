@@ -1841,7 +1841,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         )
                                     }
                                 }
-                                Text("${visibleTasks.size} matching tasks", color = AppMuted)
+                                Text(
+                                    "${visibleTasks.size} matching ${if (visibleTasks.size == 1) "task" else "tasks"}",
+                                    color = AppMuted,
+                                    modifier = Modifier.semantics {
+                                        contentDescription = "${visibleTasks.size} ${if (visibleTasks.size == 1) "task" else "tasks"} shown"
+                                    }
+                                )
                                 if (visibleTasks.isEmpty()) {
                                     if (tasks.isEmpty()) {
                                         Card(
