@@ -1649,7 +1649,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 } else {
                     items(homePreviewTasks, key = { it.id }) { task ->
                         Card(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().animateContentSize(),
                             colors = CardDefaults.cardColors(
                                 containerColor = AppCard
                             )
@@ -1809,10 +1809,20 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp)
+                        .animateContentSize(
+                            animationSpec = spring(
+                                stiffness = Spring.StiffnessMediumLow,
+                                dampingRatio = Spring.DampingRatioNoBouncy
+                            )
+                        ),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    if (pageTab != AppTab.TASKS) {
+                    if (pageTab != AppTab.TASKS && pageTab != AppTab.CALENDAR && pageTab != AppTab.PROFILE) {
                         Text(pageTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -2073,7 +2083,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             colors = CardDefaults.cardColors(
                                                 containerColor = if (task.done) Color(0xFF202A35) else AppCard
                                             ),
-                                            modifier = Modifier.fillMaxWidth(),
+                                            modifier = Modifier.fillMaxWidth().animateContentSize(),
                                             shape = RoundedCornerShape(18.dp)
                                         ) {
                                             Row(
