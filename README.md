@@ -45,3 +45,16 @@ The current automated unit tests cover the shared task-priority ranking helper. 
 - Local persistence: Android DataStore Preferences
 - CI: GitHub Actions, JDK 17, Gradle 8.9
 - The current workflow produces a **debug APK** for testing, not a signed production release.
+
+
+## JanSetu prototype (separate planning branch)
+
+The `jan-setu-mvp-planning` branch also contains an isolated, browser-based JanSetu concept at `jan-setu-prototype/index.html`.
+
+- Submit a sample civic issue and receive a demo tracking reference.
+- Look up the sample report and review its timestamped status history.
+- Switch to the Officer demo view to simulate a status update.
+- All report data stays in page memory and is cleared on refresh; this prototype does not contact a government service or backend.
+- Do not enter real personal or sensitive information. A production version needs verified staff authentication, server-side authorization, persistent storage, privacy controls, and end-to-end testing.
+
+Open `jan-setu-prototype/index.html` locally in a browser to try the demo.
