@@ -2585,6 +2585,27 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             BrainGymCard(isBreak = isBreak)
                         }
                         AppTab.CALENDAR -> {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    "PLAN WITH CLARITY",
+                                    color = AppPurple,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.5.sp,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                                Text(
+                                    "Your schedule,\nin one place.",
+                                    style = MaterialTheme.typography.headlineLarge,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    lineHeight = 36.sp
+                                )
+                                Text(
+                                    java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(Calendar.getInstance().time),
+                                    color = Color(0xFFC9B7F5),
+                                    fontWeight = FontWeight.SemiBold,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                            }
                             val selectedDay = Calendar.getInstance().apply {
                                 timeInMillis = calendarDateMillis
                                 set(Calendar.HOUR_OF_DAY, 0)
@@ -2768,6 +2789,26 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                         }
                         AppTab.PROFILE -> {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    "YOUR JOURNEY",
+                                    color = AppPurple,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.5.sp,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                                Text(
+                                    "Progress looks\ngood on you.",
+                                    style = MaterialTheme.typography.headlineLarge,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    lineHeight = 36.sp
+                                )
+                                Text(
+                                    "Every completed task is a step forward.",
+                                    color = AppMuted,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(24.dp),
