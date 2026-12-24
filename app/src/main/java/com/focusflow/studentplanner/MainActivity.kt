@@ -12,6 +12,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -825,12 +828,25 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     selectedTab = tab
                 },
                 icon = {
-                    when (tab) {
-                        AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title)
-                        AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title)
-                        AppTab.FOCUS -> Text("◷", fontSize = 25.sp)
-                        AppTab.CALENDAR -> Text("▦", fontSize = 23.sp)
-                        AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title)
+                    val iconScale by animateFloatAsState(
+                        targetValue = if (selectedTab == tab) 1.12f else 1f,
+                        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                        label = "navigationIconScale"
+                    )
+                    Box(
+                        modifier = Modifier.graphicsLayer {
+                            scaleX = iconScale
+                            scaleY = iconScale
+                        },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        when (tab) {
+                            AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title)
+                            AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title)
+                            AppTab.FOCUS -> Text("◷", fontSize = 25.sp)
+                            AppTab.CALENDAR -> Text("▦", fontSize = 23.sp)
+                            AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title)
+                        }
                     }
                 },
                 label = {
