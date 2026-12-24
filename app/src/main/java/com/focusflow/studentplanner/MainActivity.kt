@@ -1035,6 +1035,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                             }
+                            Text(
+                                "Try: Make a study plan · What should I study next? · Show my progress",
+                                color = AppMuted,
+                                style = MaterialTheme.typography.labelSmall
+                            )
                             OutlinedTextField(
                                 value = assistantDraft,
                                 onValueChange = { assistantDraft = it.take(500) },
