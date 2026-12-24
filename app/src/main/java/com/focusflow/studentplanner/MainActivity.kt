@@ -1988,6 +1988,32 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 )
                                             }
                                         }
+                                    } else {
+                                        Spacer(Modifier.height(8.dp))
+                                        Text("QUICK BREAK PRESETS", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                        ) {
+                                            listOf(5L, 10L, 15L, 20L).forEach { minutes ->
+                                                FilterChip(
+                                                    selected = customBreak == minutes * 60L,
+                                                    onClick = {
+                                                        if (timerReady && !isRunning) {
+                                                            val duration = minutes * 60L
+                                                            scope.launch {
+                                                                context.dataStore.edit { it[CUSTOM_BREAK] = duration }
+                                                            }
+                                                            secondsLeft = duration
+                                                            endTime = 0L
+                                                            saveTimer(duration, false, 0L, true, sessions)
+                                                        }
+                                                    },
+                                                    enabled = timerReady && !isRunning,
+                                                    label = { Text("${minutes} min") }
+                                                )
+                                            }
+                                        }
                                     }
                                     OutlinedButton(
                                         enabled = timerReady && !isRunning,
