@@ -302,18 +302,6 @@ fun FocusFlowApp() {
 
 fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
-    if (android.os.Build.VERSION.SDK_INT >= 31 &&
-        !alarmManager.canScheduleExactAlarms()
-    ) {
-        val settingsIntent = Intent(
-            Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
-            Uri.parse("package:${context.packageName}")
-        )
-
-        context.startActivity(settingsIntent)
-        return
-    }
-
     val intent = Intent(context, ReminderReceiver::class.java).apply {
         putExtra("task_title", task.title)
     }
@@ -325,15 +313,32 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
     android.util.Log.d(
-    "FocusFlow",
-    "Reminder scheduled for: $timeInMillis"
+        "FocusFlow",
+        "Reminder scheduled for: $timeInMillis"
     )
 
-    alarmManager.setExactAndAllowWhileIdle(
-        AlarmManager.RTC_WAKEUP,
-        timeInMillis,
-        pendingIntent
-    )
+    val canScheduleExact = android.os.Build.VERSION.SDK_INT < 31 ||
+        alarmManager.canScheduleExactAlarms()
+
+    if (canScheduleExact) {
+        alarmManager.setExactAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP,
+            timeInMillis,
+            pendingIntent
+        )
+    } else {
+        // Keep reminders functional when exact-alarm access is unavailable.
+        alarmManager.setAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP,
+            timeInMillis,
+            pendingIntent
+        )
+        android.widget.Toast.makeText(
+            context,
+            "Reminder set. Delivery time may be slightly delayed.",
+            android.widget.Toast.LENGTH_LONG
+        ).show()
+    }
     android.util.Log.d(
     "FocusFlow",
     "Alarm successfully scheduled"
