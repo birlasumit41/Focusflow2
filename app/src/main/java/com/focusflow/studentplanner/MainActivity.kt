@@ -172,8 +172,8 @@ private fun buildSmartReply(
                     val date = java.text.SimpleDateFormat("dd MMM, h:mm a", java.util.Locale.getDefault())
                         .format(java.util.Date(task.reminderAt!!))
                     "${index + 1}. ${task.title} — reminder was ${date}"
-                }.joinToString("\\n")
-                "These pending tasks have reminders in the past:\\n\\n$details\\n\\nChoose one realistic next step and update its reminder if the timing has changed."
+                }.joinToString("\n")
+                "These pending tasks have reminders in the past:\n\n$details\n\nChoose one realistic next step and update its reminder if the timing has changed."
             }
         }
         query.contains("upcoming reminder") || query.contains("upcoming task") || query.contains("due") || query.contains("reminder") -> {
@@ -187,8 +187,8 @@ private fun buildSmartReply(
                     val date = java.text.SimpleDateFormat("EEE, dd MMM • h:mm a", java.util.Locale.getDefault())
                         .format(java.util.Date(task.reminderAt!!))
                     "${index + 1}. ${task.title} — ${date}"
-                }.joinToString("\\n")
-                "Here are your next pending reminders:\\n\\n$details\\n\\nPrepare the materials for the next task before its reminder."
+                }.joinToString("\n")
+                "Here are your next pending reminders:\n\n$details\n\nPrepare the materials for the next task before its reminder."
             }
         }
         query.contains("break") || query.contains("rest") -> {
