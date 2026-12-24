@@ -164,6 +164,16 @@ private fun buildSmartReply(
         query.contains("break") || query.contains("rest") -> {
             "Try a 5-minute screen-free break: stand up, stretch gently, drink some water, and let your eyes rest. When the break ends, return to one clearly defined task."
         }
+        query.contains("progress") || query.contains("summary") || query.contains("report") || query.contains("how am i") -> {
+            val completed = tasks.count { it.done }
+            val total = tasks.size
+            val completion = if (total == 0) 0 else completed * 100 / total
+            when {
+                total == 0 -> "Your progress report is ready once you add a few study tasks. Add your subjects or chapters, then I can help you track your progress."
+                pending.isEmpty() -> "Your progress: $completed of $total tasks completed (100%). Excellent consistency! Add your next learning goals to keep moving forward.\n\nFocus sessions completed: $sessions."
+                else -> "Your progress so far:\n• Tasks completed: $completed of $total ($completion%)\n• Tasks remaining: ${pending.size}\n• Focus sessions: $sessions\n\nNext step: start with ${orderedTasks.first().title} (${orderedTasks.first().priority} priority). Small, consistent sessions will move your progress forward."
+            }
+        }
         query.contains("focus") || query.contains("distract") || query.contains("concentrat") -> {
             "A simple focus routine:\n1. Choose one specific task.\n2. Keep only the materials you need nearby.\n3. Start a 25-minute focus session.\n4. Note distractions to handle later.\n5. Take a 5-minute break.\n\nYou've completed $sessions focus sessions in FocusFlow so far."
         }
