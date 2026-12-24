@@ -1173,8 +1173,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             Column {
                 OutlinedTextField(
                     value = editTaskName,
-                    onValueChange = { editTaskName = it },
-                    label = { Text("Task name") }
+                    onValueChange = { editTaskName = it.take(80) },
+                    label = { Text("Task name") },
+                    supportingText = { Text("${editTaskName.length}/80 characters") },
+                    singleLine = true
                 )
                 Spacer(Modifier.height(10.dp))
                 listOf("Low", "Medium", "High").forEach {
