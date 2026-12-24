@@ -31,6 +31,7 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 - Direct report-detail access from each explorer result, including current status and timestamped history.
 - Demo staff dashboard with status updates and a timestamped status history.
 - Citizen tracking screen: look up a sample or newly created demo report by reference ID and view its current status and chronological history.
+- My Reports screen: list only reports submitted by the current visitor during the open page session, with direct access to status and history.
 - Tracking lookup works only with records available in the current open page session; it is not a permanent or official complaint-tracking service.
 - User-entered locality and description are HTML-escaped before display.
 - Demo records exist only in the current page session; refresh clears them.
