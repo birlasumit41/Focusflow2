@@ -11,7 +11,7 @@
 <section class="intro"><h1>Small reports. Better neighbourhoods.</h1><p>A simple civic issue reporting concept. Explore fictional reports, try a demo submission, and see how transparent status tracking could work.</p></section>
 <div class="grid" id="stats"></div>
 <nav class="tabs"><button class="active" data-tab="explore">Issue explorer</button><button data-tab="report">Report an issue</button><button data-tab="staff">Staff demo</button></nav>
-<section class="panel" id="explore"><h2>Community issue explorer</h2><p class="muted">Fictional sample entries only. Locations are approximate demo localities.</p><div id="reports"></div></section>
+<section class="panel" id="explore"><h2>Community issue explorer</h2><p class="muted">Fictional sample entries only. Locations are approximate demo localities.</p><label for="issueSearch">Search demo reports</label><input id="issueSearch" type="search" placeholder="Search category, locality, or issue…" autocomplete="off"><div id="reports" aria-live="polite"></div></section>
 <section class="panel hidden" id="report"><h2>Submit a demo report</h2><p class="muted">Do not enter real personal information. This prototype stores entries only in this open page session.</p><form id="issueForm">
 <div class="formgrid"><div><label for="category">Issue category</label><select id="category" required><option value="">Choose category</option><option>Roads</option><option>Streetlights</option><option>Water supply</option><option>Drainage</option><option>Waste collection</option><option>Public sanitation</option><option>Other civic infrastructure</option></select></div><div><label for="locality">Locality / ward (demo)</label><input id="locality" required maxlength="50" placeholder="e.g. Sample Nagar"></div></div>
 <label for="description">What is the issue?</label><textarea id="description" required maxlength="400" placeholder="Describe the issue without sharing private details."></textarea>
@@ -27,7 +27,7 @@ const data=[
 ];
 const $=id=>document.getElementById(id);
 function render(){ $("stats").innerHTML=[[""+data.length,"Demo reports"],[data.filter(x=>x.status==="Submitted").length,"New"],[data.filter(x=>x.status==="Under review").length,"Under review"],[data.filter(x=>x.status==="Assigned").length,"Assigned"]].map(x=>'<div class="stat"><b>'+x[0]+'</b><span class="muted">'+x[1]+'</span></div>').join("");
-$("reports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+escapeHtml(x.area)+' · '+x.id+'</p><p>'+escapeHtml(x.desc)+'</p></article>').join("");
+const query=$("issueSearch").value.trim().toLowerCase();const visible=data.filter(x=>[x.category,x.area,x.desc,x.status,x.id].some(v=>v.toLowerCase().includes(query)));$("reports").innerHTML=visible.length?visible.map(x=>'<article class="report"><div class="reporthead"><b>'+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+escapeHtml(x.area)+' · '+x.id+'</p><p>'+escapeHtml(x.desc)+'</p></article>').join(""):'<p class="muted">No matching demo reports found.</p>';
 $("staffReports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.id+' · '+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+escapeHtml(x.area)+'</p><label for="s-'+x.id+'">Update demo status</label><select id="s-'+x.id+'" data-id="'+x.id+'"><option>Submitted</option><option>Under review</option><option>Assigned</option><option>Action reported</option><option>Closed</option></select></article>').join("");
 document.querySelectorAll("#staffReports select").forEach(s=>s.value=data.find(x=>x.id===s.dataset.id).status);
 }
@@ -35,5 +35,6 @@ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;","
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));["explore","report","staff"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.tab));}));
 $("issueForm").addEventListener("submit",e=>{e.preventDefault();const id="JS-"+Math.floor(100000+Math.random()*900000);data.unshift({id,category:$("category").value,area:$("locality").value.trim(),desc:$("description").value.trim(),status:"Submitted"});$("confirmation").innerHTML='<div class="success">Demo report created. Reference: <b>'+id+'</b><br>This is not an official complaint number.</div>';e.target.reset();render();});
 $("staffReports").addEventListener("change",e=>{if(e.target.matches("select[data-id]")){const item=data.find(x=>x.id===e.target.dataset.id);if(item){item.status=e.target.value;render();}}});
+$("issueSearch").addEventListener("input",render);
 render();
 </script></body></html>
