@@ -544,13 +544,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
 
             context.sendBroadcast(completeIntent)
-            // Count an expired focus session once when restoring the app.
-            val restoredSessions = if (isBreak) sessions else sessions + 1
-            sessions = restoredSessions
-            saveTimer(0L, false, 0L, isBreak, restoredSessions)
+            // TimerReceiver atomically records the completed session.
         }
 
         timerReady = true
+    }
+
+    LaunchedEffect(Unit) {
+        context.dataStore.data.collect { saved ->
+            sessions = saved[TIMER_SESSIONS] ?: 0
+        }
     }
 
     LaunchedEffect(isRunning, endTime, timerReady) {
@@ -567,9 +570,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     isRunning = false
                     endTime = 0L
                     cancelTimerAlarm()
-                    val completedSessions = if (isBreak) sessions else sessions + 1
-                    sessions = completedSessions
-                    saveTimer(0L, false, 0L, isBreak, completedSessions)
+                    // TimerReceiver is the single source of truth for completion counts.
                     break
                 }
 
