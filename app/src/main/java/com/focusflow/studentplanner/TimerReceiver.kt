@@ -34,38 +34,41 @@ class TimerReceiver : BroadcastReceiver() {
                 val dataStore = context.dataStore
                 val saved = dataStore.data.first()
 
-                val remaining = saved[TIMER_REMAINING] ?: FOCUS_SECONDS
-                val running = saved[TIMER_RUNNING] ?: false
-                val end = saved[TIMER_END] ?: 0L
-                val isBreak = saved[TIMER_BREAK] ?: false
-                val sessions = saved[TIMER_SESSIONS] ?: 0
                 val focus = saved[CUSTOM_FOCUS] ?: FOCUS_SECONDS
                 val breakTime = saved[CUSTOM_BREAK] ?: BREAK_SECONDS
 
                 when (intent.action) {
 
                     "TIMER_COMPLETE" -> {
-                        if (!running || end == 0L ||
-                            end > System.currentTimeMillis()) {
-                            return@launch
+                        var completedBreak: Boolean? = null
+                        val now = System.currentTimeMillis()
+
+                        // The transaction guard prevents the foreground timer and alarm
+                        // from counting the same focus session twice.
+                        dataStore.edit { preferences ->
+                            val currentEnd = preferences[TIMER_END] ?: 0L
+                            if (
+                                preferences[TIMER_RUNNING] == true &&
+                                currentEnd > 0L &&
+                                currentEnd <= now
+                            ) {
+                                val wasBreak = preferences[TIMER_BREAK] ?: false
+                                val nextFocus = preferences[CUSTOM_FOCUS] ?: FOCUS_SECONDS
+                                val nextBreak = preferences[CUSTOM_BREAK] ?: BREAK_SECONDS
+
+                                completedBreak = wasBreak
+                                if (!wasBreak) {
+                                    preferences[TIMER_SESSIONS] =
+                                        (preferences[TIMER_SESSIONS] ?: 0) + 1
+                                }
+                                preferences[TIMER_REMAINING] =
+                                    if (wasBreak) nextFocus else nextBreak
+                                preferences[TIMER_RUNNING] = false
+                                preferences[TIMER_END] = 0L
+                            }
                         }
 
-                        val completedBreak = isBreak
-                        val nextSessions =
-                            if (!completedBreak) sessions + 1 else sessions
-
-                        dataStore.edit {
-                            it[TIMER_REMAINING] =
-                                if (completedBreak) focus else breakTime
-                            it[TIMER_RUNNING] = false
-                            it[TIMER_END] = 0L
-                            it[TIMER_SESSIONS] = nextSessions
-                        }
-
-                        showNotification(
-                            context,
-                            completedBreak
-                        )
+                        completedBreak?.let { showNotification(context, it) }
                     }
 
                     "START_NEXT" -> {
