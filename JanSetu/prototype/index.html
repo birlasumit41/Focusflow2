@@ -27,8 +27,8 @@ const data=[
 ];
 const $=id=>document.getElementById(id);
 function render(){ $("stats").innerHTML=[[""+data.length,"Demo reports"],[data.filter(x=>x.status==="Submitted").length,"New"],[data.filter(x=>x.status==="Under review").length,"Under review"],[data.filter(x=>x.status==="Assigned").length,"Assigned"]].map(x=>'<div class="stat"><b>'+x[0]+'</b><span class="muted">'+x[1]+'</span></div>').join("");
-$("reports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+x.area+' · '+x.id+'</p><p>'+escapeHtml(x.desc)+'</p></article>').join("");
-$("staffReports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.id+' · '+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+x.area+'</p><label for="s-'+x.id+'">Update demo status</label><select id="s-'+x.id+'" data-id="'+x.id+'"><option>Submitted</option><option>Under review</option><option>Assigned</option><option>Action reported</option><option>Closed</option></select></article>').join("");
+$("reports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+escapeHtml(x.area)+' · '+x.id+'</p><p>'+escapeHtml(x.desc)+'</p></article>').join("");
+$("staffReports").innerHTML=data.map(x=>'<article class="report"><div class="reporthead"><b>'+x.id+' · '+x.category+'</b><span class="pill">'+x.status+'</span></div><p class="muted">'+escapeHtml(x.area)+'</p><label for="s-'+x.id+'">Update demo status</label><select id="s-'+x.id+'" data-id="'+x.id+'"><option>Submitted</option><option>Under review</option><option>Assigned</option><option>Action reported</option><option>Closed</option></select></article>').join("");
 document.querySelectorAll("#staffReports select").forEach(s=>s.value=data.find(x=>x.id===s.dataset.id).status);
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
