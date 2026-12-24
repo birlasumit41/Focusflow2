@@ -391,6 +391,11 @@ private fun BrainGymCard(isBreak: Boolean) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             rowCards.forEachIndexed { columnIndex, emoji ->
                                 val index = rowIndex * 4 + columnIndex
+                                val cardScale by animateFloatAsState(
+                                    targetValue = if (index in opened || index in matched) 1.035f else 1f,
+                                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                    label = "memoryCardScale"
+                                )
                                 Card(
                                     onClick = {
                                         if (index !in matched && index !in opened && opened.size < 2) {
@@ -399,7 +404,7 @@ private fun BrainGymCard(isBreak: Boolean) {
                                             opened = opened + index
                                         }
                                     },
-                                    modifier = Modifier.weight(1f).height(58.dp),
+                                    modifier = Modifier.weight(1f).height(58.dp).graphicsLayer { scaleX = cardScale; scaleY = cardScale },
                                     colors = CardDefaults.cardColors(
                                         containerColor = if (index in matched) Color(0xFF24513F)
                                             else if (index in opened) Color(0xFF40345E) else AppCard
