@@ -1107,6 +1107,60 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
 
                 item {
+                    if (tasks.isEmpty()) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(22.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFF1D2038))
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(18.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    "YOUR FIRST 3 STEPS",
+                                    color = AppPurple,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.sp,
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                                Text(
+                                    "Set up your study flow in a minute.",
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    "1. Add a subject or chapter as a task.\n2. Choose a priority and set a reminder.\n3. Start a focus session and track your progress.",
+                                    color = AppMuted,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Button(
+                                    onClick = { selectedTab = AppTab.TASKS },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp)
+                                ) {
+                                    Text("＋ Add your first task")
+                                }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    OutlinedButton(
+                                        onClick = { selectedTab = AppTab.FOCUS },
+                                        modifier = Modifier.weight(1f),
+                                        shape = RoundedCornerShape(14.dp),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                                    ) { Text("Try focus timer") }
+                                    OutlinedButton(
+                                        onClick = { showAssistant = true },
+                                        modifier = Modifier.weight(1f),
+                                        shape = RoundedCornerShape(14.dp),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                                    ) { Text("Study help ✦") }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatCard(
                             "TOTAL",
