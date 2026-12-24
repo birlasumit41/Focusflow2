@@ -2409,6 +2409,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 reminder != null && reminder >= selectedDayStart && reminder < selectedDayEnd
                             }.sortedBy { it.reminderAt }
                             val dateLabel = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", java.util.Locale.getDefault()).format(selectedDay.time)
+                            val selectedDayCompleted = selectedDateTasks.count { it.done }
+                            val selectedDayProgress = if (selectedDateTasks.isEmpty()) 0f else selectedDayCompleted.toFloat() / selectedDateTasks.size
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(24.dp),
@@ -2423,13 +2425,19 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Spacer(Modifier.height(16.dp))
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween                                    ) {
-                                        Text("Overall task completion", color = AppMuted, style = MaterialTheme.typography.labelMedium)
-                                        Text("${(progress * 100).toInt()}%", color = Color.White, fontWeight = FontWeight.Bold)
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text("This day's task completion", color = AppMuted, style = MaterialTheme.typography.labelMedium)
+                                        Text("${(selectedDayProgress * 100).toInt()}%", color = Color.White, fontWeight = FontWeight.Bold)
                                     }
+                                    Text(
+                                        "$selectedDayCompleted of ${selectedDateTasks.size} scheduled tasks completed",
+                                        color = AppMuted,
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
                                     Spacer(Modifier.height(8.dp))
                                     LinearProgressIndicator(
-                                        progress = progress,
+                                        progress = selectedDayProgress,
                                         modifier = Modifier.fillMaxWidth().height(8.dp),
                                         color = Color(0xFFB99AFF),
                                         trackColor = Color(0xFF393253)
@@ -2438,9 +2446,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                             Text("YOUR DAY AT A GLANCE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                StatCard("TASKS", tasks.size.toString(), AppCard, Modifier.weight(1f))
-                                StatCard("DONE", completed.toString(), AppCard, Modifier.weight(1f))
-                                StatCard("PENDING", (tasks.size - completed).toString(), AppCard, Modifier.weight(1f))
+                                StatCard("SCHEDULED", selectedDateTasks.size.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("DONE", selectedDayCompleted.toString(), AppCard, Modifier.weight(1f))
+                                StatCard("PENDING", (selectedDateTasks.size - selectedDayCompleted).toString(), AppCard, Modifier.weight(1f))
                             }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
