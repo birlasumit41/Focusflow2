@@ -2337,6 +2337,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             enabled = timerReady,
                                             modifier = Modifier.weight(1f).height(52.dp),
                                             onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 if (isRunning) {
                                                     val remaining = ((endTime - System.currentTimeMillis() + 999) / 1000).coerceAtLeast(0L)
                                                     secondsLeft = remaining
@@ -2358,6 +2359,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             enabled = timerReady,
                                             modifier = Modifier.weight(1f).height(52.dp),
                                             onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 isRunning = false
                                                 endTime = 0L
                                                 secondsLeft = if (isBreak) customBreak else customFocus
@@ -2372,6 +2374,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     TextButton(
                                         enabled = timerReady && !isRunning,
                                         onClick = {
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             isBreak = !isBreak
                                             cancelTimerAlarm()
                                             secondsLeft = if (isBreak) customBreak else customFocus
@@ -2392,6 +2395,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     selected = customFocus == minutes * 60L,
                                                     onClick = {
                                                         if (timerReady && !isRunning) {
+                                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                             val duration = minutes * 60L
                                                             scope.launch {
                                                                 context.dataStore.edit { it[CUSTOM_FOCUS] = duration }
@@ -2437,6 +2441,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         enabled = timerReady && !isRunning,
                                         modifier = Modifier.fillMaxWidth(),
                                         onClick = {
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             focusInput = (customFocus / 60L).toString()
                                             breakInput = (customBreak / 60L).toString()
                                             showCustomTimer = true
