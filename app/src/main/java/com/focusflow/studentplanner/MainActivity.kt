@@ -53,6 +53,8 @@ import java.util.Calendar
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 
 enum class AppTab(
     val title: String,
@@ -878,8 +880,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         when (tab) {
                             AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title)
                             AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title)
-                            AppTab.FOCUS -> Text("◷", fontSize = 25.sp)
-                            AppTab.CALENDAR -> Text("▦", fontSize = 23.sp)
+                            AppTab.FOCUS -> Text("◷", fontSize = 25.sp, modifier = Modifier.semantics { contentDescription = "Focus tab" })
+                            AppTab.CALENDAR -> Text("▦", fontSize = 23.sp, modifier = Modifier.semantics { contentDescription = "Calendar tab" })
                             AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title)
                         }
                     }
