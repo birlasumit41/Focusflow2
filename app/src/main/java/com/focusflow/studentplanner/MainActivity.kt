@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
@@ -289,7 +290,7 @@ private fun StatCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier,
+        modifier = modifier.animateContentSize(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = cardColor)
     ) {
@@ -334,7 +335,7 @@ private fun BrainGymCard(isBreak: Boolean) {
     }
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().animateContentSize(),
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF19243A))
     ) {
@@ -814,7 +815,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             bottomBar = {
     NavigationBar(
     containerColor = AppCard,
-    modifier = Modifier.height(84.dp),
+    modifier = Modifier.height(78.dp),
     tonalElevation = 8.dp
 ) {
         AppTab.values().forEach { tab ->
@@ -868,6 +869,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     AppTab.CALENDAR -> "See what is coming up"
                                     AppTab.PROFILE -> "Your productivity overview"
                                 },
+                                modifier = Modifier.animateContentSize(),
                                 color = AppMuted,
                                 style = MaterialTheme.typography.labelMedium
                             )
