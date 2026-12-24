@@ -51,9 +51,10 @@ The current automated unit tests cover the shared task-priority ranking helper. 
 
 The `jan-setu-mvp-planning` branch also contains an isolated, browser-based JanSetu concept at `jan-setu-prototype/index.html`.
 
-- Submit a sample civic issue and receive a demo tracking reference.
-- Look up the sample report and review its timestamped status history.
-- Switch to the Officer demo view to simulate a status update.
+- Submit a sample civic issue, choose Normal/High/Urgent priority, and receive a demo tracking reference.
+- Look up the sample report with its creation time and timestamped status history.
+- Officer demo dashboard includes status counters, report search/filtering, and simulated status updates.
+- Demo references are checked for collisions within the current page session.
 - All report data stays in page memory and is cleared on refresh; this prototype does not contact a government service or backend.
 - Do not enter real personal or sensitive information. A production version needs verified staff authentication, server-side authorization, persistent storage, privacy controls, and end-to-end testing.
 
