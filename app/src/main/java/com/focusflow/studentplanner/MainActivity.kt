@@ -406,7 +406,7 @@ private fun BrainGymCard(isBreak: Boolean) {
                                             opened = opened + index
                                         }
                                     },
-                                    modifier = Modifier.weight(1f).height(58.dp).graphicsLayer { scaleX = cardScale; scaleY = cardScale },
+                                    modifier = Modifier.weight(1f).height(58.dp).graphicsLayer { scaleX = cardScale; scaleY = cardScale }.semantics { contentDescription = if (index in matched) "Matched ${index + 1}, $emoji" else if (index in opened) "Card ${index + 1}, showing $emoji" else "Card ${index + 1}, face down" },
                                     colors = CardDefaults.cardColors(
                                         containerColor = if (index in matched) Color(0xFF24513F)
                                             else if (index in opened) Color(0xFF40345E) else AppCard
