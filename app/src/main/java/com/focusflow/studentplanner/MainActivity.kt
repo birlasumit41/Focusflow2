@@ -850,7 +850,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             bottomBar = {
     NavigationBar(
     containerColor = AppCard,
-    modifier = Modifier.height(78.dp),
+    modifier = Modifier.height(78.dp).animateContentSize(),
     tonalElevation = 8.dp
 ) {
         AppTab.values().forEach { tab ->
