@@ -1138,17 +1138,30 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                     Button(
                         onClick = {
-                            if (taskName.isNotBlank()) {
-                                val newTask = FocusTask(
-                                    id = System.currentTimeMillis(),
-                                    title = taskName.trim(),
-                                    priority = priority,
-                                    done = false
-                                )
-                                saveTasks(tasks + newTask)
-                                taskName = ""
+                            val cleanTitle = taskName.trim()
+                            if (cleanTitle.isNotEmpty()) {
+                                val alreadyExists = tasks.any {
+                                    it.title.equals(cleanTitle, ignoreCase = true)
+                                }
+                                if (alreadyExists) {
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        "This task already exists.",
+                                        android.widget.Toast.LENGTH_SHORT
+                                    ).show()
+                                } else {
+                                    val newTask = FocusTask(
+                                        id = System.currentTimeMillis(),
+                                        title = cleanTitle,
+                                        priority = priority,
+                                        done = false
+                                    )
+                                    saveTasks(tasks + newTask)
+                                    taskName = ""
+                                }
                             }
                         },
+                        enabled = taskName.isNotBlank(),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(52.dp),
