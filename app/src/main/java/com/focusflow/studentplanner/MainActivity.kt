@@ -2412,6 +2412,35 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         endTime = endTime,
                                         totalSeconds = if (isBreak) customBreak else customFocus
                                     )
+                                    Spacer(Modifier.height(14.dp))
+                                    val sessionTotal = (if (isBreak) customBreak else customFocus).coerceAtLeast(1L)
+                                    val sessionProgress = ((sessionTotal - secondsLeft.coerceIn(0L, sessionTotal)).toFloat() / sessionTotal.toFloat()).coerceIn(0f, 1f)
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            if (isBreak) "BREAK PROGRESS" else "FOCUS PROGRESS",
+                                            color = Color(0xFFD0BFFF),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            letterSpacing = 1.sp
+                                        )
+                                        Text(
+                                            "${(sessionProgress * 100).toInt()}%",
+                                            color = Color.White,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                    Spacer(Modifier.height(7.dp))
+                                    LinearProgressIndicator(
+                                        progress = { sessionProgress },
+                                        modifier = Modifier.fillMaxWidth().height(7.dp),
+                                        color = Color(0xFFC4A7FF),
+                                        trackColor = Color(0xFF51436F)
+                                    )
                                     Spacer(Modifier.height(8.dp))
                                     Text(
                                         if (isRunning) "Stay focused..." else "Session $sessions completed",
