@@ -25,6 +25,13 @@ Roads, streetlights, water supply, drainage, waste collection, public sanitation
 - Use synthetic/demo data until a lawful, authorized pilot is agreed with a public body.
 - Clearly label AI-generated suggestions and allow human correction.
 
+## Prototype features currently implemented
+- Fictional issue submission with a non-official demo reference ID.
+- Issue explorer with live text search plus category and status filters.
+- Demo staff dashboard with status updates and a timestamped status history.
+- User-entered locality and description are HTML-escaped before display.
+- Demo records exist only in the current page session; refresh clears them.
+
 ## Phase 1 screens
 - Welcome / choose locality
 - New report form
