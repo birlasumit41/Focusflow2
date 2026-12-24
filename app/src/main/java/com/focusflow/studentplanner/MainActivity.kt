@@ -1775,8 +1775,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Column {
                                             OutlinedTextField(
                                                 value = editTaskName,
-                                                onValueChange = { editTaskName = it },
+                                                onValueChange = { editTaskName = it.take(80) },
                                                 label = { Text("Task name") },
+                                                supportingText = { Text("${editTaskName.length}/80") },
                                                 singleLine = true
                                             )
                                             Spacer(Modifier.height(10.dp))
@@ -2059,9 +2060,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Spacer(Modifier.height(12.dp))
                                         OutlinedTextField(
                                             value = taskName,
-                                            onValueChange = { taskName = it },
+                                            onValueChange = { taskName = it.take(80) },
                                             modifier = Modifier.fillMaxWidth(),
+                                            label = { Text("Task title") },
                                             placeholder = { Text("What do you need to do?") },
+                                            supportingText = { Text("${taskName.length}/80 characters") },
                                             shape = RoundedCornerShape(14.dp),
                                             singleLine = true
                                         )
@@ -2079,15 +2082,21 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Spacer(Modifier.height(10.dp))
                                         Button(
                                             onClick = {
-                                                if (taskName.isNotBlank()) {
-                                                    saveTasks(tasks + FocusTask(
-                                                        id = System.currentTimeMillis(),
-                                                        title = taskName.trim(),
-                                                        priority = priority,
-                                                        done = false
-                                                    ))
-                                                    taskName = ""
-                                                    priority = "Medium"
+                                                val cleanTaskName = taskName.trim()
+                                                if (cleanTaskName.isNotEmpty()) {
+                                                    val alreadyExists = tasks.any { it.title.equals(cleanTaskName, ignoreCase = true) }
+                                                    if (alreadyExists) {
+                                                        android.widget.Toast.makeText(context, "This task already exists.", android.widget.Toast.LENGTH_SHORT).show()
+                                                    } else {
+                                                        saveTasks(tasks + FocusTask(
+                                                            id = System.currentTimeMillis(),
+                                                            title = cleanTaskName,
+                                                            priority = priority,
+                                                            done = false
+                                                        ))
+                                                        taskName = ""
+                                                        priority = "Medium"
+                                                    }
                                                 }
                                             },
                                             modifier = Modifier.fillMaxWidth().height(50.dp),
