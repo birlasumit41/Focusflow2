@@ -1829,7 +1829,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         value = taskSearch,
                                         onValueChange = { taskSearch = it },
                                         modifier = Modifier.weight(1f),
-                                        placeholder = { Text("Search tasks...") },
+                                        label = { Text("Search tasks") },
+                                        placeholder = { Text("Search by title or priority") },
                                         singleLine = true,
                                         shape = RoundedCornerShape(16.dp)
                                     )
