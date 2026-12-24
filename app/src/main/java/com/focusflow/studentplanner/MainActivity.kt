@@ -480,10 +480,19 @@ fun FocusFlowApp() {
     val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { AppTab.values().size })
     var exitBackPressedOnce by remember { mutableStateOf(false) }
     BackHandler {
-        if (selectedTab != AppTab.HOME) {
-            // Back from any secondary tab returns to Home first.
+        // Do not let a rapid second Back press exit while a tab swipe or
+        // the return-to-Home animation is still in progress.
+        val isAwayFromSettledHome =
+            selectedTab != AppTab.HOME ||
+            pagerState.currentPage != 0 ||
+            pagerState.isScrollInProgress
+
+        if (isAwayFromSettledHome) {
             selectedTab = AppTab.HOME
             exitBackPressedOnce = false
+            scope.launch {
+                pagerState.animateScrollToPage(0)
+            }
         } else if (exitBackPressedOnce) {
             (context as? android.app.Activity)?.finish()
         } else {
