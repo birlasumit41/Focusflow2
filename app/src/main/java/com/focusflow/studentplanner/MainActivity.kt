@@ -1013,7 +1013,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     editingTask == null &&
                     reminderTask == null &&
                     taskPendingDelete == null &&
-                    !showClearCompletedConfirm
+                    !showClearCompletedConfirm &&
+                    !isTaskSearchActive
             ) { page ->
                 val pageTab = AppTab.values()[page]
                 if (pageTab == AppTab.HOME) {
