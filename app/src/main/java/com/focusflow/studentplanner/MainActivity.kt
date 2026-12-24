@@ -1563,10 +1563,21 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                 if (tasks.isEmpty()) {
                     item {
-                        Text(
-                            "No tasks yet. Add your first task!",
-                            color = AppMuted
-                        )
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = AppCard)
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(18.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text("A fresh start ✨", color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                Text("Add one small task to give your day a clear direction.", color = AppMuted, style = MaterialTheme.typography.bodyMedium)
+                                TextButton(onClick = { selectedTab = AppTab.TASKS }) {
+                                    Text("Create your first task  →", color = AppPurple, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
                     }
                 } else {
                     items(homePreviewTasks, key = { it.id }) { task ->
