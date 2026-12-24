@@ -1269,7 +1269,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text("tasks completed", color = Color(0xFFD0C9E5))
                                 }
                                 Box(
-                                    modifier = Modifier.size(76.dp),
+                                    modifier = Modifier.size(76.dp).semantics {
+                                        contentDescription = "Task completion progress: $completed of ${tasks.size} tasks, ${(progress * 100).toInt()} percent"
+                                    },
                                     contentAlignment = Alignment.Center
                                 ) {
                                     CircularProgressIndicator(
