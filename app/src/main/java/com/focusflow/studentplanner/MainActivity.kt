@@ -1833,6 +1833,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         singleLine = true,
                                         shape = RoundedCornerShape(16.dp)
                                     )
+                                    if (taskSearch.isNotEmpty()) {
+                                        TextButton(onClick = { taskSearch = "" }) {
+                                            Text("Clear", color = AppPurple)
+                                        }
+                                    }
                                     TextButton(onClick = {
                                         isTaskSearchActive = false
                                         taskSearch = ""
