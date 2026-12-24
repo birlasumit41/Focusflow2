@@ -154,8 +154,8 @@ private fun buildSmartReply(
                 }
             } else {
                 val plannedTasks = orderedTasks.take(4)
-                val focusMinutes = plannedTasks.sumOf { task ->
-                    if (task.priority.equals("High", true)) 30 else 25
+                val focusMinutes: Int = plannedTasks.fold(0) { total, task ->
+                    total + if (task.priority.equals("High", true)) 30 else 25
                 }
                 val breakMinutes = (plannedTasks.size - 1).coerceAtLeast(0) * 5
                 val plan = plannedTasks.mapIndexed { index, task ->
