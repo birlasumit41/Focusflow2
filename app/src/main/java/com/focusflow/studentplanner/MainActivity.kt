@@ -917,9 +917,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             containerColor = AppBg,
             bottomBar = {
     NavigationBar(
-    containerColor = AppCard,
+    containerColor = Color(0xFF171329),
     modifier = Modifier.height(78.dp).animateContentSize(),
-    tonalElevation = 8.dp
+    tonalElevation = 0.dp,
+    windowInsets = WindowInsets(0, 0, 0, 0)
 ) {
         AppTab.values().forEach { tab ->
             NavigationBarItem(
@@ -1813,6 +1814,51 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 ) {
                     if (pageTab != AppTab.TASKS) {
                         Text(pageTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                "YOUR WORKSPACE",
+                                color = AppPurple,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.4.sp
+                            )
+                            Text(
+                                "Make every task count.",
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Text(
+                                "A clear plan turns a busy day into focused progress.",
+                                color = AppMuted,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                listOf(
+                                    Triple("ALL TASKS", tasks.size.toString(), AppPurple),
+                                    Triple("COMPLETED", completed.toString(), Color(0xFF75D6B0)),
+                                    Triple("TO DO", (tasks.size - completed).toString(), Color(0xFFFFC66D))
+                                ).forEach { stat ->
+                                    Card(
+                                        modifier = Modifier.weight(1f),
+                                        shape = RoundedCornerShape(18.dp),
+                                        colors = CardDefaults.cardColors(containerColor = AppCard)
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth().padding(vertical = 13.dp, horizontal = 11.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Text(stat.first, color = AppMuted, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1)
+                                            Text(stat.second, color = stat.third, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                     when (pageTab) {
                         AppTab.HOME -> Unit
