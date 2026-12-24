@@ -34,7 +34,6 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.snapshotFlow
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -747,8 +746,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             OutlinedTextField(
                                 value = assistantDraft,
                                 onValueChange = { assistantDraft = it },
-                                modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text("Type your study question…") },
+                                modifier = Modifier.fillMaxWidth(),                                placeholder = { Text("Type your study question…") },
                                 minLines = 1,
                                 maxLines = 3
                             )
@@ -1497,8 +1495,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             Text(
                                                 "No matching tasks",                                                color = Color.White,
                                                 fontWeight = FontWeight.SemiBold
-                                            )
-                                            Text(
+                                            )                                            Text(
                                                 "Try a different keyword or clear the current filters.",
                                                 color = AppMuted,
                                                 style = MaterialTheme.typography.bodySmall
