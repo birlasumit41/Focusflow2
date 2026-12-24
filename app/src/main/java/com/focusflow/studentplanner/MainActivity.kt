@@ -153,7 +153,12 @@ private fun buildSmartReply(
                     "All your saved tasks are completed. Great work! Pick one small learning goal for your next focus session.\n\nTry: 25 minutes of study + 5 minutes of rest."
                 }
             } else {
-                val plan = orderedTasks.take(4).mapIndexed { index, task ->
+                val plannedTasks = orderedTasks.take(4)
+                val focusMinutes = plannedTasks.sumOf { task ->
+                    if (task.priority.equals("High", true)) 30 else 25
+                }
+                val breakMinutes = (plannedTasks.size - 1).coerceAtLeast(0) * 5
+                val plan = plannedTasks.mapIndexed { index, task ->
                     val duration = if (task.priority.equals("High", true)) 30 else 25
                     val deadline = task.reminderAt?.let { reminder ->
                         val label = java.text.SimpleDateFormat("dd MMM, h:mm a", java.util.Locale.getDefault())
@@ -162,7 +167,7 @@ private fun buildSmartReply(
                     } ?: ""
                     "${index + 1}. ${task.title} — ${task.priority} priority, about ${duration} min$deadline"
                 }.joinToString("\n")
-                "Here is a simple plan based on your pending tasks:\n\n$plan\n\nTake a 5-minute break between focus blocks. Start with the first task and adjust the timing if a topic needs more time."
+                "Here is a simple plan based on your pending tasks:\n\n$plan\n\nEstimated focus time: $focusMinutes min\nPlanned breaks: $breakMinutes min\nTotal planned time: ${focusMinutes + breakMinutes} min\n\nTake a 5-minute break between focus blocks. Start with the first task and adjust the timing if a topic needs more time."
             }
         }
         query.contains("what should i study next") || query.contains("what next") ||
