@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.*
@@ -867,10 +868,48 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = AppPurple,
+            secondary = Color(0xFFC4B5FD),
+            tertiary = Color(0xFF75D6B0),
             background = AppBg,
             surface = AppCard,
+            surfaceVariant = Color(0xFF24213D),
             onBackground = Color.White,
-            onSurface = Color.White
+            onSurface = Color.White,
+            onSurfaceVariant = Color(0xFFD0CBE0)
+        ),
+        typography = Typography(
+            headlineLarge = TextStyle(
+                fontSize = 30.sp,
+                lineHeight = 36.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = (-0.5).sp
+            ),
+            headlineMedium = TextStyle(
+                fontSize = 25.sp,
+                lineHeight = 31.sp,
+                fontWeight = FontWeight.Bold
+            ),
+            titleLarge = TextStyle(
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Bold
+            ),
+            titleMedium = TextStyle(
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold
+            ),
+            bodyLarge = TextStyle(fontSize = 15.sp, lineHeight = 22.sp),
+            bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
+            bodySmall = TextStyle(fontSize = 12.sp, lineHeight = 17.sp),
+            labelLarge = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+            labelMedium = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
+            labelSmall = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.25.sp)
+        ),
+        shapes = Shapes(
+            small = RoundedCornerShape(14.dp),
+            medium = RoundedCornerShape(20.dp),
+            large = RoundedCornerShape(28.dp)
         )
     ) {
         Scaffold(
