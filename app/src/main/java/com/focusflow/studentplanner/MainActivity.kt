@@ -1474,8 +1474,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                     OutlinedTextField(
                         value = taskName,
-                        onValueChange = { taskName = it },
+                        onValueChange = { taskName = it.take(80) },
                         placeholder = { Text("What do you want to do?") },
+                        supportingText = { Text("${taskName.length}/80 characters") },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(14.dp),
                         singleLine = true
