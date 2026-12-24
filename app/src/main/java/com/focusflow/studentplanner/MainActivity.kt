@@ -885,9 +885,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     }
                 },
                 label = {
+                    val labelSize by animateFloatAsState(
+                        targetValue = if (selectedTab == tab) 11.5f else 11f,
+                        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                        label = "navigationLabelSize"
+                    )
                     Text(
                         tab.title,
-                        fontSize = 11.sp,
+                        fontSize = labelSize.sp,
                         fontWeight = if (selectedTab == tab) FontWeight.SemiBold else FontWeight.Medium
                     )
                 },
