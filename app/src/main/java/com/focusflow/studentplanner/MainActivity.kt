@@ -2272,7 +2272,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     Spacer(Modifier.height(24.dp))
-                                    Spacer(Modifier.height(24.dp))
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -2456,6 +2455,34 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         color = AppMuted
                                     )
                                     Spacer(Modifier.height(12.dp))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        OutlinedButton(
+                                            onClick = {
+                                                calendarDateMillis = Calendar.getInstance().timeInMillis
+                                            },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Today") }
+                                        OutlinedButton(
+                                            onClick = {
+                                                val previous = Calendar.getInstance().apply {
+                                                    timeInMillis = calendarDateMillis
+                                                    add(Calendar.DAY_OF_MONTH, -1)
+                                                }
+                                                calendarDateMillis = previous.timeInMillis
+                                            },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Previous day") }
+                                        OutlinedButton(
+                                            onClick = {
+                                                val next = Calendar.getInstance().apply {
+                                                    timeInMillis = calendarDateMillis
+                                                    add(Calendar.DAY_OF_MONTH, 1)
+                                                }
+                                                calendarDateMillis = next.timeInMillis
+                                            },
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("Next day") }
+                                    }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(
                                             onClick = {
