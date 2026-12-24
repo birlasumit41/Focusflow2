@@ -2538,6 +2538,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                             Column(Modifier.weight(1f)) {
                                                 Text(task.title, fontWeight = FontWeight.SemiBold)
+                                                task.reminderAt?.let { reminder ->
+                                                    Text(
+                                                        formatTaskReminder(reminder),
+                                                        color = AppMuted,
+                                                        style = MaterialTheme.typography.labelSmall
+                                                    )
+                                                }
                                                 Text(
                                                         if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
                                                         color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
