@@ -161,6 +161,36 @@ private fun buildSmartReply(
                 }.joinToString("\n") + "\n\nFinish one task before switching to the next."
             }
         }
+        query.contains("overdue") || query.contains("late task") || query.contains("missed deadline") -> {
+            val now = System.currentTimeMillis()
+            val overdue = pending.filter { task -> task.reminderAt?.let { it < now } == true }
+                .sortedBy { it.reminderAt }
+            if (overdue.isEmpty()) {
+                "You have no overdue reminders in FocusFlow. Keep checking your upcoming reminders and start with your highest-priority pending task."
+            } else {
+                val details = overdue.take(5).mapIndexed { index, task ->
+                    val date = java.text.SimpleDateFormat("dd MMM, h:mm a", java.util.Locale.getDefault())
+                        .format(java.util.Date(task.reminderAt!!))
+                    "${index + 1}. ${task.title} — reminder was ${date}"
+                }.joinToString("\\n")
+                "These pending tasks have reminders in the past:\\n\\n$details\\n\\nChoose one realistic next step and update its reminder if the timing has changed."
+            }
+        }
+        query.contains("upcoming reminder") || query.contains("upcoming task") || query.contains("due") || query.contains("reminder") -> {
+            val now = System.currentTimeMillis()
+            val upcoming = pending.filter { task -> task.reminderAt?.let { it >= now } == true }
+                .sortedBy { it.reminderAt }
+            if (upcoming.isEmpty()) {
+                "You have no upcoming task reminders saved. Add a reminder to a task in the Tasks tab and I can help you review it here."
+            } else {
+                val details = upcoming.take(5).mapIndexed { index, task ->
+                    val date = java.text.SimpleDateFormat("EEE, dd MMM • h:mm a", java.util.Locale.getDefault())
+                        .format(java.util.Date(task.reminderAt!!))
+                    "${index + 1}. ${task.title} — ${date}"
+                }.joinToString("\\n")
+                "Here are your next pending reminders:\\n\\n$details\\n\\nPrepare the materials for the next task before its reminder."
+            }
+        }
         query.contains("break") || query.contains("rest") -> {
             "Try a 5-minute screen-free break: stand up, stretch gently, drink some water, and let your eyes rest. When the break ends, return to one clearly defined task."
         }
