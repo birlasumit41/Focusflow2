@@ -636,6 +636,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var priority by remember { mutableStateOf("Medium") }
     var taskSearch by remember { mutableStateOf("") }
     var taskFilter by remember { mutableStateOf("All") }
+    var sortHighPriorityFirst by remember { mutableStateOf(false) }
     var isTaskSearchActive by remember { mutableStateOf(false) }
 
     // Keep the task search panel scoped to the Tasks tab.
@@ -693,8 +694,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         }
     }
     val normalizedTaskSearch = taskSearch.trim().lowercase(java.util.Locale.ROOT)
-    val visibleTasks = remember(tasks, taskSearchIndex, normalizedTaskSearch, taskFilter) {
-        tasks.filter { task ->
+    val visibleTasks = remember(tasks, taskSearchIndex, normalizedTaskSearch, taskFilter, sortHighPriorityFirst) {
+        val filtered = tasks.filter { task ->
             val matchesSearch = normalizedTaskSearch.isBlank() ||
                 taskSearchIndex[task.id]?.contains(normalizedTaskSearch) == true
             val matchesFilter = when (taskFilter) {
@@ -706,6 +707,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             matchesSearch && matchesFilter
         }
+        if (sortHighPriorityFirst) filtered.sortedBy { priorityRank(it.priority) } else filtered
     }
     val progress = remember(tasks, completed) {
         if (tasks.isEmpty()) 0f else completed.toFloat() / tasks.size
@@ -1902,6 +1904,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
+
+                                    FilterChip(
+                                        selected = sortHighPriorityFirst,
+                                        onClick = { sortHighPriorityFirst = !sortHighPriorityFirst },
+                                        label = { Text("Priority first", fontSize = 12.sp) }
+                                    )
                                 }
                                 Text(
                                     "${visibleTasks.size} matching ${if (visibleTasks.size == 1) "task" else "tasks"}",
@@ -1964,6 +1972,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             TextButton(onClick = {
                                                 taskSearch = ""
                                                 taskFilter = "All"
+                                                sortHighPriorityFirst = false
                                             }) {
                                                 Text("Clear search & filters", color = AppPurple)
                                             }
@@ -2182,6 +2191,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
+
+                                    FilterChip(
+                                        selected = sortHighPriorityFirst,
+                                        onClick = { sortHighPriorityFirst = !sortHighPriorityFirst },
+                                        label = { Text("Priority first", fontSize = 12.sp) }
+                                    )
                                 }
                                 Text("${visibleTasks.size} tasks shown", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                 if (tasks.isEmpty()) {
@@ -2200,6 +2215,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         TextButton(onClick = {
                                             taskSearch = ""
                                             taskFilter = "All"
+                                            sortHighPriorityFirst = false
                                             isTaskSearchActive = false
                                         }) {
                                             Text("Clear search & filters", color = AppPurple)
