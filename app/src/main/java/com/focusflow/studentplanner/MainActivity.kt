@@ -32,6 +32,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -472,6 +474,7 @@ private fun FocusTimerReadout(
 @Composable
 fun FocusFlowApp() {
     val context = LocalContext.current
+    val hapticFeedback = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     
     var selectedTab by remember {
@@ -834,7 +837,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             NavigationBarItem(
                 selected = selectedTab == tab,
                 onClick = {
-                    selectedTab = tab
+                    if (selectedTab != tab) {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        selectedTab = tab
+                    }
                 },
                 icon = {
                     val iconScale by animateFloatAsState(
@@ -1538,6 +1544,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 Checkbox(
                                     checked = task.done,
                                     onCheckedChange = { checked ->
+                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                         saveTasks(
                                             tasks.map {
                                                 if (it.id == task.id)
@@ -1886,7 +1893,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             ) {
                                                 Checkbox(
                                                     checked = task.done,
-                                                    onCheckedChange = { updateTask(task.copy(done = it)) }
+                                                    onCheckedChange = {
+                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        updateTask(task.copy(done = it))
+                                                    }
                                                 )
                                                 Column(Modifier.weight(1f)) {
                                                     Text(task.title, color = if (task.done) AppMuted else Color.White, fontWeight = FontWeight.SemiBold)
@@ -2104,7 +2114,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     modifier = Modifier.fillMaxWidth(),
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    Checkbox(checked = task.done, onCheckedChange = { updateTask(task.copy(done = it)) })
+                                                    Checkbox(
+                                                        checked = task.done,
+                                                        onCheckedChange = {
+                                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                            updateTask(task.copy(done = it))
+                                                        }
+                                                    )
                                                     Column(Modifier.weight(1f)) {
                                                         Text(
                                                             task.title,
@@ -2431,7 +2447,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             }
                                             Checkbox(
                                                 checked = task.done,
-                                                onCheckedChange = { updateTask(task.copy(done = it)) }
+                                                onCheckedChange = {
+                                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                    updateTask(task.copy(done = it))
+                                                }
                                             )
                                         }
                                     }
