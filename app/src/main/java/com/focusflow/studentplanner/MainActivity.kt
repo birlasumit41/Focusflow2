@@ -485,14 +485,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         android.os.Build.VERSION.SDK_INT >= 31 &&
         !alarmManager.canScheduleExactAlarms()
     ) {
-        return
+        alarmManager.setAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP,
+            endTime,
+            pendingIntent
+        )
+    } else {
+        alarmManager.setExactAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP,
+            endTime,
+            pendingIntent
+        )
     }
-
-    alarmManager.setExactAndAllowWhileIdle(
-        AlarmManager.RTC_WAKEUP,
-        endTime,
-        pendingIntent
-    )
     }
     
     fun cancelTimerAlarm() {
@@ -569,8 +573,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     secondsLeft = 0L
                     isRunning = false
                     endTime = 0L
-                    cancelTimerAlarm()
-                    // TimerReceiver is the single source of truth for completion counts.
+                    // Keep the alarm active: TimerReceiver atomically saves completion
+                    // and updates the session count, even while the app is open.
                     break
                 }
 
