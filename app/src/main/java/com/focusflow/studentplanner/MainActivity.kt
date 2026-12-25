@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -2752,6 +2753,86 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 set(Calendar.MINUTE, 0)
                                 set(Calendar.SECOND, 0)
                                 set(Calendar.MILLISECOND, 0)
+                            }
+                            val monthCalendar = (selectedDay.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, 1) }
+                            val monthTitle = java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(monthCalendar.time)
+                            val firstWeekday = (monthCalendar.get(Calendar.DAY_OF_WEEK) - monthCalendar.firstDayOfWeek + 7) % 7
+                            val daysInMonth = monthCalendar.getActualMaximum(Calendar.DAY_OF_MONTH)
+                            val daysWithReminders = tasks.mapNotNull { task ->
+                                task.reminderAt?.let { reminder ->
+                                    Calendar.getInstance().apply { timeInMillis = reminder }
+                                        .takeIf { it.get(Calendar.YEAR) == selectedDay.get(Calendar.YEAR) && it.get(Calendar.MONTH) == selectedDay.get(Calendar.MONTH) }
+                                        ?.get(Calendar.DAY_OF_MONTH)
+                                }
+                            }.toSet()
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(24.dp),
+                                colors = CardDefaults.cardColors(containerColor = Color(0xFF211B40))
+                            ) {
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                                        Text(monthTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            TextButton(onClick = {
+                                                val moved = Calendar.getInstance().apply { timeInMillis = calendarDateMillis; add(Calendar.MONTH, -1) }
+                                                calendarDateMillis = moved.timeInMillis
+                                            }) { Text("‹", color = Color(0xFFD8C5FF), fontSize = 22.sp) }
+                                            TextButton(onClick = {
+                                                val moved = Calendar.getInstance().apply { timeInMillis = calendarDateMillis; add(Calendar.MONTH, 1) }
+                                                calendarDateMillis = moved.timeInMillis
+                                            }) { Text("›", color = Color(0xFFD8C5FF), fontSize = 22.sp) }
+                                        }
+                                    }
+                                    Row {
+                                        listOf("S", "M", "T", "W", "T", "F", "S").forEach { day ->
+                                            Text(day, modifier = Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = AppMuted, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+                                        }
+                                    }
+                                    val cells = ((firstWeekday + daysInMonth + 6) / 7) * 7
+                                    repeat(cells / 7) { week ->
+                                        Row {
+                                            repeat(7) { weekday ->
+                                                val dayNumber = week * 7 + weekday - firstWeekday + 1
+                                                if (dayNumber in 1..daysInMonth) {
+                                                    val isSelected = selectedDay.get(Calendar.DAY_OF_MONTH) == dayNumber
+                                                    val hasReminder = dayNumber in daysWithReminders
+                                                    Box(
+                                                        modifier = Modifier.weight(1f).height(40.dp)
+                                                            .padding(2.dp)
+                                                            .background(
+                                                                if (isSelected) Color(0xFF8F68E8) else if (hasReminder) Color(0x333FBD9B) else Color.Transparent,
+                                                                RoundedCornerShape(13.dp)
+                                                            )
+                                                            .then(Modifier.clickable {
+                                                                val chosen = Calendar.getInstance().apply {
+                                                                    timeInMillis = calendarDateMillis
+                                                                    set(Calendar.DAY_OF_MONTH, dayNumber)
+                                                                    set(Calendar.HOUR_OF_DAY, 0)
+                                                                    set(Calendar.MINUTE, 0)
+                                                                    set(Calendar.SECOND, 0)
+                                                                    set(Calendar.MILLISECOND, 0)
+                                                                }
+                                                                calendarDateMillis = chosen.timeInMillis
+                                                            }),
+                                                        contentAlignment = Alignment.Center
+                                                    ) {
+                                                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                                            Text(dayNumber.toString(), color = if (isSelected) Color.White else Color(0xFFE9E3F7), fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium)
+                                                            if (hasReminder) Box(Modifier.size(4.dp).background(if (isSelected) Color.White else Color(0xFF75D6B0), RoundedCornerShape(50)))
+                                                        }
+                                                    }
+                                                } else {
+                                                    Spacer(Modifier.weight(1f).height(40.dp))
+                                                }
+                                            }
+                                        }
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Box(Modifier.size(7.dp).background(Color(0xFF75D6B0), RoundedCornerShape(50)))
+                                        Text("Days with scheduled reminders", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                    }
+                                }
                             }
                             val selectedDayStart = selectedDay.timeInMillis
                             val selectedDayEnd = (selectedDay.clone() as Calendar).apply {
