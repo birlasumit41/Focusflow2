@@ -1230,14 +1230,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 // have to wait for a full page composition while the gesture is moving.
                 beyondViewportPageCount = 1,
                 key = { page -> AppTab.values()[page].name },
-                modifier = Modifier.fillMaxSize(),
+                // Keep the pager surface on the app's dark canvas so a page
+                // never exposes a bright/white frame while adjacent content moves.
+                modifier = Modifier.fillMaxSize().background(AppBg),
                 userScrollEnabled = !showAssistant &&
                     !showCustomTimer &&
                     editingTask == null &&
                     reminderTask == null &&
                     taskPendingDelete == null &&
-                    !showClearCompletedConfirm &&
-                    !isTaskSearchActive
+                    !showClearCompletedConfirm
             ) { page ->
                 val pageTab = AppTab.values()[page]
                 // Keep adjacent pages visually connected while the pager moves.
@@ -1246,11 +1247,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     val pageOffset = (pagerState.currentPage - page).toFloat() +
                         pagerState.currentPageOffsetFraction
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
-                    val pageScale = 1f - (distance * 0.025f)
-                    alpha = 1f - (distance * 0.16f)
+                    // Keep motion subtle: the pager supplies the main slide,
+                    // while this adds only a soft depth cue without dimming the page.
+                    val pageScale = 1f - (distance * 0.012f)
+                    alpha = 1f - (distance * 0.07f)
                     scaleX = pageScale
                     scaleY = pageScale
-                    translationX = -pageOffset * size.width * 0.025f
+                    translationX = -pageOffset * size.width * 0.012f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
