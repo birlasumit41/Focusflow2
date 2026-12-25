@@ -16,3 +16,7 @@ internal fun sortTasksByPriority(tasks: List<FocusTask>): List<FocusTask> =
                 .thenBy { it.index }
         )
         .map { it.value }
+
+/** Returns true only for an unfinished task whose reminder time has passed. */
+internal fun isTaskOverdue(task: FocusTask, nowMillis: Long): Boolean =
+    !task.done && task.reminderAt?.let { it < nowMillis } == true
