@@ -709,6 +709,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 "Completed" -> task.done
                 "High" -> task.priority == "High"
                 "Reminders" -> task.reminderAt != null
+                "Overdue" -> !task.done && task.reminderAt != null &&
+                    task.reminderAt < System.currentTimeMillis()
                 else -> true
             }
             matchesSearch && matchesFilter
@@ -2140,7 +2142,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
+                                    listOf("All", "Pending", "Completed", "High", "Reminders", "Overdue").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = {
@@ -2437,7 +2439,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
+                                    listOf("All", "Pending", "Completed", "High", "Reminders", "Overdue").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = {
