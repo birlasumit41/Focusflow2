@@ -565,6 +565,10 @@ fun FocusFlowApp() {
     }
     LaunchedEffect(selectedTab) {
         val targetPage = AppTab.values().indexOf(selectedTab)
+        if (selectedTab != AppTab.TASKS) {
+            isTaskSearchActive = false
+            taskSearch = ""
+        }
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
     }
     LaunchedEffect(pagerState) {
@@ -1251,11 +1255,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     // Add a clearer depth cue to the horizontal swipe while
                     // keeping transforms lightweight for smoother page movement.
-                    val pageScale = 1f - (distance * 0.02f)
-                    alpha = 1f - (distance * 0.10f)
+                    val pageScale = 1f - (distance * 0.025f)
+                    alpha = 1f - (distance * 0.08f)
                     scaleX = pageScale
                     scaleY = pageScale
-                    translationX = -pageOffset * size.width * 0.025f
+                    rotationY = pageOffset * 4.5f
+                    translationX = -pageOffset * size.width * 0.035f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
