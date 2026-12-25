@@ -2382,7 +2382,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     if (alreadyExists) {
                                                         android.widget.Toast.makeText(context, "This task already exists.", android.widget.Toast.LENGTH_SHORT).show()
                                                     } else {
-                                                        saveTasks(tasks + FocusTask(
+                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                         saveTasks(tasks + FocusTask(
                                                             id = System.currentTimeMillis(),
                                                             title = cleanTaskName,
                                                             priority = priority,
