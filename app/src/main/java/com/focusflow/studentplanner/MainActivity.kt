@@ -215,7 +215,7 @@ private fun buildSmartReply(
                         else -> 2
                     }
                 }.thenBy { it.reminderAt ?: Long.MAX_VALUE }
-                    .thenBy { priorityOrder[it.priority.lowercase(java.util.Locale.ROOT)] ?: 1 }
+                    .thenBy { priorityOrder(it.priority) }
             ).firstOrNull()
             if (nextTask == null) {
                 if (tasks.isEmpty()) {
