@@ -664,6 +664,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var showClearCompletedConfirm by remember { mutableStateOf(false) }
     var showAssistant by remember { mutableStateOf(false) }
     var calendarDateMillis by remember { mutableLongStateOf(Calendar.getInstance().timeInMillis) }
+    var currentTimeTick by remember { mutableLongStateOf(System.currentTimeMillis()) }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000L)
+            currentTimeTick = System.currentTimeMillis()
+        }
+    }
     var assistantDraft by remember { mutableStateOf("") }
     val assistantMessages = remember { mutableStateListOf<Pair<Boolean, String>>() }
 
@@ -709,7 +717,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         }
     }
     val normalizedTaskSearch = taskSearch.trim().lowercase(java.util.Locale.ROOT)
-    val visibleTasks = remember(tasks, taskSearchIndex, normalizedTaskSearch, taskFilter, sortHighPriorityFirst) {
+    val visibleTasks = remember(tasks, taskSearchIndex, normalizedTaskSearch, taskFilter, sortHighPriorityFirst, currentTimeTick) {
         val filtered = tasks.filter { task ->
             val matchesSearch = normalizedTaskSearch.isBlank() ||
                 taskSearchIndex[task.id]?.contains(normalizedTaskSearch) == true
