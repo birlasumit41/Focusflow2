@@ -1663,7 +1663,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         priority = priority,
                                         done = false
                                     )
-                                    saveTasks(tasks + newTask)
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                     saveTasks(tasks + newTask)
                                     taskName = ""
                                 }
                             }
