@@ -572,7 +572,9 @@ fun FocusFlowApp() {
             val tab = AppTab.values().getOrNull(page)
             if (tab != null && selectedTab != tab) {
                 selectedTab = tab
-                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                // Use the device vibrator directly for a more noticeable tab-change
+                // confirmation on phones where Compose selection haptics feel too subtle.
+                performBackVibration(context)
             }
         }
     }
@@ -1238,6 +1240,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 // Keep the neighboring tabs composed so the first swipe does not
                 // have to wait for a full page composition while the gesture is moving.
                 beyondViewportPageCount = 1,
+                pageSpacing = 8.dp,
                 key = { page -> AppTab.values()[page].name },
                 // Keep the pager surface on the app's dark canvas so a page
                 // never exposes a bright/white frame while adjacent content moves.
@@ -1258,12 +1261,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     // Add a clearer depth cue to the horizontal swipe while
                     // keeping transforms lightweight for smoother page movement.
-                    val pageScale = 1f - (distance * 0.055f)
-                    alpha = 1f - (distance * 0.15f)
+                    val pageScale = 1f - (distance * 0.075f)
+                    alpha = 1f - (distance * 0.20f)
                     scaleX = pageScale
                     scaleY = pageScale
-                    rotationY = pageOffset * 9f
-                    translationX = -pageOffset * size.width * 0.065f
+                    rotationY = pageOffset * 12f
+                    translationX = -pageOffset * size.width * 0.085f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
