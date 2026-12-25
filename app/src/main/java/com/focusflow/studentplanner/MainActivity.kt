@@ -2265,7 +2265,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 }) {
                                                     Text("Edit", color = AppPurple)
                                                 }
-                                                TextButton(onClick = { taskPendingDelete = task }) {
+                                                TextButton(onClick = {
+                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        taskPendingDelete = task
+                                                    }) {
                                                     Text("Delete", color = Color(0xFFFF9292))
                                                 }
                                             }
@@ -2511,13 +2514,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     TextButton(onClick = {
+                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                         editingTask = task
                                                         editTaskName = task.title
                                                         editPriority = task.priority
                                                     }) {
                                                         Text("Edit", color = AppPurple)
                                                     }
-                                                    TextButton(onClick = { taskPendingDelete = task }) {
+                                                    TextButton(onClick = {
+                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        taskPendingDelete = task
+                                                    }) {
                                                         Text("Delete", color = Color(0xFFFF9292))
                                                     }
                                                 }
@@ -2697,6 +2704,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     selected = customBreak == minutes * 60L,
                                                     onClick = {
                                                         if (timerReady && !isRunning) {
+                                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                             val duration = minutes * 60L
                                                             scope.launch {
                                                                 context.dataStore.edit { it[CUSTOM_BREAK] = duration }
@@ -2912,12 +2920,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(
                                             onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 calendarDateMillis = Calendar.getInstance().timeInMillis
                                             },
                                             modifier = Modifier.weight(1f)
                                         ) { Text("Today") }
                                         OutlinedButton(
                                             onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val previous = Calendar.getInstance().apply {
                                                     timeInMillis = calendarDateMillis
                                                     add(Calendar.DAY_OF_MONTH, -1)
@@ -2928,6 +2938,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         ) { Text("Previous day") }
                                         OutlinedButton(
                                             onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val next = Calendar.getInstance().apply {
                                                     timeInMillis = calendarDateMillis
                                                     add(Calendar.DAY_OF_MONTH, 1)
