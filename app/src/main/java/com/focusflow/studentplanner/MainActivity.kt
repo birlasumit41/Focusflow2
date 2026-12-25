@@ -1757,7 +1757,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text(
                                         task.title,
                                         color = Color.White,
-                                        fontWeight = FontWeight.Medium
+                                        fontWeight = FontWeight.Medium,
+                                        maxLines = 2,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                     )
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
@@ -2818,7 +2820,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                                 if (isSelected) Color(0xFF8F68E8) else if (hasReminder) Color(0x333FBD9B) else Color.Transparent,
                                                                 RoundedCornerShape(13.dp)
                                                             )
+                                                            .semantics {
+                                                                contentDescription = buildString {
+                                                                    append("Select $dayNumber")
+                                                                    if (hasReminder) append(", reminders scheduled")
+                                                                    if (isSelected) append(", currently selected")
+                                                                }
+                                                            }
                                                             .then(Modifier.clickable {
+                                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                                 val chosen = Calendar.getInstance().apply {
                                                                     timeInMillis = calendarDateMillis
                                                                     set(Calendar.DAY_OF_MONTH, dayNumber)
