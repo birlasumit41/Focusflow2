@@ -1894,56 +1894,82 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     } else {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(24.dp),
+                            shape = RoundedCornerShape(26.dp),
                             colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
                         ) {
-                            Column(
+                            Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .background(
                                         androidx.compose.ui.graphics.Brush.linearGradient(
-                                            colors = listOf(Color(0xFF2C214A), Color(0xFF191B35))
+                                            colors = listOf(Color(0xFF38265F), Color(0xFF211D43), Color(0xFF171B35))
                                         )
                                     )
-                                    .padding(18.dp),
-                                verticalArrangement = Arrangement.spacedBy(7.dp)
+                                    .padding(18.dp)
                             ) {
-                                Text(
-                                    when (pageTab) {
-                                        AppTab.TASKS -> "YOUR WORKSPACE  ✦"
-                                        AppTab.FOCUS -> "DEEP WORK MODE  ✦"
-                                        AppTab.CALENDAR -> "PLAN AHEAD  ✦"
-                                        AppTab.PROFILE -> "YOUR JOURNEY  ✦"
-                                        AppTab.HOME -> "FOCUSFLOW  ✦"
-                                    },
-                                    color = Color(0xFFD0BFFF),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    letterSpacing = 1.3.sp
+                                Box(
+                                    Modifier.size(116.dp).align(Alignment.CenterEnd)
+                                        .background(Color(0x229B72FF), RoundedCornerShape(36.dp))
+                                )
+                                Box(
+                                    Modifier.size(76.dp).align(Alignment.TopEnd).offset(x = (-12).dp, y = (-8).dp)
+                                        .background(Color(0x20FFFFFF), RoundedCornerShape(26.dp))
                                 )
                                 Text(
                                     when (pageTab) {
-                                        AppTab.TASKS -> "Make every task count."
-                                        AppTab.FOCUS -> "One thing at a time."
-                                        AppTab.CALENDAR -> "Your time, in view."
-                                        AppTab.PROFILE -> "Progress worth celebrating."
-                                        AppTab.HOME -> "Your day, your momentum."
+                                        AppTab.TASKS -> "▤"
+                                        AppTab.FOCUS -> "◷"
+                                        AppTab.CALENDAR -> "▦"
+                                        AppTab.PROFILE -> "✦"
+                                        AppTab.HOME -> "✦"
                                     },
-                                    color = Color.White,
-                                    style = MaterialTheme.typography.headlineMedium,
+                                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 18.dp).offset(y = 8.dp),
+                                    color = Color(0xFFD9C8FF),
+                                    fontSize = 54.sp,
                                     fontWeight = FontWeight.ExtraBold
                                 )
-                                Text(
-                                    when (pageTab) {
-                                        AppTab.TASKS -> "Keep work, study and personal plans moving."
-                                        AppTab.FOCUS -> "Set a session, settle in, and protect your attention."
-                                        AppTab.CALENDAR -> "Keep upcoming plans and important dates together."
-                                        AppTab.PROFILE -> "A simple overview of the progress you are building."
-                                        AppTab.HOME -> "Small steps. Clear mind. Real progress."
-                                    },
-                                    color = Color(0xFFC6BEDB),
-                                    style = MaterialTheme.typography.bodySmall
-                                )
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(0.78f),
+                                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                                ) {
+                                    Text(
+                                        when (pageTab) {
+                                            AppTab.TASKS -> "YOUR WORKSPACE  ✦"
+                                            AppTab.FOCUS -> "DEEP WORK MODE  ✦"
+                                            AppTab.CALENDAR -> "PLAN AHEAD  ✦"
+                                            AppTab.PROFILE -> "YOUR JOURNEY  ✦"
+                                            AppTab.HOME -> "FOCUSFLOW  ✦"
+                                        },
+                                        color = Color(0xFFE0D2FF),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.3.sp
+                                    )
+                                    Text(
+                                        when (pageTab) {
+                                            AppTab.TASKS -> "Make every task count."
+                                            AppTab.FOCUS -> "One thing at a time."
+                                            AppTab.CALENDAR -> "Your time, in view."
+                                            AppTab.PROFILE -> "Progress worth celebrating."
+                                            AppTab.HOME -> "Your day, your momentum."
+                                        },
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.headlineMedium,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        lineHeight = 32.sp
+                                    )
+                                    Text(
+                                        when (pageTab) {
+                                            AppTab.TASKS -> "Keep work, study and personal plans moving."
+                                            AppTab.FOCUS -> "Set a session, settle in, and protect your attention."
+                                            AppTab.CALENDAR -> "Keep upcoming plans and important dates together."
+                                            AppTab.PROFILE -> "A simple overview of the progress you are building."
+                                            AppTab.HOME -> "Small steps. Clear mind. Real progress."
+                                        },
+                                        color = Color(0xFFD0C8E5),
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
                                 if (pageTab == AppTab.TASKS) {
                                     Spacer(Modifier.height(5.dp))
                                     Row(
