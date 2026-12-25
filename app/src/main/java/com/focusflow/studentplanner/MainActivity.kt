@@ -2133,14 +2133,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
-                                            onClick = { taskFilter = filter },
+                                            onClick = {\n                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                                taskFilter = filter\n                                            },
                                             label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
 
                                     FilterChip(
                                         selected = sortHighPriorityFirst,
-                                        onClick = { sortHighPriorityFirst = !sortHighPriorityFirst },
+                                        onClick = {\n                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                            sortHighPriorityFirst = !sortHighPriorityFirst\n                                        },
                                         label = { Text("Priority first", fontSize = 12.sp) }
                                     )
                                 }
@@ -2424,14 +2424,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
-                                            onClick = { taskFilter = filter },
+                                            onClick = {\n                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                                taskFilter = filter\n                                            },
                                             label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
 
                                     FilterChip(
                                         selected = sortHighPriorityFirst,
-                                        onClick = { sortHighPriorityFirst = !sortHighPriorityFirst },
+                                        onClick = {\n                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                            sortHighPriorityFirst = !sortHighPriorityFirst\n                                        },
                                         label = { Text("Priority first", fontSize = 12.sp) }
                                     )
                                 }
@@ -2497,7 +2497,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                             task.title,
                                                             color = if (task.done) AppMuted else Color.White,
                                                             fontWeight = FontWeight.SemiBold,
-                                                            style = MaterialTheme.typography.bodyLarge
+                                                            style = MaterialTheme.typography.bodyLarge,
+                                                            maxLines = 2,
+                                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                                         )
                                                         Spacer(Modifier.height(3.dp))
                                                         Text(
@@ -2510,6 +2512,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                             style = MaterialTheme.typography.labelSmall,
                                                             fontWeight = FontWeight.SemiBold
                                                         )
+                                                        task.reminderAt?.let { reminder ->
+                                                            Text(
+                                                                (if (!task.done && reminder < System.currentTimeMillis()) "⚠ " else "◷ ") +
+                                                                    formatTaskReminder(reminder).removePrefix("Reminder • "),
+                                                                color = if (!task.done && reminder < System.currentTimeMillis()) Color(0xFFFFA36B) else AppMuted,
+                                                                style = MaterialTheme.typography.labelSmall,
+                                                                maxLines = 1,
+                                                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                                            )
+                                                        }
                                                     }
                                                 }
                                                 Row(
