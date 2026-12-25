@@ -1635,7 +1635,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         listOf("Low", "Medium", "High").forEach {
                             FilterChip(
                                 selected = priority == it,
-                                onClick = { priority = it },
+                                onClick = {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    priority = it
+                                },
                                 label = { Text(it) }
                             )
                         }
@@ -1651,6 +1654,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     it.title.equals(cleanTitle, ignoreCase = true)
                                 }
                                 if (alreadyExists) {
+                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     android.widget.Toast.makeText(
                                         context,
                                         "This task already exists.",
@@ -1664,8 +1668,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         done = false
                                     )
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                                     saveTasks(tasks + newTask)
+                                    saveTasks(tasks + newTask)
                                     taskName = ""
+                                    priority = "Medium"
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        "Task added successfully",
+                                        android.widget.Toast.LENGTH_SHORT
+                                    ).show()
                                 }
                             }
                         },
@@ -2815,10 +2825,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Text(monthTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             TextButton(onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val moved = Calendar.getInstance().apply { timeInMillis = calendarDateMillis; add(Calendar.MONTH, -1) }
                                                 calendarDateMillis = moved.timeInMillis
                                             }) { Text("‹", color = Color(0xFFD8C5FF), fontSize = 22.sp) }
                                             TextButton(onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val moved = Calendar.getInstance().apply { timeInMillis = calendarDateMillis; add(Calendar.MONTH, 1) }
                                                 calendarDateMillis = moved.timeInMillis
                                             }) { Text("›", color = Color(0xFFD8C5FF), fontSize = 22.sp) }
@@ -3107,6 +3119,38 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 }
                             }
                             Text("YOUR OVERVIEW", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            val highPriorityCount = tasks.count { it.priority == "High" && !it.done }
+                            val mediumPriorityCount = tasks.count { it.priority == "Medium" && !it.done }
+                            val lowPriorityCount = tasks.count { it.priority == "Low" && !it.done }
+                            val reminderCount = tasks.count { it.reminderAt != null && !it.done }
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(18.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                        Text("PENDING TASK MIX", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                                        Text("$reminderCount reminders", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        StatCard("HIGH", highPriorityCount.toString(), Color(0xFF392632), Modifier.weight(1f))
+                                        StatCard("MEDIUM", mediumPriorityCount.toString(), Color(0xFF393326), Modifier.weight(1f))
+                                        StatCard("LOW", lowPriorityCount.toString(), Color(0xFF20372F), Modifier.weight(1f))
+                                    }
+                                    Text(
+                                        when {
+                                            tasks.isEmpty() -> "Add tasks to see how your workload is distributed."
+                                            tasks.none { !it.done } -> "Everything is completed. Add a new goal when you're ready."
+                                            highPriorityCount > 0 -> "Start with a high-priority task, then work through the rest."
+                                            reminderCount > 0 -> "Your pending reminders are ready to guide your next steps."
+                                            else -> "Your pending tasks are organized. Pick one and get started."
+                                        },
+                                        color = AppMuted,
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                            }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 StatCard("TOTAL TASKS", tasks.size.toString(), AppCard, Modifier.weight(1f))
                                 StatCard("COMPLETED", completed.toString(), AppCard, Modifier.weight(1f))
