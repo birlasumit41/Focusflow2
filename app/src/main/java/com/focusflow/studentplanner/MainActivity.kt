@@ -1268,12 +1268,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     // Add a clearer depth cue to the horizontal swipe while
                     // keeping transforms lightweight for smoother page movement.
-                    val pageScale = 1f - (distance * 0.075f)
-                    alpha = 1f - (distance * 0.20f)
+                    // Keep the transition subtle: large 3D rotations and
+                    // scaling can feel heavy on mid-range Android devices.
+                    val pageScale = 1f - (distance * 0.035f)
+                    alpha = 1f - (distance * 0.12f)
                     scaleX = pageScale
                     scaleY = pageScale
-                    rotationY = pageOffset * 12f
-                    translationX = -pageOffset * size.width * 0.085f
+                    rotationY = pageOffset * 5f
+                    translationX = -pageOffset * size.width * 0.045f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
