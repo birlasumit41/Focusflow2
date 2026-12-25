@@ -1889,49 +1889,84 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     if (pageTab == AppTab.TASKS && isTaskSearchActive) {
-                        // Search mode is intentionally distraction-free: hide the workspace summary.
-                    } else if (pageTab != AppTab.TASKS && pageTab != AppTab.CALENDAR && pageTab != AppTab.PROFILE) {
-                        Text(pageTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        // Search mode stays focused on results and filters.
                     } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                "YOUR WORKSPACE",
-                                color = AppPurple,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.4.sp
-                            )
-                            Text(
-                                "Make every task count.",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                            Text(
-                                "A clear plan turns a busy day into focused progress.",
-                                color = AppMuted,
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(24.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        androidx.compose.ui.graphics.Brush.linearGradient(
+                                            colors = listOf(Color(0xFF2C214A), Color(0xFF191B35))
+                                        )
+                                    )
+                                    .padding(18.dp),
+                                verticalArrangement = Arrangement.spacedBy(7.dp)
                             ) {
-                                listOf(
-                                    Triple("ALL TASKS", tasks.size.toString(), AppPurple),
-                                    Triple("COMPLETED", completed.toString(), Color(0xFF75D6B0)),
-                                    Triple("TO DO", (tasks.size - completed).toString(), Color(0xFFFFC66D))
-                                ).forEach { stat ->
-                                    Card(
-                                        modifier = Modifier.weight(1f),
-                                        shape = RoundedCornerShape(18.dp),
-                                        colors = CardDefaults.cardColors(containerColor = AppCard)
+                                Text(
+                                    when (pageTab) {
+                                        AppTab.TASKS -> "YOUR WORKSPACE  ✦"
+                                        AppTab.FOCUS -> "DEEP WORK MODE  ✦"
+                                        AppTab.CALENDAR -> "PLAN AHEAD  ✦"
+                                        AppTab.PROFILE -> "YOUR JOURNEY  ✦"
+                                        AppTab.HOME -> "FOCUSFLOW  ✦"
+                                    },
+                                    color = Color(0xFFD0BFFF),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.3.sp
+                                )
+                                Text(
+                                    when (pageTab) {
+                                        AppTab.TASKS -> "Make every task count."
+                                        AppTab.FOCUS -> "One thing at a time."
+                                        AppTab.CALENDAR -> "Your time, in view."
+                                        AppTab.PROFILE -> "Progress worth celebrating."
+                                        AppTab.HOME -> "Your day, your momentum."
+                                    },
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    when (pageTab) {
+                                        AppTab.TASKS -> "Keep work, study and personal plans moving."
+                                        AppTab.FOCUS -> "Set a session, settle in, and protect your attention."
+                                        AppTab.CALENDAR -> "Keep upcoming plans and important dates together."
+                                        AppTab.PROFILE -> "A simple overview of the progress you are building."
+                                        AppTab.HOME -> "Small steps. Clear mind. Real progress."
+                                    },
+                                    color = Color(0xFFC6BEDB),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                                if (pageTab == AppTab.TASKS) {
+                                    Spacer(Modifier.height(5.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
                                     ) {
-                                        Column(
-                                            modifier = Modifier.fillMaxWidth().padding(vertical = 13.dp, horizontal = 11.dp),
-                                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                                        ) {
-                                            Text(stat.first, color = AppMuted, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1)
-                                            Text(stat.second, color = stat.third, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                                        listOf(
+                                            Triple("ALL TASKS", tasks.size.toString(), Color(0xFFC4A7FF)),
+                                            Triple("COMPLETED", completed.toString(), Color(0xFF75D6B0)),
+                                            Triple("TO DO", (tasks.size - completed).toString(), Color(0xFFFFC66D))
+                                        ).forEach { stat ->
+                                            Card(
+                                                modifier = Modifier.weight(1f),
+                                                shape = RoundedCornerShape(16.dp),
+                                                colors = CardDefaults.cardColors(containerColor = Color(0x33202038))
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp, horizontal = 9.dp),
+                                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                                ) {
+                                                    Text(stat.first, color = Color(0xFFC5BED8), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1)
+                                                    Text(stat.second, color = stat.third, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                                                }
+                                            }
                                         }
                                     }
                                 }
