@@ -24,5 +24,22 @@ class TaskLogicTest {
 
     @Test fun unknownPriorityFallsBackToLowestRank() {
         assertEquals(2, priorityRank("Other"))
+        assertEquals(2, priorityRank(""))
+        assertEquals(2, priorityRank("   "))
+    }
+
+    @Test fun sortingUsesPriorityAndPreservesOrderWithinSamePriority() {
+        val tasks = listOf(
+            FocusTask(1L, "First medium", "Medium", false),
+            FocusTask(2L, "Low task", "Low", false),
+            FocusTask(3L, "First high", "High", false),
+            FocusTask(4L, "Second medium", "Medium", false),
+            FocusTask(5L, "Second high", "High", false)
+        )
+
+        assertEquals(
+            listOf(3L, 5L, 1L, 4L, 2L),
+            sortTasksByPriority(tasks).map { it.id }
+        )
     }
 }
