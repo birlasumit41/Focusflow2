@@ -1224,6 +1224,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             androidx.compose.foundation.pager.HorizontalPager(
                 state = pagerState,
+                // Keep the neighboring tabs composed so the first swipe does not
+                // have to wait for a full page composition while the gesture is moving.
+                beyondViewportPageCount = 1,
                 modifier = Modifier.fillMaxSize(),
                 userScrollEnabled = !showAssistant &&
                     !showCustomTimer &&
