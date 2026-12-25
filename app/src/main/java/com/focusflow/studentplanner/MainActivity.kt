@@ -1247,13 +1247,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     val pageOffset = (pagerState.currentPage - page).toFloat() +
                         pagerState.currentPageOffsetFraction
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
-                    // Keep motion subtle: the pager supplies the main slide,
-                    // while this adds only a soft depth cue without dimming the page.
-                    val pageScale = 1f - (distance * 0.012f)
-                    alpha = 1f - (distance * 0.07f)
+                    // Add a clearer depth cue to the horizontal swipe while
+                    // keeping transforms lightweight for smoother page movement.
+                    val pageScale = 1f - (distance * 0.02f)
+                    alpha = 1f - (distance * 0.10f)
                     scaleX = pageScale
                     scaleY = pageScale
-                    translationX = -pageOffset * size.width * 0.012f
+                    translationX = -pageOffset * size.width * 0.025f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
