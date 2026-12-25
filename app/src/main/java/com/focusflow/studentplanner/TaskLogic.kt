@@ -7,3 +7,12 @@ internal fun priorityRank(priority: String): Int = when (priority.trim().lowerca
     "low" -> 2
     else -> 2
 }
+
+/** Sorts by priority while preserving the original order of tasks with equal priority. */
+internal fun sortTasksByPriority(tasks: List<FocusTask>): List<FocusTask> =
+    tasks.withIndex()
+        .sortedWith(
+            compareBy<IndexedValue<FocusTask>> { priorityRank(it.value.priority) }
+                .thenBy { it.index }
+        )
+        .map { it.value }
