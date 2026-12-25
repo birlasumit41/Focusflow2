@@ -724,7 +724,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             }
             matchesSearch && matchesFilter
         }
-        if (sortHighPriorityFirst) filtered.sortedBy { priorityRank(it.priority) } else filtered
+        if (sortHighPriorityFirst) sortTasksByPriority(filtered) else filtered
     }
     val progress = remember(tasks, completed) {
         if (tasks.isEmpty()) 0f else completed.toFloat() / tasks.size
