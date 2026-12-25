@@ -1318,32 +1318,77 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             ) {
                 item {
                     Spacer(Modifier.height(8.dp))
-                    Text(
-                        "MAKE TODAY COUNT ✦",
-                        color = AppPurple,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.5.sp,
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        "Your day,\nyour momentum.",
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.ExtraBold,
-                        lineHeight = 36.sp
-                    )
-                    Text(
-                        java.text.SimpleDateFormat("EEEE, d MMMM", java.util.Locale.getDefault()).format(Calendar.getInstance().time),
-                        color = Color(0xFFC9B7F5),
-                        fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "A little progress every day adds up.",
-                        color = AppMuted,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(28.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 174.dp)
+                                .background(
+                                    androidx.compose.ui.graphics.Brush.linearGradient(
+                                        colors = listOf(Color(0xFF30204F), Color(0xFF171B35), Color(0xFF242044))
+                                    )
+                                )
+                                .padding(20.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(142.dp)
+                                    .align(Alignment.CenterEnd)
+                                    .offset(x = 24.dp, y = 22.dp)
+                                    .background(Color(0x229B72FF), RoundedCornerShape(36.dp))
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(92.dp)
+                                    .align(Alignment.TopEnd)
+                                    .offset(x = (-8).dp, y = (-12).dp)
+                                    .background(Color(0x18FFFFFF), RoundedCornerShape(28.dp))
+                            )
+                            Column(
+                                modifier = Modifier.fillMaxWidth(0.72f),
+                                verticalArrangement = Arrangement.spacedBy(7.dp)
+                            ) {
+                                Text(
+                                    "YOUR PRODUCTIVITY SPACE  ✦",
+                                    color = Color(0xFFD0BFFF),
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.2.sp,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                                Text(
+                                    "Make today\ncount.",
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.headlineLarge,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    lineHeight = 35.sp
+                                )
+                                Text(
+                                    java.text.SimpleDateFormat("EEEE, d MMMM", java.util.Locale.getDefault()).format(Calendar.getInstance().time),
+                                    color = Color(0xFFE0D5FF),
+                                    fontWeight = FontWeight.SemiBold,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                                Text(
+                                    "Small steps. Clear mind. Real progress.",
+                                    color = Color(0xFFC0B8D7),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                            Column(
+                                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 2.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(7.dp)
+                            ) {
+                                Text("📚", fontSize = 34.sp)
+                                Text("💻", fontSize = 38.sp)
+                                Text("✦", color = Color(0xFFD7C5FF), fontSize = 24.sp)
+                            }
+                        }
+                    }
                 }
 
                 item {
