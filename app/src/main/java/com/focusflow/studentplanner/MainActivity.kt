@@ -1684,7 +1684,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     ).show()
                                 } else {
                                     val newTask = FocusTask(
-                                        id = System.currentTimeMillis(),
+                                        id = maxOf(System.currentTimeMillis(), (tasks.maxOfOrNull { it.id } ?: 0L) + 1L),
                                         title = cleanTitle,
                                         priority = priority,
                                         done = false
@@ -2424,7 +2424,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     } else {
                                                         hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                          saveTasks(tasks + FocusTask(
-                                                            id = System.currentTimeMillis(),
+                                                            id = maxOf(System.currentTimeMillis(), (tasks.maxOfOrNull { it.id } ?: 0L) + 1L),
                                                             title = cleanTaskName,
                                                             priority = priority,
                                                             done = false
