@@ -1231,6 +1231,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     !isTaskSearchActive
             ) { page ->
                 val pageTab = AppTab.values()[page]
+                // Keep adjacent pages visually connected while the pager moves.
+                // A small fade/scale/translation avoids the abrupt page-swap feel.
+                val pageMotion = Modifier.graphicsLayer {
+                    val pageOffset = (pagerState.currentPage - page).toFloat() +
+                        pagerState.currentPageOffsetFraction
+                    val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
+                    val pageScale = 1f - (distance * 0.025f)
+                    alpha = 1f - (distance * 0.16f)
+                    scaleX = pageScale
+                    scaleY = pageScale
+                    translationX = -pageOffset * size.width * 0.025f
+                }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
     AlertDialog(
@@ -1292,6 +1304,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
+                    .then(pageMotion)
                     .padding(padding)
                     .padding(horizontal = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -1811,6 +1824,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .then(pageMotion)
                         .padding(padding)
                         .verticalScroll(rememberScrollState())
                         .padding(20.dp)
