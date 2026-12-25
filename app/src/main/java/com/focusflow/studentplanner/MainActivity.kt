@@ -165,7 +165,7 @@ private fun buildSmartReply(
 ): String {
     val query = question.lowercase(java.util.Locale.ROOT)
     val pending = tasks.filterNot { it.done }
-    val priorityOrder = mapOf("high" to 0, "medium" to 1, "low" to 2)
+    val priorityOrder: (String) -> Int = ::priorityRank
     val now = System.currentTimeMillis()
     val orderedTasks = pending.sortedWith(
         compareBy<FocusTask> { task ->
@@ -175,7 +175,7 @@ private fun buildSmartReply(
                 else -> 2
             }
         }.thenBy { it.reminderAt ?: Long.MAX_VALUE }
-            .thenBy { priorityOrder[it.priority.lowercase(java.util.Locale.ROOT)] ?: 1 }
+            .thenBy { priorityOrder(it.priority) }
     )
 
     return when {
