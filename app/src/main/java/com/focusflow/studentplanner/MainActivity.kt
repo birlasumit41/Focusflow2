@@ -2133,14 +2133,20 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
-                                            onClick = {\n                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                                taskFilter = filter\n                                            },
+                                            onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                taskFilter = filter
+                                            },
                                             label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
 
                                     FilterChip(
                                         selected = sortHighPriorityFirst,
-                                        onClick = {\n                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                            sortHighPriorityFirst = !sortHighPriorityFirst\n                                        },
+                                        onClick = {
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            sortHighPriorityFirst = !sortHighPriorityFirst
+                                        },
                                         label = { Text("Priority first", fontSize = 12.sp) }
                                     )
                                 }
@@ -2424,14 +2430,20 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     listOf("All", "Pending", "Completed", "High", "Reminders").forEach { filter ->
                                         FilterChip(
                                             selected = taskFilter == filter,
-                                            onClick = {\n                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                                taskFilter = filter\n                                            },
+                                            onClick = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                taskFilter = filter
+                                            },
                                             label = { Text(filter, fontSize = 12.sp) }
                                         )
                                     }
 
                                     FilterChip(
                                         selected = sortHighPriorityFirst,
-                                        onClick = {\n                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)\n                                            sortHighPriorityFirst = !sortHighPriorityFirst\n                                        },
+                                        onClick = {
+                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            sortHighPriorityFirst = !sortHighPriorityFirst
+                                        },
                                         label = { Text("Priority first", fontSize = 12.sp) }
                                     )
                                 }
