@@ -565,10 +565,6 @@ fun FocusFlowApp() {
     }
     LaunchedEffect(selectedTab) {
         val targetPage = AppTab.values().indexOf(selectedTab)
-        if (selectedTab != AppTab.TASKS) {
-            isTaskSearchActive = false
-            taskSearch = ""
-        }
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
     }
     LaunchedEffect(pagerState) {
@@ -648,6 +644,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var taskFilter by remember { mutableStateOf("All") }
     var sortHighPriorityFirst by remember { mutableStateOf(false) }
     var isTaskSearchActive by remember { mutableStateOf(false) }
+
+    LaunchedEffect(selectedTab) {
+        if (selectedTab != AppTab.TASKS) {
+            isTaskSearchActive = false
+            taskSearch = ""
+        }
+    }
 
     // Keep the task search panel scoped to the Tasks tab.
     var reminderTask by remember { mutableStateOf<FocusTask?>(null) }
