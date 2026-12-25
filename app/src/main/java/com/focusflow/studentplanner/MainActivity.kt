@@ -2710,7 +2710,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            listOf(25L, 50L, 90L, 120L, 180L, 240L, 300L).forEach { minutes ->
+                                            listOf(25L, 50L, 90L, 120L, 150L, 180L, 210L, 240L, 270L, 300L).forEach { minutes ->
                                                 FilterChip(
                                                     selected = customFocus == minutes * 60L,
                                                     onClick = {
@@ -2737,7 +2737,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            listOf(5L, 10L, 15L, 20L).forEach { minutes ->
+                                            listOf(5L, 10L, 15L, 20L, 30L, 45L, 60L).forEach { minutes ->
                                                 FilterChip(
                                                     selected = customBreak == minutes * 60L,
                                                     onClick = {
