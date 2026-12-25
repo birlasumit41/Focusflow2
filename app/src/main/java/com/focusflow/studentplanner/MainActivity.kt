@@ -632,10 +632,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         initial = emptyPreferences()
     )
 
+    // Preserve the user's saved order. The "Priority first" control in
+    // task search is responsible for sorting when the user explicitly asks.
     val tasks = remember(preferences[TASKS_KEY]) {
-        decodeTasks(preferences[TASKS_KEY]).sortedBy {
-            priorityRank(it.priority)
-        }
+        decodeTasks(preferences[TASKS_KEY])
     }
     val customFocus = preferences[CUSTOM_FOCUS] ?: FOCUS_SECONDS
     val customBreak = preferences[CUSTOM_BREAK] ?: BREAK_SECONDS
@@ -716,7 +716,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             val matchesFilter = when (taskFilter) {
                 "Pending" -> !task.done
                 "Completed" -> task.done
-                "High" -> task.priority == "High"
+                "High" -> task.priority.trim().equals("High", ignoreCase = true)
                 "Reminders" -> task.reminderAt != null
                 "Overdue" -> !task.done && task.reminderAt != null &&
                     task.reminderAt < System.currentTimeMillis()
