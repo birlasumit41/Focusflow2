@@ -568,7 +568,10 @@ fun FocusFlowApp() {
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.settledPage }.collect { page ->
             val tab = AppTab.values().getOrNull(page)
-            if (tab != null && selectedTab != tab) selectedTab = tab
+            if (tab != null && selectedTab != tab) {
+                selectedTab = tab
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            }
         }
     }
     
@@ -1836,7 +1839,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         ),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    if (pageTab != AppTab.TASKS && pageTab != AppTab.CALENDAR && pageTab != AppTab.PROFILE) {
+                    if (pageTab == AppTab.TASKS && isTaskSearchActive) {
+                        // Search mode is intentionally distraction-free: hide the workspace summary.
+                    } else if (pageTab != AppTab.TASKS && pageTab != AppTab.CALENDAR && pageTab != AppTab.PROFILE) {
                         Text(pageTab.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
