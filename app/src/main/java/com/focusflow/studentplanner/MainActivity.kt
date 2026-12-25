@@ -726,8 +726,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 "Completed" -> task.done
                 "High" -> task.priority.trim().equals("High", ignoreCase = true)
                 "Reminders" -> task.reminderAt != null
-                "Overdue" -> !task.done && task.reminderAt != null &&
-                    task.reminderAt < System.currentTimeMillis()
+                "Overdue" -> isTaskOverdue(task, currentTimeTick)
                 else -> true
             }
             matchesSearch && matchesFilter
