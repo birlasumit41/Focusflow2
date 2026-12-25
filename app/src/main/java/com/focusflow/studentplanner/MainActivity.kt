@@ -1974,31 +1974,32 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                 }
-                                if (pageTab == AppTab.TASKS) {
-                                    Spacer(Modifier.height(5.dp))
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(9.dp)
+
+                            }
+                        }
+                    }
+                    if (pageTab == AppTab.TASKS) {
+                        // Keep task metrics in their own cards, separate from the hero header.
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(9.dp)
+                        ) {
+                            listOf(
+                                Triple("ALL TASKS", tasks.size.toString(), Color(0xFFC4A7FF)),
+                                Triple("COMPLETED", completed.toString(), Color(0xFF75D6B0)),
+                                Triple("TO DO", (tasks.size - completed).toString(), Color(0xFFFFC66D))
+                            ).forEach { stat ->
+                                Card(
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(16.dp),
+                                    colors = CardDefaults.cardColors(containerColor = AppCard)
+                                ) {
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 9.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        listOf(
-                                            Triple("ALL TASKS", tasks.size.toString(), Color(0xFFC4A7FF)),
-                                            Triple("COMPLETED", completed.toString(), Color(0xFF75D6B0)),
-                                            Triple("TO DO", (tasks.size - completed).toString(), Color(0xFFFFC66D))
-                                        ).forEach { stat ->
-                                            Card(
-                                                modifier = Modifier.weight(1f),
-                                                shape = RoundedCornerShape(16.dp),
-                                                colors = CardDefaults.cardColors(containerColor = Color(0x33202038))
-                                            ) {
-                                                Column(
-                                                    modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp, horizontal = 9.dp),
-                                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                                ) {
-                                                    Text(stat.first, color = Color(0xFFC5BED8), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1)
-                                                    Text(stat.second, color = stat.third, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
-                                                }
-                                            }
-                                        }
+                                        Text(stat.first, color = AppMuted, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1)
+                                        Text(stat.second, color = stat.third, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
                                     }
                                 }
                             }
