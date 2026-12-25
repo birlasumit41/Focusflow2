@@ -11,8 +11,8 @@ FocusFlow is an Android productivity app built with Kotlin and Jetpack Compose. 
 - **Calendar:** inspect tasks and reminders by date.
 - **Profile:** task completion and focus-session overview.
 - **Brain Gym:** offline Memory Match game, available during break mode.
-- **Navigation:** returning from another tab or an in-progress page swipe takes you back to Home; pressing Back twice from settled Home exits.
-- **Interaction feedback:** subtle haptic feedback on bottom-tab changes and task completion.
+- **Navigation:** swipeable five-tab pager with lightweight page depth/fade motion; returning from another tab or an in-progress page swipe takes you back to Home; pressing Back twice from settled Home exits.
+- **Interaction feedback:** haptic feedback is wired for bottom-tab changes, task actions, and selected Brain Gym interactions; vibration strength can vary by device settings.
 
 ## AI assistant status
 
@@ -27,7 +27,7 @@ GitHub Actions runs unit tests and builds a debug APK on pushes to `main` and on
 3. Download the `FocusFlow-APK` artifact.
 4. Extract the ZIP to get `app-debug.apk`.
 
-The current automated unit tests cover the shared task-priority ranking helper. The latest checked run (#196) completed successfully: unit tests, debug APK build, and artifact upload all passed. A successful build confirms compilation and test execution; it does not replace testing on real Android devices.
+The current automated unit tests cover the shared task-priority ranking helper. Latest verified successful workflow run: `51749978087` (25 Dec 2026). Unit tests, debug APK build, and artifact upload passed. A successful build confirms compilation and test execution; it does not replace testing on real Android devices.
 
 ## Before a public release
 
