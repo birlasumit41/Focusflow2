@@ -42,4 +42,13 @@ class TaskLogicTest {
             sortTasksByPriority(tasks).map { it.id }
         )
     }
+    @Test fun overdueRequiresAnUnfinishedTaskAndPastReminder() {
+        val now = 1_000_000L
+        assertEquals(true, isTaskOverdue(FocusTask(1L, "Past", "High", false, now - 1L), now))
+        assertEquals(false, isTaskOverdue(FocusTask(2L, "Due now", "High", false, now), now))
+        assertEquals(false, isTaskOverdue(FocusTask(3L, "Future", "High", false, now + 1L), now))
+        assertEquals(false, isTaskOverdue(FocusTask(4L, "Completed", "High", true, now - 1L), now))
+        assertEquals(false, isTaskOverdue(FocusTask(5L, "No reminder", "High", false, null), now))
+    }
+
 }
