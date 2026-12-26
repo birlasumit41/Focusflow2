@@ -326,155 +326,35 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
-    // Keep the decorative hero artwork static: all five pager pages stay composed,
-    // so per-page infinite animations were doing unnecessary work off-screen.
-    val heroGlow = 0.96f
-    val heroScale = 1.0f
-    val heroFloat = 0f
-    val heroSparkle = 0.82f
-    Box(
-        modifier = modifier.size(width = 124.dp, height = 112.dp)
-            .graphicsLayer { translationY = heroFloat },
-        contentAlignment = Alignment.Center
-    ) {
-        Box(
-            Modifier.size(106.dp).align(Alignment.Center)
-                .graphicsLayer { alpha = heroGlow; scaleX = heroScale; scaleY = heroScale }
-                .background(Color(0x338E70D5), RoundedCornerShape(32.dp))
-        )
-        Box(
-            Modifier.size(80.dp).align(Alignment.TopEnd).offset(x = (-1).dp, y = 1.dp)
-                .background(Color(0x22FFFFFF), RoundedCornerShape(25.dp))
-        )
-        when (tab) {
-            AppTab.TASKS -> {
-                Box(
-                    Modifier.size(width = 58.dp, height = 70.dp).align(Alignment.Center)
-                        .offset(x = (-4).dp, y = 5.dp)
-                        .background(Color(0xFFFFDDA6), RoundedCornerShape(9.dp))
-                        .padding(9.dp)
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                        repeat(3) { index ->
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                Box(Modifier.size(8.dp).background(Color(0xFF8B6BCE), RoundedCornerShape(3.dp)))
-                                Box(Modifier.fillMaxWidth(if (index == 1) 0.72f else 1f).height(4.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
-                            }
-                        }
-                    }
-                }
-                Box(Modifier.size(28.dp).align(Alignment.BottomEnd).offset(x = (-2).dp, y = (-4).dp).background(Color(0xFF8E70D5), CircleShape), contentAlignment = Alignment.Center) {
-                    Text("✓", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                }
-            }
-            AppTab.FOCUS -> {
-                Box(Modifier.size(70.dp).background(Color(0xFF211A3E), CircleShape).border(5.dp, Color(0xFFC4A7FF), CircleShape), contentAlignment = Alignment.Center) {
-                    Box(Modifier.width(3.dp).height(22.dp).align(Alignment.TopCenter).offset(y = 13.dp).background(Color(0xFFFFD98A), RoundedCornerShape(2.dp)))
-                    Box(Modifier.width(19.dp).height(3.dp).align(Alignment.CenterEnd).offset(x = (-13).dp).background(Color(0xFFFFD98A), RoundedCornerShape(2.dp)))
-                    Box(Modifier.size(8.dp).background(Color(0xFFFFD98A), CircleShape))
-                }
-            }
-            AppTab.CALENDAR -> {
-                Box(Modifier.size(width = 68.dp, height = 66.dp).background(Color(0xFF211A3E), RoundedCornerShape(12.dp)).padding(8.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(Modifier.fillMaxWidth().height(8.dp).background(Color(0xFF9B72FF), RoundedCornerShape(4.dp)))
-                        repeat(3) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                repeat(3) { Box(Modifier.weight(1f).height(7.dp).background(Color(0xFFB99AFF), RoundedCornerShape(3.dp))) }
-                            }
-                        }
-                    }
-                }
-            }
-            AppTab.PROFILE -> {
-                Box(Modifier.size(68.dp).background(Color(0xFF211A3E), RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(25.dp).align(Alignment.TopCenter).offset(y = 9.dp).background(Color(0xFFFFDDA6), CircleShape))
-                    Box(Modifier.size(width = 44.dp, height = 24.dp).align(Alignment.BottomCenter).offset(y = (-7).dp).background(Color(0xFFB99AFF), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 8.dp, bottomEnd = 8.dp)))
-                }
-            }
-            AppTab.HOME -> WorkspaceIllustration()
-        }
-        Text(
-            "✦",
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = 3.dp)
-                .graphicsLayer { alpha = heroSparkle; scaleX = 0.82f + heroSparkle * 0.18f; scaleY = 0.82f + heroSparkle * 0.18f },
-            color = Color(0xFFFFD98A),
-            fontSize = 17.sp
-        )
+    val illustration = when (tab) {
+        AppTab.HOME -> R.drawable.hero_home
+        AppTab.TASKS -> R.drawable.hero_tasks
+        AppTab.FOCUS -> R.drawable.hero_focus
+        AppTab.CALENDAR -> R.drawable.hero_calendar
+        AppTab.PROFILE -> R.drawable.hero_profile
     }
+    androidx.compose.foundation.Image(
+        painter = androidx.compose.ui.res.painterResource(id = illustration),
+        contentDescription = when (tab) {
+            AppTab.HOME -> "Premium workspace illustration"
+            AppTab.TASKS -> "Task planning illustration"
+            AppTab.FOCUS -> "Focus timer illustration"
+            AppTab.CALENDAR -> "Calendar planning illustration"
+            AppTab.PROFILE -> "Profile progress illustration"
+        },
+        modifier = modifier.size(width = 124.dp, height = 112.dp),
+        contentScale = androidx.compose.ui.layout.ContentScale.Fit
+    )
 }
+
 @Composable
 private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
-    // A still workspace illustration keeps the home page lightweight while
-    // retaining its layered, premium-looking artwork.
-    val floatY = 0f
-    val sparkle = 0.9f
-    val pageShimmer = 0f
-    Box(
-        modifier = modifier
-            .size(width = 126.dp, height = 138.dp)
-            .graphicsLayer { translationY = floatY },
-        contentAlignment = Alignment.Center
-    ) {
-        Box(
-            modifier = Modifier
-                 .align(Alignment.BottomEnd)
-                .size(width = 108.dp, height = 74.dp)
-                .background(Color(0xFF8B6BCE), RoundedCornerShape(12.dp))
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 8.dp, bottom = 11.dp)
-                .size(width = 88.dp, height = 54.dp)
-                 .background(Color(0xFFFFF0D8), RoundedCornerShape(7.dp))
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(7.dp),
-                verticalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                Box(Modifier.fillMaxWidth(0.72f).height(4.dp).background(Color(0xFF8B6BCE).copy(alpha = sparkle), RoundedCornerShape(4.dp)))
-                Box(Modifier.fillMaxWidth(0.92f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
-                Box(Modifier.fillMaxWidth(0.58f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
-            }
-            Box(
-                Modifier.width(2.dp).height(34.dp).align(Alignment.CenterEnd)
-                    .offset(x = pageShimmer.dp)
-                    .background(Color.White.copy(alpha = 0.24f), RoundedCornerShape(2.dp))
-            )
-        }
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(start = 3.dp, top = 2.dp)
-                .size(width = 47.dp, height = 67.dp)
-                .background(Color(0xFFFFDDA6), RoundedCornerShape(topStart = 5.dp, topEnd = 9.dp, bottomEnd = 7.dp, bottomStart = 5.dp))
-        ) {
-            Box(
-                Modifier.width(4.dp).fillMaxHeight()
-                    .background(Color(0xFFB7865B), RoundedCornerShape(topStart = 5.dp, bottomStart = 5.dp))
-            )
-            Column(
-                modifier = Modifier.fillMaxSize().padding(7.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Box(Modifier.fillMaxWidth().height(4.dp).background(Color(0xFF8B5E3C), RoundedCornerShape(3.dp)))
-                Box(Modifier.fillMaxWidth(0.82f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
-                Box(Modifier.fillMaxWidth(0.9f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
-                Box(Modifier.fillMaxWidth(0.65f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
-            }
-            Box(
-                Modifier.width(7.dp).height(18.dp).align(Alignment.TopEnd)
-                    .background(Color(0xFF8B6BCE), RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp))
-            )
-        }
-        Text(
-            "✦",
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-5).dp, y = (floatY * 0.7f).dp).graphicsLayer { alpha = sparkle; scaleX = 0.88f + sparkle * 0.12f; scaleY = 0.88f + sparkle * 0.12f },
-            color = Color(0xFFFFD98A),
-            fontSize = 23.sp
-        )
-    }
+    androidx.compose.foundation.Image(
+        painter = androidx.compose.ui.res.painterResource(id = R.drawable.hero_home),
+        contentDescription = "FocusFlow workspace with a book and planner",
+        modifier = modifier.size(width = 126.dp, height = 138.dp),
+        contentScale = androidx.compose.ui.layout.ContentScale.Fit
+    )
 }
 
 @Composable
