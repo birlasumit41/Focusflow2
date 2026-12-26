@@ -2156,7 +2156,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         // Search mode stays focused on results and filters.
                     } else {
                         Card(
-                            modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(28.dp),
                             colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B)),
                             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
