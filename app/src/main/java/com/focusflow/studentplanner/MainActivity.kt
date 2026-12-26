@@ -88,6 +88,8 @@ val TIMER_SESSIONS = intPreferencesKey("timer_sessions")
 val CUSTOM_FOCUS = longPreferencesKey("custom_focus")
 val CUSTOM_BREAK = longPreferencesKey("custom_break")
 val APP_LANGUAGE = stringPreferencesKey("app_language")
+val APP_HAPTICS = booleanPreferencesKey("app_haptics")
+val DAILY_SESSION_GOAL = intPreferencesKey("daily_session_goal")
 
 const val FOCUS_SECONDS = 25 * 60L
 const val BREAK_SECONDS = 5 * 60L
@@ -759,14 +761,14 @@ fun FocusFlowApp() {
             pagerState.isScrollInProgress
 
         if (isAwayFromSettledHome) {
-            performBackVibration(context)
+            if (appHapticsEnabled) performBackVibration(context)
             selectedTab = AppTab.HOME
             exitBackPressedOnce = false
             scope.launch {
                 pagerState.animateScrollToPage(0)
             }
         } else if (exitBackPressedOnce) {
-            performBackVibration(context, confirmation = true)
+            if (appHapticsEnabled) performBackVibration(context, confirmation = true)
             (context as? android.app.Activity)?.finish()
         } else {
             performBackVibration(context)
@@ -795,7 +797,7 @@ fun FocusFlowApp() {
                 selectedTab = tab
                 // Use the device vibrator directly for a more noticeable tab-change
                 // confirmation on phones where Compose selection haptics feel too subtle.
-                performBackVibration(context)
+                if (appHapticsEnabled) performBackVibration(context)
             }
         }
     }
@@ -853,6 +855,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         initial = emptyPreferences()
     )
     val appLanguage = preferences[APP_LANGUAGE] ?: "English"
+    val appHapticsEnabled = preferences[APP_HAPTICS] ?: true
+    val dailySessionGoal = (preferences[DAILY_SESSION_GOAL] ?: 4).coerceIn(1, 20)
     var showSettingsDialog by remember { mutableStateOf(false) }
 
     // Preserve the user's saved order. The "Priority first" control in
@@ -3507,7 +3511,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     containerColor = Color(0xFF211D36),
                                     title = { Text("Settings", color = Color.White, fontWeight = FontWeight.Bold) },
                                     text = {
-                                        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                        Column(
+                                            modifier = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
+                                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                                        ) {
                                             Text("APP LANGUAGE", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             listOf("English", "हिंदी").forEach { language ->
                                                 Row(
@@ -3529,6 +3536,51 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         Spacer(Modifier.weight(1f))
                                                         Text("Selected", color = AppPurple, style = MaterialTheme.typography.labelSmall)
                                                     }
+                                                }
+                                            }
+                                            HorizontalDivider(color = Color(0xFF403858))
+                                            Text("APP FEEDBACK", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Row(
+                                                Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.SpaceBetween
+                                            ) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Text("Vibration feedback", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                                    Text("Use gentle vibration for tab changes and Back actions.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                                }
+                                                Switch(
+                                                    checked = appHapticsEnabled,
+                                                    onCheckedChange = { enabled ->
+                                                        scope.launch { context.dataStore.edit { it[APP_HAPTICS] = enabled } }
+                                                    },
+                                                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = AppPurple)
+                                                )
+                                            }
+                                            HorizontalDivider(color = Color(0xFF403858))
+                                            Text("DAILY FOCUS GOAL", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Row(
+                                                Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.SpaceBetween
+                                            ) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Text("$dailySessionGoal sessions per day", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                                    Text("Choose a realistic daily focus target (1–20).", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                                }
+                                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                                    IconButton(
+                                                        onClick = {
+                                                            scope.launch { context.dataStore.edit { it[DAILY_SESSION_GOAL] = (dailySessionGoal - 1).coerceAtLeast(1) } }
+                                                        },
+                                                        enabled = dailySessionGoal > 1
+                                                    ) { Text("−", color = Color.White, fontSize = 22.sp) }
+                                                    IconButton(
+                                                        onClick = {
+                                                            scope.launch { context.dataStore.edit { it[DAILY_SESSION_GOAL] = (dailySessionGoal + 1).coerceAtMost(20) } }
+                                                        },
+                                                        enabled = dailySessionGoal < 20
+                                                    ) { Text("+", color = Color.White, fontSize = 22.sp) }
                                                 }
                                             }
                                             HorizontalDivider(color = Color(0xFF403858))
