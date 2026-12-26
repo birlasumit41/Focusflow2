@@ -1477,7 +1477,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             TextButton(
                 onClick = { showCustomTimer = false }
             ) {
-                Text("Cancel")
+                Text(localizedUiText(appLanguage, "Cancel", "रद्द करें"))
             }
         }
     )
@@ -1516,13 +1516,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
             if (editingTask != null) {
     AlertDialog(
         onDismissRequest = { editingTask = null },
-        title = { Text("Edit Task") },
+        title = { Text(localizedUiText(appLanguage, "Edit Task", "कार्य संपादित करें")) },
         text = {
             Column {
                 OutlinedTextField(
                     value = editTaskName,
                     onValueChange = { editTaskName = it.take(80) },
-                    label = { Text("Task name") },
+                    label = { Text(localizedUiText(appLanguage, "Task name", "कार्य का नाम")) },
                     supportingText = { Text("${editTaskName.length}/80 characters") },
                     singleLine = true
                 )
@@ -1531,7 +1531,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     FilterChip(
                         selected = editPriority == it,
                         onClick = { editPriority = it },
-                        label = { Text(it) }
+                        label = { Text(localizedPriorityLabel(it, appLanguage)) }
                     )
                 }
             }
@@ -1562,7 +1562,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         },
         dismissButton = {
             TextButton(onClick = { editingTask = null }) {
-                Text("Cancel")
+                Text(localizedUiText(appLanguage, "Cancel", "रद्द करें"))
             }
         }
     )
@@ -1912,7 +1912,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     priority = it
                                 },
-                                label = { Text(it) }
+                                label = { Text(localizedPriorityLabel(it, appLanguage)) }
                             )
                         }
                     }
@@ -1972,10 +1972,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
-                            Text("Pending tasks first • priority sorted", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                            Text(localizedUiText(appLanguage, "Pending tasks first • priority sorted", "अधूरे कार्य पहले • प्राथमिकता के अनुसार"), color = AppMuted, style = MaterialTheme.typography.labelSmall)
                         }
                         TextButton(onClick = { selectedTab = AppTab.TASKS }) {
-                            Text("View all  →", color = AppPurple, fontWeight = FontWeight.Bold)
+                            Text(localizedUiText(appLanguage, "View all  →", "सभी देखें  →"), color = AppPurple, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -2073,7 +2073,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         editPriority = task.priority
                                     }
                                 ) {
-                                  Text("Edit", color = AppPurple)
+                                  Text(localizedUiText(appLanguage, "Edit", "संपादित करें"), color = AppPurple)
                                 }
                                 TextButton(
     onClick = {
@@ -2124,7 +2124,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         ).show()
     }
 ) {
-    Text("Reminder", color = AppPurple)
+    Text(localizedUiText(appLanguage, "Reminder", "रिमाइंडर"), color = AppPurple)
                                 }
 
                                 TextButton(
@@ -2286,47 +2286,47 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             if (taskPendingDelete != null) {
                                 AlertDialog(
                                     onDismissRequest = { taskPendingDelete = null },
-                                    title = { Text("Delete task?") },
-                                    text = { Text("This task will be permanently removed from your list.") },
+                                    title = { Text(localizedUiText(appLanguage, "Delete task?", "कार्य हटाएँ?")) },
+                                    text = { Text(localizedUiText(appLanguage, "This task will be permanently removed from your list.", "यह कार्य आपकी सूची से हट जाएगा।")) },
                                     confirmButton = {
                                         TextButton(onClick = {
                                             taskPendingDelete?.let { task ->
                                                 saveTasks(tasks.filterNot { it.id == task.id })
                                             }
                                             taskPendingDelete = null
-                                        }) { Text("Delete", color = Color(0xFFFF9292)) }
+                                        }) { Text(localizedUiText(appLanguage, "Delete", "हटाएँ"), color = Color(0xFFFF9292)) }
                                     },
                                     dismissButton = {
-                                        TextButton(onClick = { taskPendingDelete = null }) { Text("Cancel") }
+                                        TextButton(onClick = { taskPendingDelete = null }) { Text(localizedUiText(appLanguage, "Cancel", "रद्द करें")) }
                                     }
                                 )
                             }
                             if (showClearCompletedConfirm) {
                                 AlertDialog(
                                     onDismissRequest = { showClearCompletedConfirm = false },
-                                    title = { Text("Clear completed tasks?") },
+                                    title = { Text(localizedUiText(appLanguage, "Clear completed tasks?", "पूरे हुए कार्य हटाएँ?")) },
                                     text = { Text("All $completed completed tasks will be removed. Pending tasks will stay safe.") },
                                     confirmButton = {
                                         TextButton(onClick = {
                                             saveTasks(tasks.filterNot { it.done })
                                             showClearCompletedConfirm = false
-                                        }) { Text("Clear tasks", color = Color(0xFFFF9292)) }
+                                        }) { Text(localizedUiText(appLanguage, "Clear tasks", "कार्य हटाएँ"), color = Color(0xFFFF9292)) }
                                     },
                                     dismissButton = {
-                                        TextButton(onClick = { showClearCompletedConfirm = false }) { Text("Keep tasks") }
+                                        TextButton(onClick = { showClearCompletedConfirm = false }) { Text(localizedUiText(appLanguage, "Keep tasks", "कार्य रहने दें")) }
                                     }
                                 )
                             }
                             if (editingTask != null) {
                                 AlertDialog(
                                     onDismissRequest = { editingTask = null },
-                                    title = { Text("Edit Task") },
+                                    title = { Text(localizedUiText(appLanguage, "Edit Task", "कार्य संपादित करें")) },
                                     text = {
                                         Column {
                                             OutlinedTextField(
                                                 value = editTaskName,
                                                 onValueChange = { editTaskName = it.take(80) },
-                                                label = { Text("Task name") },
+                                                label = { Text(localizedUiText(appLanguage, "Task name", "कार्य का नाम")) },
                                                 supportingText = { Text("${editTaskName.length}/80") },
                                                 singleLine = true
                                             )
@@ -2337,7 +2337,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     FilterChip(
                                                         selected = editPriority == level,
                                                         onClick = { editPriority = level },
-                                                        label = { Text(level) }
+                                                        label = { Text(localizedPriorityLabel(level, appLanguage)) }
                                                     )
                                                 }
                                             }
@@ -2368,7 +2368,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         ) { Text("Save") }
                                     },
                                     dismissButton = {
-                                        TextButton(onClick = { editingTask = null }) { Text("Cancel") }
+                                        TextButton(onClick = { editingTask = null }) { Text(localizedUiText(appLanguage, "Cancel", "रद्द करें")) }
                                     }
                                 )
                             }
@@ -2542,7 +2542,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     )
                                                     task.reminderAt?.let { reminder ->
                                                         if (!task.done && reminder < System.currentTimeMillis()) {
-                                                            Text("⚠ Reminder time passed", color = Color(0xFFFFA36B), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                                                            Text(localizedUiText(appLanguage, "⚠ Reminder time passed", "⚠ रिमाइंडर का समय बीत गया"), color = Color(0xFFFFA36B), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                                                         }
                                                         Text(formatTaskReminder(reminder), color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                                     }
@@ -2552,13 +2552,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     editTaskName = task.title
                                                     editPriority = task.priority
                                                 }) {
-                                                    Text("Edit", color = AppPurple)
+                                                    Text(localizedUiText(appLanguage, "Edit", "संपादित करें"), color = AppPurple)
                                                 }
                                                 TextButton(onClick = {
                                                         if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         taskPendingDelete = task
                                                     }) {
-                                                    Text("Delete", color = Color(0xFFFF9292))
+                                                    Text(localizedUiText(appLanguage, "Delete", "हटाएँ"), color = Color(0xFFFF9292))
                                                 }
                                             }
                                         }
@@ -2636,7 +2636,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 FilterChip(
                                                     selected = priority == level,
                                                     onClick = { priority = level },
-                                                    label = { Text(level) }
+                                                    label = { Text(localizedPriorityLabel(level, appLanguage)) }
                                                 )
                                             }
                                         }
@@ -2822,13 +2822,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         editTaskName = task.title
                                                         editPriority = task.priority
                                                     }) {
-                                                        Text("Edit", color = AppPurple)
+                                                        Text(localizedUiText(appLanguage, "Edit", "संपादित करें"), color = AppPurple)
                                                     }
                                                     TextButton(onClick = {
                                                         if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         taskPendingDelete = task
                                                     }) {
-                                                        Text("Delete", color = Color(0xFFFF9292))
+                                                        Text(localizedUiText(appLanguage, "Delete", "हटाएँ"), color = Color(0xFFFF9292))
                                                     }
                                                 }
                                             }
