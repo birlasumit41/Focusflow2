@@ -1024,16 +1024,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         }
                     },
                     actions = {
-                        IconButton(
-                            onClick = {
-                                selectedTab = AppTab.TASKS
-                                isTaskSearchActive = true
+                        if (!(selectedTab == AppTab.TASKS && isTaskSearchActive)) {
+                            IconButton(
+                                onClick = {
+                                    selectedTab = AppTab.TASKS
+                                    isTaskSearchActive = true
+                                }
+                            ) {
+                                Icon(Icons.Filled.Search, contentDescription = "Search tasks", tint = AppPurple)
                             }
-                        ) {
-                            Icon(Icons.Filled.Search, contentDescription = "Search tasks", tint = AppPurple)
-                        }
-                        IconButton(onClick = { showAssistant = true }) {
-                            Text("✦", fontSize = 22.sp, color = AppPurple)
+                            IconButton(onClick = { showAssistant = true }) {
+                                Text("✦", fontSize = 22.sp, color = AppPurple)
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
