@@ -42,7 +42,7 @@ class AlarmRestoreReceiver : BroadcastReceiver() {
                     val timerEnd = saved[TIMER_END] ?: 0L
                     if (timerEnd > 0L) {
                         val timerIntent = Intent(context, TimerReceiver::class.java).apply {
-                            action = "TIMER_COMPLETE"
+                            setAction("TIMER_COMPLETE")
                         }
                         val timerPending = PendingIntent.getBroadcast(
                             context,
