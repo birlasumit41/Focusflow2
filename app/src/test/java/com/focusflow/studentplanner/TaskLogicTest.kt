@@ -107,7 +107,7 @@ class TaskLogicTest {
     }
 
     @Test fun taskSearchTrimsWhitespaceAndIgnoresCase() {
-        assertEquals("focus flow", normalizeTaskSearch("  FOCUS FLOW  "))
+        assertEquals("focus flow", normalizeTaskSearch("  FOCUS   FLOW  "))
         assertEquals("", normalizeTaskSearch("   "))
     }
 
