@@ -1262,23 +1262,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     !showClearCompletedConfirm
             ) { page ->
                 val pageTab = AppTab.values()[page]
-                // Keep adjacent pages visually connected while the pager moves.
-                // A small fade/scale/translation avoids the abrupt page-swap feel.
-                val pageMotion = Modifier.graphicsLayer {
-                    val pageOffset = (pagerState.currentPage - page).toFloat() +
-                        pagerState.currentPageOffsetFraction
-                    val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
-                    // Add a clearer depth cue to the horizontal swipe while
-                    // keeping transforms lightweight for smoother page movement.
-                    // Keep the transition subtle: large 3D rotations and
-                    // scaling can feel heavy on mid-range Android devices.
-                    val pageScale = 1f - (distance * 0.035f)
-                    alpha = 1f - (distance * 0.12f)
-                    scaleX = pageScale
-                    scaleY = pageScale
-                    rotationY = pageOffset * 5f
-                    translationX = -pageOffset * size.width * 0.045f
-                }
+                // Let HorizontalPager handle page movement natively. Avoiding
+                // an extra graphics layer on each full-screen tab reduces GPU
+                // work during swipes and helps prevent flicker on mid-range phones.
+                val pageMotion = Modifier
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
     AlertDialog(
