@@ -2438,23 +2438,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                 }
                             } else {
-                                OutlinedTextField(
-                                    value = taskSearch,
-                                    onValueChange = {
-                                        taskSearch = it
-                                        if (it.isNotBlank()) isTaskSearchActive = true
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    label = { Text("Search tasks") },
-                                    placeholder = { Text("Search by title or priority") },
-                                    singleLine = true,
-                                    shape = RoundedCornerShape(22.dp),
-                                    trailingIcon = {
-                                        TextButton(onClick = { isTaskSearchActive = true }) {
-                                            Text("Search", color = AppPurple)
-                                        }
-                                    }
-                                )
+                                // Search is launched only from the global top-bar search action.
                                 Text("Keep your work, study and personal plans in one place.", color = AppMuted)
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     StatCard("TOTAL", tasks.size.toString(), AppCard, Modifier.weight(1f))
