@@ -335,7 +335,23 @@ private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
         animationSpec = infiniteRepeatable(tween(1800), repeatMode = RepeatMode.Reverse),
         label = "tabHeroGlowScale"
     )
-    Box(modifier = modifier.size(width = 112.dp, height = 104.dp), contentAlignment = Alignment.Center) {
+    val heroFloat by heroMotion.animateFloat(
+        initialValue = -2.5f,
+        targetValue = 2.5f,
+        animationSpec = infiniteRepeatable(tween(1700), repeatMode = RepeatMode.Reverse),
+        label = "tabHeroFloat"
+    )
+    val heroSparkle by heroMotion.animateFloat(
+        initialValue = 0.45f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900), repeatMode = RepeatMode.Reverse),
+        label = "tabHeroSparkle"
+    )
+    Box(
+        modifier = modifier.size(width = 112.dp, height = 104.dp)
+            .graphicsLayer { translationY = heroFloat },
+        contentAlignment = Alignment.Center
+    ) {
         Box(
             Modifier.size(98.dp).align(Alignment.Center)
                 .graphicsLayer { alpha = heroGlow; scaleX = heroScale; scaleY = heroScale }
@@ -393,7 +409,13 @@ private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
             }
             AppTab.HOME -> WorkspaceIllustration()
         }
-        Text("✦", modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = 3.dp), color = Color(0xFFFFD98A), fontSize = 17.sp)
+        Text(
+            "✦",
+            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = 3.dp)
+                .graphicsLayer { alpha = heroSparkle; scaleX = 0.82f + heroSparkle * 0.18f; scaleY = 0.82f + heroSparkle * 0.18f },
+            color = Color(0xFFFFD98A),
+            fontSize = 17.sp
+        )
     }
 }
 @Composable
@@ -410,6 +432,12 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(850), repeatMode = RepeatMode.Reverse),
         label = "workspaceSparkle"
+    )
+    val pageShimmer by floatMotion.animateFloat(
+        initialValue = -5f,
+        targetValue = 5f,
+        animationSpec = infiniteRepeatable(tween(1500), repeatMode = RepeatMode.Reverse),
+        label = "workspacePageShimmer"
     )
     Box(
         modifier = modifier
@@ -438,6 +466,11 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
                 Box(Modifier.fillMaxWidth(0.92f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
                 Box(Modifier.fillMaxWidth(0.58f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
             }
+            Box(
+                Modifier.width(2.dp).height(34.dp).align(Alignment.CenterEnd)
+                    .offset(x = pageShimmer.dp)
+                    .background(Color.White.copy(alpha = 0.24f), RoundedCornerShape(2.dp))
+            )
         }
         Box(
             modifier = Modifier
@@ -446,6 +479,10 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
                 .size(width = 47.dp, height = 67.dp)
                 .background(Color(0xFFFFDDA6), RoundedCornerShape(topStart = 5.dp, topEnd = 9.dp, bottomEnd = 7.dp, bottomStart = 5.dp))
         ) {
+            Box(
+                Modifier.width(4.dp).fillMaxHeight()
+                    .background(Color(0xFFB7865B), RoundedCornerShape(topStart = 5.dp, bottomStart = 5.dp))
+            )
             Column(
                 modifier = Modifier.fillMaxSize().padding(7.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -455,6 +492,10 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
                 Box(Modifier.fillMaxWidth(0.9f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
                 Box(Modifier.fillMaxWidth(0.65f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
             }
+            Box(
+                Modifier.width(7.dp).height(18.dp).align(Alignment.TopEnd)
+                    .background(Color(0xFF8B6BCE), RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp))
+            )
         }
         Text(
             "✦",
