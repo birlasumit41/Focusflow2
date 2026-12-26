@@ -1066,6 +1066,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 ) {
         AppTab.values().forEach { tab ->
             NavigationBarItem(
+                modifier = Modifier.semantics {
+                    contentDescription = "${tab.title} tab"
+                },
                 selected = selectedTab == tab,
                 onClick = {
                     if (selectedTab != tab) {
@@ -1368,7 +1371,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 // Keep the neighboring tabs composed so the first swipe does not
                 // have to wait for a full page composition while the gesture is moving.
                 beyondViewportPageCount = 1,
-                pageSpacing = 8.dp,
+                pageSpacing = 0.dp,
                 key = { page -> AppTab.values()[page].name },
                 // Keep the pager surface on the app's dark canvas so a page
                 // never exposes a bright/white frame while adjacent content moves.
@@ -2938,13 +2941,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             val monthTitle = java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(monthCalendar.time)
                             val firstWeekday = (monthCalendar.get(Calendar.DAY_OF_WEEK) - monthCalendar.firstDayOfWeek + 7) % 7
                             val daysInMonth = monthCalendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-                            val daysWithReminders = tasks.mapNotNull { task ->
-                                task.reminderAt?.let { reminder ->
-                                    Calendar.getInstance().apply { timeInMillis = reminder }
-                                        .takeIf { it.get(Calendar.YEAR) == selectedDay.get(Calendar.YEAR) && it.get(Calendar.MONTH) == selectedDay.get(Calendar.MONTH) }
-                                        ?.get(Calendar.DAY_OF_MONTH)
-                                }
-                            }.toSet()
+                            val daysWithReminders = remember(tasks, calendarDateMillis) {
+                                tasks.mapNotNull { task ->
+                                    task.reminderAt?.let { reminder ->
+                                        Calendar.getInstance().apply { timeInMillis = reminder }
+                                            .takeIf { it.get(Calendar.YEAR) == selectedDay.get(Calendar.YEAR) && it.get(Calendar.MONTH) == selectedDay.get(Calendar.MONTH) }
+                                            ?.get(Calendar.DAY_OF_MONTH)
+                                    }
+                                }.toSet()
+                            }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(22.dp),
@@ -3223,8 +3228,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             }
+                            val animatedProfileProgress by animateFloatAsState(
+                                targetValue = progress.coerceIn(0f, 1f),
+                                animationSpec = tween(durationMillis = 650),
+                                label = "profileProgress"
+                            )
                             Card(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().animateContentSize(),
                                 shape = RoundedCornerShape(22.dp),
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF262044))
                             ) {
@@ -3237,11 +3247,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text("Your productivity", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Text("Consistency beats intensity.", color = AppMuted)
                                     Spacer(Modifier.height(16.dp))
-                                    Text("${(progress * 100).toInt()}%", color = Color.White, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
+                                    Text("${(animatedProfileProgress * 100).toInt()}%", color = Color.White, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
                                     Text("OVERALL COMPLETION", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
                                     Spacer(Modifier.height(10.dp))
                                     LinearProgressIndicator(
-                                        progress = { progress },
+                                        progress = { animatedProfileProgress },
                                         modifier = Modifier.fillMaxWidth().height(8.dp),
                                         color = AppPurple,
                                         trackColor = Color(0xFF34304A)
