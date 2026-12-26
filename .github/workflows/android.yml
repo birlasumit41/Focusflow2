@@ -82,27 +82,16 @@ jobs:
           ram-size: 2048M
           heap-size: 512M
           script: |
+            set -eu
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb logcat -c
             adb shell am force-stop com.focusflow.studentplanner
             adb shell am start -W -n com.focusflow.studentplanner/.MainActivity
             sleep 10
-            if ! adb shell pidof com.focusflow.studentplanner; then
-              echo "FocusFlow process did not stay alive after cold launch"
-              exit 1
-            fi
-            if ! adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | grep -q "com.focusflow.studentplanner"; then
-              echo "FocusFlow did not become the resumed foreground activity"
-              exit 1
-            fi
+            adb shell pidof com.focusflow.studentplanner >/dev/null
+            adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | grep -q "com.focusflow.studentplanner"
             adb shell am force-stop com.focusflow.studentplanner
             adb shell am start -W -n com.focusflow.studentplanner/.MainActivity
             sleep 8
-            if ! adb shell pidof com.focusflow.studentplanner; then
-              echo "FocusFlow failed to relaunch after force-stop"
-              exit 1
-            fi
-            if adb logcat -d -t 1000 | grep -E "FATAL EXCEPTION|Process: com\\.focusflow\\.studentplanner"; then
-              echo "FocusFlow crashed during emulator launch or relaunch"
-              exit 1
-            fi
+            adb shell pidof com.focusflow.studentplanner >/dev/null
+            ! adb logcat -d -t 1000 | grep -Eq "FATAL EXCEPTION|Process: com\\.focusflow\\.studentplanner"
