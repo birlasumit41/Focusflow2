@@ -328,22 +328,22 @@ class MainActivity : ComponentActivity() {
 private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
     // Keep the decorative hero artwork static: all five pager pages stay composed,
     // so per-page infinite animations were doing unnecessary work off-screen.
-    val heroGlow = 0.84f
+    val heroGlow = 0.96f
     val heroScale = 1.0f
     val heroFloat = 0f
     val heroSparkle = 0.82f
     Box(
-        modifier = modifier.size(width = 112.dp, height = 104.dp)
+        modifier = modifier.size(width = 124.dp, height = 112.dp)
             .graphicsLayer { translationY = heroFloat },
         contentAlignment = Alignment.Center
     ) {
         Box(
-            Modifier.size(98.dp).align(Alignment.Center)
+            Modifier.size(106.dp).align(Alignment.Center)
                 .graphicsLayer { alpha = heroGlow; scaleX = heroScale; scaleY = heroScale }
                 .background(Color(0x338E70D5), RoundedCornerShape(32.dp))
         )
         Box(
-            Modifier.size(72.dp).align(Alignment.TopEnd).offset(x = (-1).dp, y = 1.dp)
+            Modifier.size(80.dp).align(Alignment.TopEnd).offset(x = (-1).dp, y = 1.dp)
                 .background(Color(0x22FFFFFF), RoundedCornerShape(25.dp))
         )
         when (tab) {
@@ -412,21 +412,21 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
     val pageShimmer = 0f
     Box(
         modifier = modifier
-            .size(width = 116.dp, height = 132.dp)
+            .size(width = 126.dp, height = 138.dp)
             .graphicsLayer { translationY = floatY },
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                  .align(Alignment.BottomEnd)
-                .size(width = 100.dp, height = 68.dp)
+                .size(width = 108.dp, height = 74.dp)
                 .background(Color(0xFF8B6BCE), RoundedCornerShape(12.dp))
         )
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(end = 8.dp, bottom = 11.dp)
-                .size(width = 82.dp, height = 48.dp)
+                .size(width = 88.dp, height = 54.dp)
                  .background(Color(0xFFFFF0D8), RoundedCornerShape(7.dp))
         ) {
             Column(
@@ -2160,7 +2160,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             shape = RoundedCornerShape(28.dp),
                             colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B)),
                             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-                            modifier = Modifier.border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(28.dp))
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(28.dp))
                         ) {
                             Box(
                                 modifier = Modifier
@@ -2222,9 +2224,39 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             AppTab.PROFILE -> "A simple overview of the progress you are building."
                                             AppTab.HOME -> "Small steps. Clear mind. Real progress."
                                         },
-                                        color = Color(0xFFD0C8E5),
-                                        style = MaterialTheme.typography.bodySmall
+                                        color = Color(0xFFE0D9F0),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        lineHeight = 20.sp
                                     )
+                                    Spacer(Modifier.height(5.dp))
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        val heroTags = when (pageTab) {
+                                            AppTab.TASKS -> listOf("PLAN", "PRIORITISE")
+                                            AppTab.FOCUS -> listOf("DEEP WORK", "BREAKS")
+                                            AppTab.CALENDAR -> listOf("SCHEDULE", "UPCOMING")
+                                            AppTab.PROFILE -> listOf("INSIGHTS", "MILESTONES")
+                                            AppTab.HOME -> listOf("PLAN", "FOCUS")
+                                        }
+                                        heroTags.forEach { tag ->
+                                            Box(
+                                                modifier = Modifier
+                                                    .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+                                                    .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+                                                    .padding(horizontal = 9.dp, vertical = 5.dp)
+                                            ) {
+                                                Text(
+                                                    tag,
+                                                    color = Color(0xFFF1EAFE),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    letterSpacing = 0.45.sp
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
 
                             }
