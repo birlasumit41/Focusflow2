@@ -87,6 +87,7 @@ val TIMER_RUNNING = booleanPreferencesKey("timer_running")
 val TIMER_SESSIONS = intPreferencesKey("timer_sessions")
 val CUSTOM_FOCUS = longPreferencesKey("custom_focus")
 val CUSTOM_BREAK = longPreferencesKey("custom_break")
+val APP_LANGUAGE = stringPreferencesKey("app_language")
 
 const val FOCUS_SECONDS = 25 * 60L
 const val BREAK_SECONDS = 5 * 60L
@@ -851,6 +852,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     val preferences by context.dataStore.data.collectAsState(
         initial = emptyPreferences()
     )
+    val appLanguage = preferences[APP_LANGUAGE] ?: "English"
+    var showSettingsDialog by remember { mutableStateOf(false) }
 
     // Preserve the user's saved order. The "Priority first" control in
     // task search is responsible for sorting when the user explicitly asks.
@@ -3476,6 +3479,81 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         ) { Text("Focus") }
                                     }
                                 }
+                            }
+                            Card(
+                                modifier = Modifier.fillMaxWidth().clickable { showSettingsDialog = true },
+                                shape = RoundedCornerShape(22.dp),
+                                colors = CardDefaults.cardColors(containerColor = AppCard)
+                            ) {
+                                Row(
+                                    Modifier.fillMaxWidth().padding(18.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                                ) {
+                                    Box(
+                                        Modifier.size(46.dp).background(Color(0xFF30264D), RoundedCornerShape(15.dp)),
+                                        contentAlignment = Alignment.Center
+                                    ) { Text("⚙", color = Color(0xFFD2BEFF), fontSize = 24.sp) }
+                                    Column(Modifier.weight(1f)) {
+                                        Text("Settings", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                        Text("Language, notifications and app preferences", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                    }
+                                    Text("›", color = AppPurple, fontSize = 28.sp)
+                                }
+                            }
+                            if (showSettingsDialog) {
+                                AlertDialog(
+                                    onDismissRequest = { showSettingsDialog = false },
+                                    containerColor = Color(0xFF211D36),
+                                    title = { Text("Settings", color = Color.White, fontWeight = FontWeight.Bold) },
+                                    text = {
+                                        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                            Text("APP LANGUAGE", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            listOf("English", "हिंदी").forEach { language ->
+                                                Row(
+                                                    Modifier.fillMaxWidth().clickable {
+                                                        scope.launch { context.dataStore.edit { it[APP_LANGUAGE] = language } }
+                                                    }.padding(vertical = 5.dp),
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    RadioButton(
+                                                        selected = appLanguage == language,
+                                                        onClick = {
+                                                            scope.launch { context.dataStore.edit { it[APP_LANGUAGE] = language } }
+                                                        },
+                                                        colors = RadioButtonDefaults.colors(selectedColor = AppPurple)
+                                                    )
+                                                    Spacer(Modifier.width(8.dp))
+                                                    Text(if (language == "English") "English" else "हिंदी (Hindi)", color = Color.White)
+                                                    if (appLanguage == language) {
+                                                        Spacer(Modifier.weight(1f))
+                                                        Text("Selected", color = AppPurple, style = MaterialTheme.typography.labelSmall)
+                                                    }
+                                                }
+                                            }
+                                            HorizontalDivider(color = Color(0xFF403858))
+                                            Text("NOTIFICATIONS", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text("Manage FocusFlow notification permission and reminder alerts in your phone settings.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                            OutlinedButton(
+                                                onClick = {
+                                                    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                                        putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                                                    }
+                                                    context.startActivity(intent)
+                                                },
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) { Text("Notification settings") }
+                                            HorizontalDivider(color = Color(0xFF403858))
+                                            Text("APPEARANCE", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text("FocusFlow currently uses its signature dark purple theme.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                            Text("ABOUT", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text("FocusFlow helps organize work, study, personal goals and focused time.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
+                                        }
+                                    },
+                                    confirmButton = {
+                                        TextButton(onClick = { showSettingsDialog = false }) { Text("Done", color = AppPurple) }
+                                    }
+                                )
                             }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
