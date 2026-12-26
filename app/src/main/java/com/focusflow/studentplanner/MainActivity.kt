@@ -2967,7 +2967,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     }
                                     Row {
-                                        listOf("S", "M", "T", "W", "T", "F", "S").forEach { day ->
+                                        listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach { day ->
                                             Text(day, modifier = Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = AppMuted, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
                                         }
                                     }
@@ -2988,7 +2988,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                             )
                                                             .semantics {
                                                                 contentDescription = buildString {
-                                                                    append("Select $dayNumber")
+                                                                    append("Select $dayNumber in $monthTitle")
                                                                     if (hasReminder) append(", reminders scheduled")
                                                                     if (isSelected) append(", currently selected")
                                                                 }
