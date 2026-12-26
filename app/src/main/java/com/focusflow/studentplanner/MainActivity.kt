@@ -315,6 +315,61 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.size(width = 116.dp, height = 132.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .size(width = 100.dp, height = 68.dp)
+                .offset(x = 2.dp, y = (-4).dp)
+                .background(Color(0xFF8B6BCE), RoundedCornerShape(12.dp))
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 8.dp, bottom = 11.dp)
+                .size(width = 82.dp, height = 48.dp)
+                .background(Color(0xFF17152D), RoundedCornerShape(7.dp))
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(7.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Box(Modifier.fillMaxWidth(0.72f).height(4.dp).background(Color(0xFFB99AFF), RoundedCornerShape(4.dp)))
+                Box(Modifier.fillMaxWidth(0.92f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
+                Box(Modifier.fillMaxWidth(0.58f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
+            }
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(start = 3.dp, top = 2.dp)
+                .size(width = 47.dp, height = 67.dp)
+                .background(Color(0xFFFFDDA6), RoundedCornerShape(topStart = 5.dp, topEnd = 9.dp, bottomEnd = 7.dp, bottomStart = 5.dp))
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(7.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(Modifier.fillMaxWidth().height(4.dp).background(Color(0xFF8B5E3C), RoundedCornerShape(3.dp)))
+                Box(Modifier.fillMaxWidth(0.82f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
+                Box(Modifier.fillMaxWidth(0.9f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
+                Box(Modifier.fillMaxWidth(0.65f).height(3.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
+            }
+        }
+        Text(
+            "✦",
+            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-5).dp, y = 1.dp),
+            color = Color(0xFFFFD98A),
+            fontSize = 23.sp
+        )
+    }
+}
+
+@Composable
 private fun StatCard(
     label: String,
     value: String,
@@ -1402,15 +1457,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
-                            Column(
-                                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 2.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(7.dp)
-                            ) {
-                                Text("📚", fontSize = 34.sp)
-                                Text("💻", fontSize = 38.sp)
-                                Text("✦", color = Color(0xFFD7C5FF), fontSize = 24.sp)
-                            }
+                            WorkspaceIllustration(
+                                modifier = Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .padding(end = 2.dp)
+                            )
                         }
                     }
                 }
