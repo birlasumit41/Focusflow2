@@ -1562,7 +1562,19 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Text("${(progress * 100).toInt()}%", fontWeight = FontWeight.Bold, color = Color.White)
                                 }
                             }
-                            Spacer(Modifier.height(18.dp))
+                            Spacer(Modifier.height(14.dp))
+                            LinearProgressIndicator(
+                                progress = { progress },
+                                modifier = Modifier.fillMaxWidth().height(7.dp),
+                                color = Color(0xFFC4A7FF),
+                                trackColor = Color(0xFF51436F)
+                            )
+                            Text(
+                                if (tasks.isEmpty()) "Start with one small task today." else if (progress >= 1f) "Everything is complete. Great work!" else "${tasks.size - completed} tasks left to keep your momentum.",
+                                color = Color(0xFFD0C9E5),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Spacer(Modifier.height(14.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Button(
                                     onClick = { selectedTab = AppTab.TASKS },
@@ -1635,7 +1647,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
 
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("TODAY AT A GLANCE", color = AppMuted, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, style = MaterialTheme.typography.labelMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatCard(
                             "TOTAL",
                             tasks.size.toString(),                            AppCard,
@@ -1653,6 +1667,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             AppCard,
                             Modifier.weight(1f)
                         )
+                        }
                     }
                 }
 
@@ -1728,7 +1743,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-                            Text("◷", color = Color(0xFFC4A7FF), fontSize = 38.sp)
+                            Box(Modifier.size(54.dp).background(Color(0xFF35285B), RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
+                                Text("◷", color = Color(0xFFC4A7FF), fontSize = 34.sp)
+                            }
                             Column(Modifier.weight(1f)) {
                                 Text("FOCUS SNAPSHOT", color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
                                 Spacer(Modifier.height(4.dp))
