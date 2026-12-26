@@ -326,31 +326,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
-    val heroMotion = rememberInfiniteTransition(label = "tabHeroGlow")
-    val heroGlow by heroMotion.animateFloat(
-        initialValue = 0.68f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1450), repeatMode = RepeatMode.Reverse),
-        label = "tabHeroGlowAlpha"
-    )
-    val heroScale by heroMotion.animateFloat(
-        initialValue = 0.97f,
-        targetValue = 1.035f,
-        animationSpec = infiniteRepeatable(tween(1800), repeatMode = RepeatMode.Reverse),
-        label = "tabHeroGlowScale"
-    )
-    val heroFloat by heroMotion.animateFloat(
-        initialValue = -2.5f,
-        targetValue = 2.5f,
-        animationSpec = infiniteRepeatable(tween(1700), repeatMode = RepeatMode.Reverse),
-        label = "tabHeroFloat"
-    )
-    val heroSparkle by heroMotion.animateFloat(
-        initialValue = 0.45f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(900), repeatMode = RepeatMode.Reverse),
-        label = "tabHeroSparkle"
-    )
+    // Keep the decorative hero artwork static: all five pager pages stay composed,
+    // so per-page infinite animations were doing unnecessary work off-screen.
+    val heroGlow = 0.84f
+    val heroScale = 1.0f
+    val heroFloat = 0f
+    val heroSparkle = 0.82f
     Box(
         modifier = modifier.size(width = 112.dp, height = 104.dp)
             .graphicsLayer { translationY = heroFloat },
@@ -424,25 +405,11 @@ private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
 }
 @Composable
 private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
-    val floatMotion = rememberInfiniteTransition(label = "workspaceFloat")
-    val floatY by floatMotion.animateFloat(
-        initialValue = -5f,
-        targetValue = 5f,
-        animationSpec = infiniteRepeatable(tween(1900), repeatMode = RepeatMode.Reverse),
-        label = "workspaceFloatY"
-    )
-    val sparkle by floatMotion.animateFloat(
-        initialValue = 0.55f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(850), repeatMode = RepeatMode.Reverse),
-        label = "workspaceSparkle"
-    )
-    val pageShimmer by floatMotion.animateFloat(
-        initialValue = -5f,
-        targetValue = 5f,
-        animationSpec = infiniteRepeatable(tween(1500), repeatMode = RepeatMode.Reverse),
-        label = "workspacePageShimmer"
-    )
+    // A still workspace illustration keeps the home page lightweight while
+    // retaining its layered, premium-looking artwork.
+    val floatY = 0f
+    val sparkle = 0.9f
+    val pageShimmer = 0f
     Box(
         modifier = modifier
             .size(width = 116.dp, height = 132.dp)
@@ -1516,9 +1483,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         pagerState.currentPageOffsetFraction
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     val pageProgress = 1f - distance
-                    alpha = 0.94f + (0.06f * pageProgress)
-                    scaleX = 0.985f + (0.015f * pageProgress)
-                    scaleY = 0.985f + (0.015f * pageProgress)
+                    alpha = 0.90f + (0.10f * pageProgress)
+                    scaleX = 0.972f + (0.028f * pageProgress)
+                    scaleY = 0.972f + (0.028f * pageProgress)
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
@@ -2191,14 +2158,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(28.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B)),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+                            modifier = Modifier.border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(28.dp))
                         ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .background(
                                         androidx.compose.ui.graphics.Brush.linearGradient(
-                                            colors = listOf(Color(0xFF60408F), Color(0xFF382A68), Color(0xFF211D43), Color(0xFF191B38))
+                                            colors = listOf(Color(0xFF7650B5), Color(0xFF49347F), Color(0xFF29254F), Color(0xFF191B38))
                                         )
                                     )
                                     .padding(18.dp)
@@ -2768,7 +2737,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             modifier = Modifier.fillMaxWidth()
                                                 .animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
                                                 .border(1.dp, taskBorderColor, RoundedCornerShape(22.dp)),
-                                            shape = RoundedCornerShape(22.dp)
+                                            shape = RoundedCornerShape(22.dp),
+                                            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                                         ) {
                                             Column(
                                                 Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)
