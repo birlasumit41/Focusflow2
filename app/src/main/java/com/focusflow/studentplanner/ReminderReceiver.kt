@@ -53,6 +53,8 @@ class ReminderReceiver : BroadcastReceiver() {
                     .setAutoCancel(true)
                     .build()
                 manager.notify((System.currentTimeMillis() % Int.MAX_VALUE).toInt(), notification)
+            } catch (error: Exception) {
+                android.util.Log.e("FocusFlowReceiver", "Background notification task failed", error)
             } finally {
                 pendingResult.finish()
             }
