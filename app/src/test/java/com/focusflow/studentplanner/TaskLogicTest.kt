@@ -137,4 +137,10 @@ class TaskLogicTest {
         assertEquals(false, isFutureReminder(999L, 1_000L))
     }
 
+
+    @Test fun localizedUiTextUsesHindiOnlyWhenHindiIsSelected() {
+        assertEquals("सेटिंग्स", localizedUiText("हिंदी", "Settings", "सेटिंग्स"))
+        assertEquals("Settings", localizedUiText("English", "Settings", "सेटिंग्स"))
+        assertEquals("Settings", localizedUiText("French", "Settings", "सेटिंग्स"))
+    }
 }
