@@ -18,6 +18,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.spring
@@ -411,14 +412,15 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
         label = "workspaceSparkle"
     )
     Box(
-        modifier = modifier.size(width = 116.dp, height = 132.dp),
+        modifier = modifier
+            .size(width = 116.dp, height = 132.dp)
+            .graphicsLayer { translationY = floatY },
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                  .align(Alignment.BottomEnd)
                 .size(width = 100.dp, height = 68.dp)
-                .offset(x = 2.dp, y = (floatY - 4).dp)
                 .background(Color(0xFF8B6BCE), RoundedCornerShape(12.dp))
         )
         Box(
@@ -426,13 +428,13 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
                 .align(Alignment.BottomEnd)
                 .padding(end = 8.dp, bottom = 11.dp)
                 .size(width = 82.dp, height = 48.dp)
-                .background(Color(0xFF17152D), RoundedCornerShape(7.dp))
+                 .background(Color(0xFFFFF0D8), RoundedCornerShape(7.dp))
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(7.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
-                Box(Modifier.fillMaxWidth(0.72f).height(4.dp).background(Color(0xFFB99AFF), RoundedCornerShape(4.dp)))
+                Box(Modifier.fillMaxWidth(0.72f).height(4.dp).background(Color(0xFF8B6BCE).copy(alpha = sparkle), RoundedCornerShape(4.dp)))
                 Box(Modifier.fillMaxWidth(0.92f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
                 Box(Modifier.fillMaxWidth(0.58f).height(3.dp).background(Color(0xFF51436F), RoundedCornerShape(4.dp)))
             }
