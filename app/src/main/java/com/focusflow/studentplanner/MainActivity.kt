@@ -1465,7 +1465,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 item {
                     Spacer(Modifier.height(8.dp))
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
                         shape = RoundedCornerShape(22.dp),
                         colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
                     ) {
@@ -1534,10 +1534,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
 
                 item {
+                    val animatedHomeProgress by animateFloatAsState(
+                        targetValue = progress.coerceIn(0f, 1f),
+                        animationSpec = spring(stiffness = Spring.StiffnessLow),
+                        label = "homeProgress"
+                    )
                     Card(
                         colors = CardDefaults.cardColors(containerColor = Color(0xFF29204B)),
                         shape = RoundedCornerShape(22.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
                     ) {
                         Column(Modifier.padding(22.dp)) {
                             Row(
@@ -1553,23 +1558,23 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 }
                                 Box(
                                     modifier = Modifier.size(76.dp).semantics {
-                                        contentDescription = "Task completion progress: $completed of ${tasks.size} tasks, ${(progress * 100).toInt()} percent"
+                                        contentDescription = "Task completion progress: $completed of ${tasks.size} tasks, ${(animatedHomeProgress * 100).toInt()} percent"
                                     },
                                     contentAlignment = Alignment.Center
                                 ) {
                                     CircularProgressIndicator(
-                                        progress = { progress },
+                                        progress = { animatedHomeProgress },
                                         modifier = Modifier.fillMaxSize(),
                                         strokeWidth = 8.dp,
                                         color = Color(0xFFC4A7FF),
                                         trackColor = Color(0xFF51436F)
                                     )
-                                    Text("${(progress * 100).toInt()}%", fontWeight = FontWeight.Bold, color = Color.White)
+                                    Text("${(animatedHomeProgress * 100).toInt()}%", fontWeight = FontWeight.Bold, color = Color.White)
                                 }
                             }
                             Spacer(Modifier.height(14.dp))
                             LinearProgressIndicator(
-                                progress = { progress },
+                                progress = { animatedHomeProgress },
                                 modifier = Modifier.fillMaxWidth().height(7.dp),
                                 color = Color(0xFFC4A7FF),
                                 trackColor = Color(0xFF51436F)
@@ -1685,7 +1690,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         .minByOrNull { it.reminderAt ?: Long.MAX_VALUE }
 
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
                         shape = RoundedCornerShape(22.dp),
                         colors = CardDefaults.cardColors(containerColor = AppCard)
                     ) {
@@ -1739,7 +1744,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 }
                 item {
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
                         shape = RoundedCornerShape(22.dp),
                         colors = CardDefaults.cardColors(containerColor = Color(0xFF1D2038))
                     ) {
@@ -2707,7 +2712,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         }
                         AppTab.FOCUS -> {
                             Card(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
                                 shape = RoundedCornerShape(28.dp),
                                 colors = CardDefaults.cardColors(
                                     containerColor = Color(0xFF262044)
@@ -2736,7 +2741,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     )
                                     Spacer(Modifier.height(14.dp))
                                     val sessionTotal = (if (isBreak) customBreak else customFocus).coerceAtLeast(1L)
-                                    val sessionProgress = ((sessionTotal - secondsLeft.coerceIn(0L, sessionTotal)).toFloat() / sessionTotal.toFloat()).coerceIn(0f, 1f)
+                                    val rawSessionProgress = ((sessionTotal - secondsLeft.coerceIn(0L, sessionTotal)).toFloat() / sessionTotal.toFloat()).coerceIn(0f, 1f)
+                                    val sessionProgress by animateFloatAsState(
+                                        targetValue = rawSessionProgress,
+                                        animationSpec = tween(durationMillis = 450),
+                                        label = "focusSessionProgress"
+                                    )
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
