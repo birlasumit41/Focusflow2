@@ -1655,10 +1655,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text("YOUR DAILY MOMENTUM", color = Color(0xFFD0BFFF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelMedium)
+                                    Text(localizedUiText(appLanguage, "YOUR DAILY MOMENTUM", "आज की प्रगति"), color = Color(0xFFD0BFFF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelMedium)
                                     Spacer(Modifier.height(10.dp))
                                     Text("$completed of ${tasks.size}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
-                                    Text("tasks completed", color = Color(0xFFD0C9E5))
+                                    Text(localizedUiText(appLanguage, "tasks completed", "कार्य पूरे"), color = Color(0xFFD0C9E5))
                                 }
                                 Box(
                                     modifier = Modifier.size(76.dp).semantics {
@@ -1694,13 +1694,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     onClick = { selectedTab = AppTab.TASKS },
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(22.dp)
-                                ) { Text("＋ Add task") }
+                                ) { Text(localizedUiText(appLanguage, "＋ Add task", "＋ कार्य जोड़ें")) }
                                 OutlinedButton(
                                     onClick = { selectedTab = AppTab.FOCUS },
                                     modifier = Modifier.weight(1f),
                                     shape = RoundedCornerShape(22.dp),
                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                                ) { Text("◷ Focus now") }
+                                ) { Text(localizedUiText(appLanguage, "◷ Focus now", "◷ अभी फोकस करें")) }
                             }
                         }
                     }
@@ -1762,7 +1762,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("TODAY AT A GLANCE", color = AppMuted, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, style = MaterialTheme.typography.labelMedium)
+                        Text(localizedUiText(appLanguage, "TODAY AT A GLANCE", "आज की झलक"), color = AppMuted, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, style = MaterialTheme.typography.labelMedium)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatCard(
                             "TOTAL",
@@ -1861,13 +1861,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 Text("◷", color = Color(0xFFC4A7FF), fontSize = 34.sp)
                             }
                             Column(Modifier.weight(1f)) {
-                                Text("FOCUS SNAPSHOT", color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
+                                Text(localizedUiText(appLanguage, "FOCUS SNAPSHOT", "फोकस सारांश"), color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
                                 Spacer(Modifier.height(4.dp))
                                 Text("$sessions sessions completed", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                 Text("Your next session: ${customFocus / 60L} min", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                             }
                             TextButton(onClick = { selectedTab = AppTab.FOCUS }) {
-                                Text("Open", color = AppPurple, fontWeight = FontWeight.Bold)
+                                Text(localizedUiText(appLanguage, "Open", "खोलें"), color = AppPurple, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -1892,7 +1892,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     )
 
                     Spacer(Modifier.height(10.dp))
-                    Text("Priority", color = AppMuted)
+                    Text(localizedUiText(appLanguage, "Priority", "प्राथमिकता"), color = AppMuted)
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("Low", "Medium", "High").forEach {
@@ -1946,7 +1946,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             .height(52.dp),
                         shape = RoundedCornerShape(22.dp)
                     ) {
-                        Text("＋  Add Task", fontWeight = FontWeight.Bold)
+                        Text(localizedUiText(appLanguage, "＋  Add Task", "＋  कार्य जोड़ें"), fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -2321,7 +2321,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 singleLine = true
                                             )
                                             Spacer(Modifier.height(10.dp))
-                                            Text("Priority", color = AppMuted)
+                                            Text(localizedUiText(appLanguage, "Priority", "प्राथमिकता"), color = AppMuted)
                                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 listOf("Low", "Medium", "High").forEach { level ->
                                                     FilterChip(
@@ -2597,7 +2597,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     ) {
                                         Text("$completed completed task(s)", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                         TextButton(onClick = { showClearCompletedConfirm = true }) {
-                                            Text("Clear completed", color = Color(0xFFFF9292))
+                                            Text(localizedUiText(appLanguage, "Clear completed", "पूरे कार्य हटाएँ"), color = Color(0xFFFF9292))
                                         }
                                     }
                                 }
@@ -2654,7 +2654,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             modifier = Modifier.fillMaxWidth().height(50.dp),
                                             shape = RoundedCornerShape(22.dp),
                                             enabled = taskName.isNotBlank()
-                                        ) { Text("＋  Add Task", fontWeight = FontWeight.Bold) }
+                                        ) { Text(localizedUiText(appLanguage, "＋  Add Task", "＋  कार्य जोड़ें"), fontWeight = FontWeight.Bold) }
                                     }
                                 }
                                 Row(
@@ -2663,12 +2663,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Column {
-                                        Text("YOUR TASKS", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                        Text(localizedUiText(appLanguage, "YOUR TASKS", "आपके कार्य"), color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                                         Text("${tasks.size - completed} pending • $completed completed", color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                     }
                                     if (completed > 0) {
                                         TextButton(onClick = { showClearCompletedConfirm = true }) {
-                                            Text("Clear completed", color = Color(0xFFFF9292), fontSize = 11.sp)
+                                            Text(localizedUiText(appLanguage, "Clear completed", "पूरे कार्य हटाएँ"), color = Color(0xFFFF9292), fontSize = 11.sp)
                                         }
                                     }
                                 }
@@ -2947,7 +2947,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 saveTimer(secondsLeft, false, 0L, isBreak, sessions)
                                             }
                                         ) {
-                                            Text("Reset")
+                                            Text(localizedUiText(appLanguage, "Reset", "रीसेट"))
                                         }
                                     }
                                     Spacer(Modifier.height(12.dp))
@@ -2965,7 +2965,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                     if (!isBreak) {
                                         Spacer(Modifier.height(8.dp))
-                                        Text("QUICK FOCUS PRESETS", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+                                        Text(localizedUiText(appLanguage, "QUICK FOCUS PRESETS", "त्वरित फोकस विकल्प"), color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
                                         Row(
                                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -2992,7 +2992,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     } else {
                                         Spacer(Modifier.height(8.dp))
-                                        Text("QUICK BREAK PRESETS", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
+                                        Text(localizedUiText(appLanguage, "QUICK BREAK PRESETS", "त्वरित ब्रेक विकल्प"), color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
                                         Row(
                                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -3028,7 +3028,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             showCustomTimer = true
                                         }
                                     ) {
-                                        Text("⚙  Customize Timer")
+                                        Text(localizedUiText(appLanguage, "⚙  Customize Timer", "⚙  टाइमर सेट करें"))
                                     }
                                 }
                             }
@@ -3154,7 +3154,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Box(Modifier.size(7.dp).background(Color(0xFF75D6B0), RoundedCornerShape(50)))
-                                        Text("Days with scheduled reminders", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                        Text(localizedUiText(appLanguage, "Days with scheduled reminders", "रिमाइंडर वाले दिन"), color = AppMuted, style = MaterialTheme.typography.labelSmall)
                                     }
                                 }
                             }
@@ -3181,7 +3181,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF262044))
                             ) {
                                 Column(Modifier.padding(22.dp)) {
-                                    Text("SELECTED DATE", color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                                    Text(localizedUiText(appLanguage, "SELECTED DATE", "चुनी गई तारीख"), color = Color(0xFFB99AFF), fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                                     Spacer(Modifier.height(8.dp))
                                     Text(dateLabel, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(6.dp))
@@ -3216,7 +3216,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     )
                                 }
                             }
-                            Text("YOUR DAY AT A GLANCE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Text(localizedUiText(appLanguage, "YOUR DAY AT A GLANCE", "आपके दिन की झलक"), color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 StatCard("SCHEDULED", selectedDateTasks.size.toString(), AppCard, Modifier.weight(1f))
                                 StatCard("DONE", selectedDayCompleted.toString(), AppCard, Modifier.weight(1f))
@@ -3228,7 +3228,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 colors = CardDefaults.cardColors(containerColor = AppCard)
                             ) {
                                 Column(Modifier.padding(18.dp)) {
-                                    Text("Choose a day", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                    Text(localizedUiText(appLanguage, "Choose a day", "दिन चुनें"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                     Spacer(Modifier.height(8.dp))
                                     Text(
                                         "Pick a date to see tasks with reminders scheduled for that day. Set or change a reminder from any task in the Tasks tab.",
@@ -3242,7 +3242,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 calendarDateMillis = Calendar.getInstance().timeInMillis
                                             },
                                             modifier = Modifier.weight(1f)
-                                        ) { Text("Today") }
+                                        ) { Text(localizedUiText(appLanguage, "Today", "आज")) }
                                         OutlinedButton(
                                             onClick = {
                                                 if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -3253,7 +3253,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 calendarDateMillis = previous.timeInMillis
                                             },
                                             modifier = Modifier.weight(1f)
-                                        ) { Text("Previous day") }
+                                        ) { Text(localizedUiText(appLanguage, "Previous day", "पिछला दिन")) }
                                         OutlinedButton(
                                             onClick = {
                                                 if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -3264,7 +3264,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 calendarDateMillis = next.timeInMillis
                                             },
                                             modifier = Modifier.weight(1f)
-                                        ) { Text("Next day") }
+                                        ) { Text(localizedUiText(appLanguage, "Next day", "अगला दिन")) }
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(
@@ -3284,15 +3284,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 ).show()
                                             },
                                             modifier = Modifier.weight(1f)
-                                        ) { Text("Choose date") }
+                                        ) { Text(localizedUiText(appLanguage, "Choose date", "तारीख चुनें")) }
                                         OutlinedButton(
                                             onClick = { selectedTab = AppTab.TASKS },
                                             modifier = Modifier.weight(1f)
-                                        ) { Text("Go to Tasks") }
+                                        ) { Text(localizedUiText(appLanguage, "Go to Tasks", "कार्यों पर जाएँ")) }
                                     }
                                 }
                             }
-                            Text("TASKS ON THIS DATE", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Text(localizedUiText(appLanguage, "TASKS ON THIS DATE", "इस तारीख के कार्य"), color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             if (selectedDateTasks.isEmpty()) {
                                 Text("No reminders scheduled for this date yet. Set a reminder on a task to see it here.", color = AppMuted)
                             } else {
@@ -3379,8 +3379,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 ) {
                                     Text("✦", color = Color(0xFFB99AFF), fontSize = 42.sp)
                                     Spacer(Modifier.height(8.dp))
-                                    Text("Your productivity", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                    Text("Consistency beats intensity.", color = AppMuted)
+                                    Text(localizedUiText(appLanguage, "Your productivity", "आपकी उत्पादकता"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                    Text(localizedUiText(appLanguage, "Consistency beats intensity.", "निरंतरता, तीव्रता से बेहतर है।"), color = AppMuted)
                                     Spacer(Modifier.height(16.dp))
                                     Text("${(animatedProfileProgress * 100).toInt()}%", color = Color.White, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold)
                                     Text("OVERALL COMPLETION", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
@@ -3393,7 +3393,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     )
                                 }
                             }
-                            Text("YOUR OVERVIEW", color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                            Text(localizedUiText(appLanguage, "YOUR OVERVIEW", "आपका सारांश"), color = AppPurple, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                             val highPriorityCount = tasks.count { it.priority == "High" && !it.done }
                             val mediumPriorityCount = tasks.count { it.priority == "Medium" && !it.done }
                             val lowPriorityCount = tasks.count { it.priority == "Low" && !it.done }
@@ -3493,7 +3493,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         contentAlignment = Alignment.Center
                                     ) { Text("⚙", color = Color(0xFFD2BEFF), fontSize = 24.sp) }
                                     Column(Modifier.weight(1f)) {
-                                        Text("Settings", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                                        Text(localizedUiText(appLanguage, "Settings", "सेटिंग्स"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                                         Text("Language, notifications and app preferences", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                     }
                                     Text("›", color = AppPurple, fontSize = 28.sp)
@@ -3503,13 +3503,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 AlertDialog(
                                     onDismissRequest = { showSettingsDialog = false },
                                     containerColor = Color(0xFF211D36),
-                                    title = { Text("Settings", color = Color.White, fontWeight = FontWeight.Bold) },
+                                    title = { Text(localizedUiText(appLanguage, "Settings", "सेटिंग्स"), color = Color.White, fontWeight = FontWeight.Bold) },
                                     text = {
                                         Column(
                                             modifier = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
                                             verticalArrangement = Arrangement.spacedBy(14.dp)
                                         ) {
-                                            Text("APP LANGUAGE", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text(localizedUiText(appLanguage, "APP LANGUAGE", "ऐप की भाषा"), color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             listOf("English", "हिंदी").forEach { language ->
                                                 Row(
                                                     Modifier.fillMaxWidth().clickable {
@@ -3533,14 +3533,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 }
                                             }
                                             HorizontalDivider(color = Color(0xFF403858))
-                                            Text("APP FEEDBACK", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text(localizedUiText(appLanguage, "APP FEEDBACK", "ऐप प्रतिक्रिया"), color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             Row(
                                                 Modifier.fillMaxWidth(),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.SpaceBetween
                                             ) {
                                                 Column(Modifier.weight(1f)) {
-                                                    Text("Vibration feedback", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                                    Text(localizedUiText(appLanguage, "Vibration feedback", "वाइब्रेशन प्रतिक्रिया"), color = Color.White, fontWeight = FontWeight.SemiBold)
                                                     Text("Use gentle vibration for tab changes and Back actions.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                                 }
                                                 Switch(
@@ -3552,7 +3552,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 )
                                             }
                                             HorizontalDivider(color = Color(0xFF403858))
-                                            Text("DAILY FOCUS GOAL", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text(localizedUiText(appLanguage, "DAILY FOCUS GOAL", "दैनिक फोकस लक्ष्य"), color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             Row(
                                                 Modifier.fillMaxWidth(),
                                                 verticalAlignment = Alignment.CenterVertically,
@@ -3578,7 +3578,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 }
                                             }
                                             HorizontalDivider(color = Color(0xFF403858))
-                                            Text("NOTIFICATIONS", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text(localizedUiText(appLanguage, "NOTIFICATIONS", "सूचनाएँ"), color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             Text("Manage FocusFlow notification permission and reminder alerts in your phone settings.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                             OutlinedButton(
                                                 onClick = {
@@ -3588,16 +3588,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     context.startActivity(intent)
                                                 },
                                                 modifier = Modifier.fillMaxWidth()
-                                            ) { Text("Notification settings") }
+                                            ) { Text(localizedUiText(appLanguage, "Notification settings", "सूचना सेटिंग्स")) }
                                             HorizontalDivider(color = Color(0xFF403858))
-                                            Text("APPEARANCE", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text(localizedUiText(appLanguage, "APPEARANCE", "दिखावट"), color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             Text("FocusFlow currently uses its signature dark purple theme.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
-                                            Text("ABOUT", color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                            Text(localizedUiText(appLanguage, "ABOUT", "ऐप के बारे में"), color = AppPurple, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                             Text("FocusFlow helps organize work, study, personal goals and focused time.", color = AppMuted, style = MaterialTheme.typography.bodySmall)
                                         }
                                     },
                                     confirmButton = {
-                                        TextButton(onClick = { showSettingsDialog = false }) { Text("Done", color = AppPurple) }
+                                        TextButton(onClick = { showSettingsDialog = false }) { Text(localizedUiText(appLanguage, "Done", "हो गया"), color = AppPurple) }
                                     }
                                 )
                             }
