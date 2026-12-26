@@ -1178,7 +1178,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 selected = selectedTab == tab,
                 onClick = {
                     if (selectedTab != tab) {
-                        hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         selectedTab = tab
                     }
                 },
@@ -1899,7 +1899,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             FilterChip(
                                 selected = priority == it,
                                 onClick = {
-                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     priority = it
                                 },
                                 label = { Text(it) }
@@ -1915,7 +1915,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             if (cleanTitle.isNotEmpty()) {
                                 val alreadyExists = hasDuplicateTaskTitle(tasks, cleanTitle)
                                 if (alreadyExists) {
-                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     android.widget.Toast.makeText(
                                         context,
                                         "This task already exists.",
@@ -1928,7 +1928,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         priority = priority,
                                         done = false
                                     )
-                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                     saveTasks(tasks + newTask)
                                     taskName = ""
                                     priority = "Medium"
@@ -2003,7 +2003,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 Checkbox(
                                     checked = task.done,
                                     onCheckedChange = { checked ->
-                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                         saveTasks(
                                             tasks.map {
                                                 if (it.id == task.id)
@@ -2396,7 +2396,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 taskFilter = filter
                                             },
                                             label = { Text(filter, fontSize = 12.sp) }
@@ -2406,7 +2406,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     FilterChip(
                                         selected = sortHighPriorityFirst,
                                         onClick = {
-                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             sortHighPriorityFirst = !sortHighPriorityFirst
                                         },
                                         label = { Text("Priority first", fontSize = 12.sp) }
@@ -2507,7 +2507,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 Checkbox(
                                                     checked = task.done,
                                                     onCheckedChange = {
-                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         updateTask(task.copy(done = it))
                                                     },
                                                     modifier = Modifier.semantics {
@@ -2545,7 +2545,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     Text("Edit", color = AppPurple)
                                                 }
                                                 TextButton(onClick = {
-                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         taskPendingDelete = task
                                                     }) {
                                                     Text("Delete", color = Color(0xFFFF9292))
@@ -2639,7 +2639,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     if (alreadyExists) {
                                                         android.widget.Toast.makeText(context, "This task already exists.", android.widget.Toast.LENGTH_SHORT).show()
                                                     } else {
-                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                          saveTasks(tasks + FocusTask(
                                                             id = maxOf(System.currentTimeMillis(), (tasks.maxOfOrNull { it.id } ?: 0L) + 1L),
                                                             title = cleanTaskName,
@@ -2680,7 +2680,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         FilterChip(
                                             selected = taskFilter == filter,
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 taskFilter = filter
                                             },
                                             label = { Text(filter, fontSize = 12.sp) }
@@ -2690,7 +2690,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     FilterChip(
                                         selected = sortHighPriorityFirst,
                                         onClick = {
-                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             sortHighPriorityFirst = !sortHighPriorityFirst
                                         },
                                         label = { Text("Priority first", fontSize = 12.sp) }
@@ -2762,7 +2762,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     Checkbox(
                                                         checked = task.done,
                                                         onCheckedChange = {
-                                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                             updateTask(task.copy(done = it))
                                                         },
                                                         modifier = Modifier.semantics {
@@ -2807,7 +2807,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     TextButton(onClick = {
-                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                         editingTask = task
                                                         editTaskName = task.title
                                                         editPriority = task.priority
@@ -2815,7 +2815,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         Text("Edit", color = AppPurple)
                                                     }
                                                     TextButton(onClick = {
-                                                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                         taskPendingDelete = task
                                                     }) {
                                                         Text("Delete", color = Color(0xFFFF9292))
@@ -2917,7 +2917,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             enabled = timerReady,
                                             modifier = Modifier.weight(1f).height(52.dp),
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 if (isRunning) {
                                                     val remaining = ((endTime - System.currentTimeMillis() + 999) / 1000).coerceAtLeast(0L)
                                                     secondsLeft = remaining
@@ -2939,7 +2939,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             enabled = timerReady,
                                             modifier = Modifier.weight(1f).height(52.dp),
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 isRunning = false
                                                 endTime = 0L
                                                 secondsLeft = if (isBreak) customBreak else customFocus
@@ -2954,7 +2954,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     TextButton(
                                         enabled = timerReady && !isRunning,
                                         onClick = {
-                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             isBreak = !isBreak
                                             cancelTimerAlarm()
                                             secondsLeft = if (isBreak) customBreak else customFocus
@@ -2975,7 +2975,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     selected = customFocus == minutes * 60L,
                                                     onClick = {
                                                         if (timerReady && !isRunning) {
-                                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                             val duration = minutes * 60L
                                                             scope.launch {
                                                                 context.dataStore.edit { it[CUSTOM_FOCUS] = duration }
@@ -3002,7 +3002,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     selected = customBreak == minutes * 60L,
                                                     onClick = {
                                                         if (timerReady && !isRunning) {
-                                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                             val duration = minutes * 60L
                                                             scope.launch {
                                                                 context.dataStore.edit { it[CUSTOM_BREAK] = duration }
@@ -3022,7 +3022,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         enabled = timerReady && !isRunning,
                                         modifier = Modifier.fillMaxWidth(),
                                         onClick = {
-                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             focusInput = (customFocus / 60L).toString()
                                             breakInput = (customBreak / 60L).toString()
                                             showCustomTimer = true
@@ -3089,12 +3089,12 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Text(monthTitle, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             TextButton(onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val moved = Calendar.getInstance().apply { timeInMillis = calendarDateMillis; add(Calendar.MONTH, -1) }
                                                 calendarDateMillis = moved.timeInMillis
                                             }) { Text("‹", color = Color(0xFFD8C5FF), fontSize = 22.sp) }
                                             TextButton(onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val moved = Calendar.getInstance().apply { timeInMillis = calendarDateMillis; add(Calendar.MONTH, 1) }
                                                 calendarDateMillis = moved.timeInMillis
                                             }) { Text("›", color = Color(0xFFD8C5FF), fontSize = 22.sp) }
@@ -3128,7 +3128,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                                 }
                                                             }
                                                             .then(Modifier.clickable {
-                                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                                 val chosen = Calendar.getInstance().apply {
                                                                     timeInMillis = calendarDateMillis
                                                                     set(Calendar.DAY_OF_MONTH, dayNumber)
@@ -3238,14 +3238,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 calendarDateMillis = Calendar.getInstance().timeInMillis
                                             },
                                             modifier = Modifier.weight(1f)
                                         ) { Text("Today") }
                                         OutlinedButton(
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val previous = Calendar.getInstance().apply {
                                                     timeInMillis = calendarDateMillis
                                                     add(Calendar.DAY_OF_MONTH, -1)
@@ -3256,7 +3256,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         ) { Text("Previous day") }
                                         OutlinedButton(
                                             onClick = {
-                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 val next = Calendar.getInstance().apply {
                                                     timeInMillis = calendarDateMillis
                                                     add(Calendar.DAY_OF_MONTH, 1)
@@ -3326,7 +3326,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                             Checkbox(
                                                 checked = task.done,
                                                 onCheckedChange = {
-                                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                    if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                                                     updateTask(task.copy(done = it))
                                                 },
                                                 modifier = Modifier.semantics {
