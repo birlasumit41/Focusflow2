@@ -136,8 +136,8 @@ private fun decodeTasks(value: String?): List<FocusTask> {
             val obj = array.getJSONObject(i)
             FocusTask(
                 id = obj.optLong("id"),
-                title = obj.optString("title"),
-                priority = obj.optString("priority", "Medium"),
+                title = normalizeTaskTitle(obj.optString("title")),
+                priority = normalizeTaskPriority(obj.optString("priority", "Medium")),
                 done = obj.optBoolean("done"),
                 reminderAt = obj.optLong("reminderAt").takeIf { it > 0L }
             )
@@ -1531,11 +1531,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 enabled = editTaskName.isNotBlank(),
                 onClick = {
                     val currentTask = editingTask
-                    val cleanName = editTaskName.trim()
+                    val cleanName = normalizeTaskTitle(editTaskName)
                     if (currentTask != null && cleanName.isNotEmpty()) {
-                        val duplicate = tasks.any {
-                            it.id != currentTask.id && it.title.equals(cleanName, ignoreCase = true)
-                        }
+                        val duplicate = hasDuplicateTaskTitle(tasks, cleanName, excludingTaskId = currentTask.id)
                         if (duplicate) {
                             android.widget.Toast.makeText(
                                 context,
@@ -1913,11 +1911,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                     Button(
                         onClick = {
-                            val cleanTitle = taskName.trim()
+                            val cleanTitle = normalizeTaskTitle(taskName)
                             if (cleanTitle.isNotEmpty()) {
-                                val alreadyExists = tasks.any {
-                                    it.title.equals(cleanTitle, ignoreCase = true)
-                                }
+                                val alreadyExists = hasDuplicateTaskTitle(tasks, cleanTitle)
                                 if (alreadyExists) {
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     android.widget.Toast.makeText(
@@ -2087,7 +2083,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         )
                         calendar.set(Calendar.MILLISECOND, 0)
 
-                        if (calendar.timeInMillis > System.currentTimeMillis()) {
+                        if (isFutureReminder(calendar.timeInMillis, System.currentTimeMillis())) {
                             scheduleReminder(
                                 task,
                                 calendar.timeInMillis
@@ -2637,9 +2633,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         Spacer(Modifier.height(10.dp))
                                         Button(
                                             onClick = {
-                                                val cleanTaskName = taskName.trim()
+                                                val cleanTaskName = normalizeTaskTitle(taskName)
                                                 if (cleanTaskName.isNotEmpty()) {
-                                                    val alreadyExists = tasks.any { it.title.equals(cleanTaskName, ignoreCase = true) }
+                                                    val alreadyExists = hasDuplicateTaskTitle(tasks, cleanTaskName)
                                                     if (alreadyExists) {
                                                         android.widget.Toast.makeText(context, "This task already exists.", android.widget.Toast.LENGTH_SHORT).show()
                                                     } else {
