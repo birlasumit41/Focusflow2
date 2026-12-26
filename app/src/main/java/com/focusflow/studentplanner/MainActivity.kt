@@ -774,7 +774,7 @@ fun FocusFlowApp() {
             if (appHapticsEnabled) performBackVibration(context, confirmation = true)
             (context as? android.app.Activity)?.finish()
         } else {
-            performBackVibration(context)
+            if (appHapticsEnabled) performBackVibration(context)
             exitBackPressedOnce = true
             android.widget.Toast.makeText(
                 context,
@@ -793,7 +793,7 @@ fun FocusFlowApp() {
         val targetPage = AppTab.values().indexOf(selectedTab)
         if (pagerState.currentPage != targetPage) pagerState.animateScrollToPage(targetPage)
     }
-    LaunchedEffect(pagerState) {
+    LaunchedEffect(pagerState, appHapticsEnabled) {
         snapshotFlow { pagerState.settledPage }.collect { page ->
             val tab = AppTab.values().getOrNull(page)
             if (tab != null && selectedTab != tab) {
