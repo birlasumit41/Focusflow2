@@ -315,6 +315,16 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.size(width = 112.dp, height = 104.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(96.dp).align(Alignment.Center).background(Color(0x338E70D5), RoundedCornerShape(30.dp)))
+        Box(Modifier.size(66.dp).align(Alignment.TopEnd).offset(x = (-2).dp, y = 1.dp).background(Color(0x22FFFFFF), RoundedCornerShape(23.dp)))
+        Box(Modifier.size(width = 58.dp, height = 50.dp).align(Alignment.BottomStart).offset(x = 5.dp, y = (-4).dp).background(Color(0xFF34285B), RoundedCornerShape(16.dp)))
+        Text(when (tab) { AppTab.TASKS -> "▤"; AppTab.FOCUS -> "◷"; AppTab.CALENDAR -> "▦"; AppTab.PROFILE -> "✦"; AppTab.HOME -> "✦" }, color = Color(0xFFE0D2FF), fontSize = 43.sp, fontWeight = FontWeight.ExtraBold)
+        Text("✦", modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = 3.dp), color = Color(0xFFFFD98A), fontSize = 17.sp)
+    }
+}
+@Composable
 private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.size(width = 116.dp, height = 132.dp),
@@ -541,7 +551,7 @@ private fun FocusTimerReadout(
         }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(modifier = Modifier.size(220.dp), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.size(236.dp), contentAlignment = Alignment.Center) {
             val timerProgress = if (totalSeconds > 0L) (displayedSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f) else 0f
             CircularProgressIndicator(
                 progress = { timerProgress },
@@ -2002,18 +2012,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     Modifier.size(76.dp).align(Alignment.TopEnd).offset(x = (-12).dp, y = (-8).dp)
                                         .background(Color(0x20FFFFFF), RoundedCornerShape(26.dp))
                                 )
-                                Text(
-                                    when (pageTab) {
-                                        AppTab.TASKS -> "▤"
-                                        AppTab.FOCUS -> "◷"
-                                        AppTab.CALENDAR -> "▦"
-                                        AppTab.PROFILE -> "✦"
-                                        AppTab.HOME -> "✦"
-                                    },
-                                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 18.dp).offset(y = 8.dp),
-                                    color = Color(0xFFD9C8FF),
-                                    fontSize = 54.sp,
-                                    fontWeight = FontWeight.ExtraBold
+                                TabHeroIllustration(
+                                    tab = pageTab,
+                                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)
                                 )
                                 Column(
                                     modifier = Modifier.fillMaxWidth(0.78f),
@@ -2861,7 +2862,9 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     lineHeight = 36.sp
                                 )
                                 Text(
-                                    java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(Calendar.getInstance().time),
+                                    java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(
+                                        Calendar.getInstance().apply { timeInMillis = calendarDateMillis }.time
+                                    ),
                                     color = Color(0xFFC9B7F5),
                                     fontWeight = FontWeight.SemiBold,
                                     style = MaterialTheme.typography.labelLarge
@@ -3207,6 +3210,21 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         StatCard("HIGH", highPriorityCount.toString(), Color(0xFF392632), Modifier.weight(1f))
                                         StatCard("MEDIUM", mediumPriorityCount.toString(), Color(0xFF393326), Modifier.weight(1f))
                                         StatCard("LOW", lowPriorityCount.toString(), Color(0xFF20372F), Modifier.weight(1f))
+                                    }
+                                    val pendingMixTotal = (highPriorityCount + mediumPriorityCount + lowPriorityCount).coerceAtLeast(1)
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        listOf("High" to highPriorityCount, "Medium" to mediumPriorityCount, "Low" to lowPriorityCount).forEach { (label, count) ->
+                                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                Text(label, color = AppMuted, style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(54.dp))
+                                                LinearProgressIndicator(
+                                                    progress = { count.toFloat() / pendingMixTotal },
+                                                    modifier = Modifier.weight(1f).height(7.dp),
+                                                    color = when (label) { "High" -> Color(0xFFFF8585); "Medium" -> Color(0xFFFFC66D); else -> Color(0xFF75D6B0) },
+                                                    trackColor = Color(0xFF34304A)
+                                                )
+                                                Text("${count * 100 / pendingMixTotal}%", color = AppMuted, style = MaterialTheme.typography.labelSmall)
+                                            }
+                                        }
                                     }
                                     Text(
                                         when {
