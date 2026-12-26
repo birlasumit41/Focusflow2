@@ -2051,7 +2051,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     .fillMaxWidth()
                                     .background(
                                         androidx.compose.ui.graphics.Brush.linearGradient(
-                                            colors = listOf(Color(0xFF493176), Color(0xFF29234F), Color(0xFF191B38))
+                                            colors = listOf(Color(0xFF60408F), Color(0xFF382A68), Color(0xFF211D43), Color(0xFF191B38))
                                         )
                                     )
                                     .padding(18.dp)
@@ -2069,7 +2069,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)
                                 )
                                 Column(
-                                    modifier = Modifier.fillMaxWidth(0.78f),
+                                    modifier = Modifier.fillMaxWidth(0.68f),
                                     verticalArrangement = Arrangement.spacedBy(7.dp)
                                 ) {
                                     Text(
