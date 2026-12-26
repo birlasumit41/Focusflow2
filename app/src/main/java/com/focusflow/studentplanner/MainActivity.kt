@@ -2338,7 +2338,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 )
                                                 Spacer(Modifier.height(16.dp))
                                                 Button(
-                                                    onClick = { selectedTab = AppTab.HOME },
+                                                    onClick = {
+                                                        // Return to the Tasks workspace so the task
+                                                        // creation form is immediately visible.
+                                                        isTaskSearchActive = false
+                                                        taskSearch = ""
+                                                        taskFilter = "All"
+                                                        sortHighPriorityFirst = false
+                                                    },
                                                     modifier = Modifier.fillMaxWidth()
                                                 ) {
                                                     Text("Create your first task")
