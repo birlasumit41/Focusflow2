@@ -317,10 +317,62 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
     Box(modifier = modifier.size(width = 112.dp, height = 104.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(96.dp).align(Alignment.Center).background(Color(0x338E70D5), RoundedCornerShape(30.dp)))
-        Box(Modifier.size(66.dp).align(Alignment.TopEnd).offset(x = (-2).dp, y = 1.dp).background(Color(0x22FFFFFF), RoundedCornerShape(23.dp)))
-        Box(Modifier.size(width = 58.dp, height = 50.dp).align(Alignment.BottomStart).offset(x = 5.dp, y = (-4).dp).background(Color(0xFF34285B), RoundedCornerShape(16.dp)))
-        Text(when (tab) { AppTab.TASKS -> "▤"; AppTab.FOCUS -> "◷"; AppTab.CALENDAR -> "▦"; AppTab.PROFILE -> "✦"; AppTab.HOME -> "✦" }, color = Color(0xFFE0D2FF), fontSize = 43.sp, fontWeight = FontWeight.ExtraBold)
+        Box(
+            Modifier.size(98.dp).align(Alignment.Center)
+                .background(Color(0x338E70D5), RoundedCornerShape(32.dp))
+        )
+        Box(
+            Modifier.size(72.dp).align(Alignment.TopEnd).offset(x = (-1).dp, y = 1.dp)
+                .background(Color(0x22FFFFFF), RoundedCornerShape(25.dp))
+        )
+        when (tab) {
+            AppTab.TASKS -> {
+                Box(
+                    Modifier.size(width = 58.dp, height = 70.dp).align(Alignment.Center)
+                        .offset(x = (-4).dp, y = 5.dp)
+                        .background(Color(0xFFFFDDA6), RoundedCornerShape(9.dp))
+                        .padding(9.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        repeat(3) { index ->
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Box(Modifier.size(8.dp).background(Color(0xFF8B6BCE), RoundedCornerShape(3.dp)))
+                                Box(Modifier.fillMaxWidth(if (index == 1) 0.72f else 1f).height(4.dp).background(Color(0xFFB7865B), RoundedCornerShape(3.dp)))
+                            }
+                        }
+                    }
+                }
+                Box(Modifier.size(28.dp).align(Alignment.BottomEnd).offset(x = (-2).dp, y = (-4).dp).background(Color(0xFF8E70D5), CircleShape), contentAlignment = Alignment.Center) {
+                    Text("✓", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                }
+            }
+            AppTab.FOCUS -> {
+                Box(Modifier.size(70.dp).background(Color(0xFF211A3E), CircleShape).border(5.dp, Color(0xFFC4A7FF), CircleShape), contentAlignment = Alignment.Center) {
+                    Box(Modifier.width(3.dp).height(22.dp).align(Alignment.TopCenter).offset(y = 13.dp).background(Color(0xFFFFD98A), RoundedCornerShape(2.dp)))
+                    Box(Modifier.width(19.dp).height(3.dp).align(Alignment.CenterEnd).offset(x = (-13).dp).background(Color(0xFFFFD98A), RoundedCornerShape(2.dp)))
+                    Box(Modifier.size(8.dp).background(Color(0xFFFFD98A), CircleShape))
+                }
+            }
+            AppTab.CALENDAR -> {
+                Box(Modifier.size(width = 68.dp, height = 66.dp).background(Color(0xFF211A3E), RoundedCornerShape(12.dp)).padding(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(Modifier.fillMaxWidth().height(8.dp).background(Color(0xFF9B72FF), RoundedCornerShape(4.dp)))
+                        repeat(3) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                repeat(3) { Box(Modifier.weight(1f).height(7.dp).background(Color(0xFFB99AFF), RoundedCornerShape(3.dp))) }
+                            }
+                        }
+                    }
+                }
+            }
+            AppTab.PROFILE -> {
+                Box(Modifier.size(68.dp).background(Color(0xFF211A3E), RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(25.dp).align(Alignment.TopCenter).offset(y = 9.dp).background(Color(0xFFFFDDA6), CircleShape))
+                    Box(Modifier.size(width = 44.dp, height = 24.dp).align(Alignment.BottomCenter).offset(y = (-7).dp).background(Color(0xFFB99AFF), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 8.dp, bottomEnd = 8.dp)))
+                }
+            }
+            AppTab.HOME -> WorkspaceIllustration()
+        }
         Text("✦", modifier = Modifier.align(Alignment.TopEnd).offset(x = (-2).dp, y = 3.dp), color = Color(0xFFFFD98A), fontSize = 17.sp)
     }
 }
