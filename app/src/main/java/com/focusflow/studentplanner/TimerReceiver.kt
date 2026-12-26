@@ -134,6 +134,16 @@ class TimerReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_IMMUTABLE
         )
 
+        val openAppIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val openAppPendingIntent = PendingIntent.getActivity(
+            context,
+            6002,
+            openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = if (
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
         ) {
@@ -158,6 +168,7 @@ class TimerReceiver : BroadcastReceiver() {
                 nextName,
                 actionPendingIntent
             )
+            .setContentIntent(openAppPendingIntent)
             .setAutoCancel(true)
             .build()
 
