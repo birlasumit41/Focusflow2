@@ -100,8 +100,8 @@ private fun performBackVibration(context: Context, confirmation: Boolean = false
     if (!vibrator.hasVibrator()) return
 
     if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-        val timings = if (confirmation) longArrayOf(0, 45, 55, 65) else longArrayOf(0, 45)
-        val amplitudes = if (confirmation) intArrayOf(0, 150, 0, 190) else intArrayOf(0, 170)
+        val timings = if (confirmation) longArrayOf(0, 65, 70, 75) else longArrayOf(0, 60)
+        val amplitudes = if (confirmation) intArrayOf(0, 225, 0, 255) else intArrayOf(0, 230)
         vibrator.vibrate(
             android.os.VibrationEffect.createWaveform(timings, amplitudes, -1)
         )
