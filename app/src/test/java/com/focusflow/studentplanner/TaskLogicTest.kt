@@ -87,4 +87,27 @@ class TaskLogicTest {
     @Test fun taskWithoutReminderIsNeverOverdueEvenWhenTimeIsPositive() {
         assertEquals(false, isTaskOverdue(FocusTask(1L, "No reminder", "Low", false, null), 99_999L))
     }
+
+    @Test fun unsupportedLanguageFallsBackToEnglish() {
+        assertEquals("English", normalizeAppLanguage(null))
+        assertEquals("English", normalizeAppLanguage("French"))
+        assertEquals("English", normalizeAppLanguage(""))
+    }
+
+    @Test fun supportedHindiLanguageIsPreserved() {
+        assertEquals("हिंदी", normalizeAppLanguage("हिंदी"))
+    }
+
+    @Test fun dailySessionGoalDefaultsAndClampsToSupportedRange() {
+        assertEquals(4, normalizeDailySessionGoal(null))
+        assertEquals(1, normalizeDailySessionGoal(0))
+        assertEquals(1, normalizeDailySessionGoal(-10))
+        assertEquals(20, normalizeDailySessionGoal(25))
+        assertEquals(8, normalizeDailySessionGoal(8))
+    }
+
+    @Test fun taskSearchTrimsWhitespaceAndIgnoresCase() {
+        assertEquals("focus flow", normalizeTaskSearch("  FOCUS FLOW  "))
+        assertEquals("", normalizeTaskSearch("   "))
+    }
 }
