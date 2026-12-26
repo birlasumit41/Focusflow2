@@ -2382,6 +2382,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 } else {
                                     LazyColumn(
                                         modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
+                                        contentPadding = PaddingValues(vertical = 4.dp),
                                         verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
                                         items(visibleTasks, key = { it.id }) { task ->
@@ -3033,13 +3034,19 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             val selectedDayEnd = (selectedDay.clone() as Calendar).apply {
                                 add(Calendar.DAY_OF_MONTH, 1)
                             }.timeInMillis
-                            val selectedDateTasks = tasks.filter { task ->
-                                val reminder = task.reminderAt
-                                reminder != null && reminder >= selectedDayStart && reminder < selectedDayEnd
-                            }.sortedBy { it.reminderAt }
+                            val selectedDateTasks = remember(tasks, selectedDayStart, selectedDayEnd) {
+                                tasks.filter { task ->
+                                    val reminder = task.reminderAt
+                                    reminder != null && reminder >= selectedDayStart && reminder < selectedDayEnd
+                                }.sortedBy { it.reminderAt }
+                            }
                             val dateLabel = java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", java.util.Locale.getDefault()).format(selectedDay.time)
-                            val selectedDayCompleted = selectedDateTasks.count { it.done }
-                            val selectedDayProgress = if (selectedDateTasks.isEmpty()) 0f else selectedDayCompleted.toFloat() / selectedDateTasks.size
+                            val selectedDayCompleted = remember(selectedDateTasks) {
+                                selectedDateTasks.count { it.done }
+                            }
+                            val selectedDayProgress = remember(selectedDateTasks, selectedDayCompleted) {
+                                if (selectedDateTasks.isEmpty()) 0f else selectedDayCompleted.toFloat() / selectedDateTasks.size
+                            }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(22.dp),
