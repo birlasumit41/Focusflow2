@@ -52,3 +52,39 @@ class TaskLogicTest {
     }
 
 }
+
+    @Test fun emptyTaskListRemainsEmptyAfterSorting() {
+        assertEquals(emptyList<FocusTask>(), sortTasksByPriority(emptyList()))
+    }
+
+    @Test fun singleTaskRemainsUnchangedAfterSorting() {
+        val task = FocusTask(10L, "Only task", "Medium", false)
+        assertEquals(listOf(task), sortTasksByPriority(listOf(task)))
+    }
+
+    @Test fun equalPriorityTasksKeepTheirOriginalOrder() {
+        val tasks = listOf(
+            FocusTask(1L, "First", "High", false),
+            FocusTask(2L, "Second", " high ", false),
+            FocusTask(3L, "Third", "HIGH", false)
+        )
+        assertEquals(listOf(1L, 2L, 3L), sortTasksByPriority(tasks).map { it.id })
+    }
+
+    @Test fun unknownPriorityIsSortedAfterKnownPriorities() {
+        val tasks = listOf(
+            FocusTask(1L, "Unknown", "Urgent", false),
+            FocusTask(2L, "Low", "Low", false),
+            FocusTask(3L, "High", "High", false)
+        )
+        assertEquals(listOf(3L, 1L, 2L), sortTasksByPriority(tasks).map { it.id })
+    }
+
+    @Test fun taskIsNotOverdueAtTheExactReminderTime() {
+        val now = 5_000L
+        assertEquals(false, isTaskOverdue(FocusTask(1L, "Due now", "Medium", false, now), now))
+    }
+
+    @Test fun taskWithoutReminderIsNeverOverdueEvenWhenTimeIsPositive() {
+        assertEquals(false, isTaskOverdue(FocusTask(1L, "No reminder", "Low", false, null), 99_999L))
+    }
