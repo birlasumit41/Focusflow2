@@ -667,7 +667,8 @@ private fun FocusTimerReadout(
     initialSeconds: Long,
     isRunning: Boolean,
     endTime: Long,
-    totalSeconds: Long
+    totalSeconds: Long,
+    appLanguage: String
 ) {
     val timerMotion = rememberInfiniteTransition(label = "focusTimerPulse")
     val haloScale by timerMotion.animateFloat(
@@ -2872,7 +2873,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         initialSeconds = secondsLeft,
                                         isRunning = isRunning,
                                         endTime = endTime,
-                                        totalSeconds = if (isBreak) customBreak else customFocus
+                                        totalSeconds = if (isBreak) customBreak else customFocus,
+                                        appLanguage = appLanguage
                                     )
                                     Spacer(Modifier.height(14.dp))
                                     val sessionTotal = (if (isBreak) customBreak else customFocus).coerceAtLeast(1L)
