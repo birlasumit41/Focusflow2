@@ -110,4 +110,31 @@ class TaskLogicTest {
         assertEquals("focus flow", normalizeTaskSearch("  FOCUS FLOW  "))
         assertEquals("", normalizeTaskSearch("   "))
     }
+
+    @Test fun taskTitleNormalizationTrimsCollapsesWhitespaceAndLimitsLength() {
+        assertEquals("Plan weekly review", normalizeTaskTitle("  Plan   weekly  review  "))
+        assertEquals(80, normalizeTaskTitle("x".repeat(100)).length)
+        assertEquals("", normalizeTaskTitle("   "))
+    }
+
+    @Test fun duplicateTaskDetectionIgnoresCaseAndExtraWhitespace() {
+        val tasks = listOf(FocusTask(1L, "Plan weekly review", "High", false))
+        assertEquals(true, hasDuplicateTaskTitle(tasks, "  PLAN   WEEKLY REVIEW "))
+        assertEquals(false, hasDuplicateTaskTitle(tasks, "Plan next week"))
+        assertEquals(false, hasDuplicateTaskTitle(tasks, "plan weekly review", excludingTaskId = 1L))
+    }
+
+    @Test fun savedTaskPriorityFallsBackToMediumForUnsupportedValues() {
+        assertEquals("High", normalizeTaskPriority(" high "))
+        assertEquals("Low", normalizeTaskPriority("LOW"))
+        assertEquals("Medium", normalizeTaskPriority("urgent"))
+        assertEquals("Medium", normalizeTaskPriority(null))
+    }
+
+    @Test fun reminderMustBeStrictlyInTheFuture() {
+        assertEquals(true, isFutureReminder(1_001L, 1_000L))
+        assertEquals(false, isFutureReminder(1_000L, 1_000L))
+        assertEquals(false, isFutureReminder(999L, 1_000L))
+    }
+
 }
