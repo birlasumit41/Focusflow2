@@ -321,9 +321,23 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
+    val heroMotion = rememberInfiniteTransition(label = "tabHeroGlow")
+    val heroGlow by heroMotion.animateFloat(
+        initialValue = 0.68f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1450), repeatMode = RepeatMode.Reverse),
+        label = "tabHeroGlowAlpha"
+    )
+    val heroScale by heroMotion.animateFloat(
+        initialValue = 0.97f,
+        targetValue = 1.035f,
+        animationSpec = infiniteRepeatable(tween(1800), repeatMode = RepeatMode.Reverse),
+        label = "tabHeroGlowScale"
+    )
     Box(modifier = modifier.size(width = 112.dp, height = 104.dp), contentAlignment = Alignment.Center) {
         Box(
             Modifier.size(98.dp).align(Alignment.Center)
+                .graphicsLayer { alpha = heroGlow; scaleX = heroScale; scaleY = heroScale }
                 .background(Color(0x338E70D5), RoundedCornerShape(32.dp))
         )
         Box(
