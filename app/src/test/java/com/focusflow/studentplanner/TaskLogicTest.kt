@@ -143,4 +143,11 @@ class TaskLogicTest {
         assertEquals("Settings", localizedUiText("English", "Settings", "सेटिंग्स"))
         assertEquals("Settings", localizedUiText("French", "Settings", "सेटिंग्स"))
     }
+    @Test fun priorityLabelsTranslateWithoutChangingStoredValues() {
+        assertEquals("उच्च", localizedPriorityLabel("High", "हिंदी"))
+        assertEquals("मध्यम", localizedPriorityLabel("Medium", "हिंदी"))
+        assertEquals("कम", localizedPriorityLabel("Low", "हिंदी"))
+        assertEquals("High", localizedPriorityLabel("High", "English"))
+        assertEquals("मध्यम", localizedPriorityLabel("urgent", "हिंदी"))
+    }
 }
