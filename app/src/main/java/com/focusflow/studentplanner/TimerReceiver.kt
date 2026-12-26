@@ -90,6 +90,8 @@ class TimerReceiver : BroadcastReceiver() {
                         scheduleAlarm(context, newEnd)
                     }
                 }
+            } catch (error: Exception) {
+                android.util.Log.e("FocusFlowReceiver", "Background notification task failed", error)
             } finally {
                 pendingResult.finish()
             }
