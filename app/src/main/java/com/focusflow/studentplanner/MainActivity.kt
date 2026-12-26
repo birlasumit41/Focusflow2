@@ -1211,7 +1211,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         label = "navigationLabelSize"
                     )
                     Text(
-                        tab.title,
+                        localizedUiText(
+                            appLanguage,
+                            tab.title,
+                            when (tab) {
+                                AppTab.HOME -> "होम"
+                                AppTab.TASKS -> "कार्य"
+                                AppTab.FOCUS -> "फोकस"
+                                AppTab.CALENDAR -> "कैलेंडर"
+                                AppTab.PROFILE -> "प्रोफ़ाइल"
+                            }
+                        ),
                         fontSize = labelSize.sp,
                         fontWeight = if (selectedTab == tab) FontWeight.SemiBold else FontWeight.Medium
                     )
