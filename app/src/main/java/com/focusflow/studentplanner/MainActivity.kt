@@ -1508,10 +1508,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     !showClearCompletedConfirm
             ) { page ->
                 val pageTab = AppTab.values()[page]
-                // Let HorizontalPager handle page movement natively. Avoiding
-                // an extra graphics layer on each full-screen tab reduces GPU
-                // work during swipes and helps prevent flicker on mid-range phones.
-                val pageMotion = Modifier
+                // A restrained depth transition makes every tab swipe visible
+                // without adding a heavy shadow or a second animation system.
+                val pageMotion = Modifier.graphicsLayer {
+                    val pageOffset = (pagerState.currentPage - page) +
+                        pagerState.currentPageOffsetFraction
+                    val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
+                    val pageProgress = 1f - distance
+                    alpha = 0.94f + (0.06f * pageProgress)
+                    scaleX = 0.985f + (0.015f * pageProgress)
+                    scaleY = 0.985f + (0.015f * pageProgress)
+                }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
     AlertDialog(
