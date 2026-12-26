@@ -378,7 +378,7 @@ private fun StatCard(
 ) {
     Card(
         modifier = modifier.animateContentSize(),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = cardColor)
     ) {
         Column(
@@ -1399,7 +1399,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     Spacer(Modifier.height(8.dp))
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(28.dp),
+                        shape = RoundedCornerShape(22.dp),
                         colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
                     ) {
                         Box(
@@ -1469,7 +1469,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 item {
                     Card(
                         colors = CardDefaults.cardColors(containerColor = Color(0xFF29204B)),
-                        shape = RoundedCornerShape(28.dp),
+                        shape = RoundedCornerShape(22.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(Modifier.padding(22.dp)) {
@@ -1604,7 +1604,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(28.dp),
+                        shape = RoundedCornerShape(22.dp),
                         colors = CardDefaults.cardColors(containerColor = AppCard)
                     ) {
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
@@ -1981,7 +1981,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     } else {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(32.dp),
+                            shape = RoundedCornerShape(28.dp),
                             colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
                         ) {
                             Box(
@@ -2074,7 +2074,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             ).forEach { stat ->
                                 Card(
                                     modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(28.dp),
+                                    shape = RoundedCornerShape(22.dp),
                                     colors = CardDefaults.cardColors(containerColor = AppCard)
                                 ) {
                                     Column(
@@ -2193,7 +2193,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         label = { Text("Search tasks") },
                                         placeholder = { Text("Search by title or priority") },
                                         singleLine = true,
-                                        shape = RoundedCornerShape(28.dp)
+                                        shape = RoundedCornerShape(22.dp)
                                     )
                                     if (taskSearch.isNotEmpty()) {
                                         TextButton(onClick = { taskSearch = "" }) {
@@ -2376,7 +2376,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     label = { Text("Search tasks") },
                                     placeholder = { Text("Search by title or priority") },
                                     singleLine = true,
-                                    shape = RoundedCornerShape(28.dp),
+                                    shape = RoundedCornerShape(22.dp),
                                     trailingIcon = {
                                         TextButton(onClick = { isTaskSearchActive = true }) {
                                             Text("Search", color = AppPurple)
@@ -2392,7 +2392,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 if (tasks.isNotEmpty()) {
                                     Card(
                                         modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(28.dp),
+                                        shape = RoundedCornerShape(22.dp),
                                         colors = CardDefaults.cardColors(containerColor = Color(0xFF262044))
                                     ) {
                                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
@@ -2646,7 +2646,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         AppTab.FOCUS -> {
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(32.dp),
+                                shape = RoundedCornerShape(28.dp),
                                 colors = CardDefaults.cardColors(
                                     containerColor = Color(0xFF262044)
                                 ),
@@ -2887,7 +2887,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }.toSet()
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(28.dp),
+                                shape = RoundedCornerShape(22.dp),
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF262044))
                             ) {
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -2977,7 +2977,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             val selectedDayProgress = if (selectedDateTasks.isEmpty()) 0f else selectedDayCompleted.toFloat() / selectedDateTasks.size
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(28.dp),
+                                shape = RoundedCornerShape(22.dp),
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF262044))
                             ) {
                                 Column(Modifier.padding(22.dp)) {
@@ -3024,7 +3024,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(28.dp),
+                                shape = RoundedCornerShape(22.dp),
                                 colors = CardDefaults.cardColors(containerColor = AppCard)
                             ) {
                                 Column(Modifier.padding(18.dp)) {
@@ -3099,7 +3099,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 selectedDateTasks.forEach { task ->
                                     Card(
                                         modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(28.dp),
+                                        shape = RoundedCornerShape(22.dp),
                                         colors = CardDefaults.cardColors(containerColor = AppCard)
                                     ) {
                                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -3165,7 +3165,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             }
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(28.dp),
+                                shape = RoundedCornerShape(22.dp),
                                 colors = CardDefaults.cardColors(containerColor = Color(0xFF262044))
                             ) {
                                 Column(
