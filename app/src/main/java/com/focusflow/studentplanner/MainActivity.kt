@@ -1253,7 +1253,15 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 key = { page -> AppTab.values()[page].name },
                 // Keep the pager surface on the app's dark canvas so a page
                 // never exposes a bright/white frame while adjacent content moves.
-                modifier = Modifier.fillMaxSize().background(AppBg),
+                modifier = Modifier.fillMaxSize().background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFF101126),
+                            AppBg,
+                            Color(0xFF111020)
+                        )
+                    )
+                ),
                 userScrollEnabled = !showAssistant &&
                     !showCustomTimer &&
                     editingTask == null &&
