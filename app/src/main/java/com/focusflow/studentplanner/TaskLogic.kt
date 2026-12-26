@@ -64,3 +64,7 @@ internal fun normalizeTaskPriority(priority: String?): String = when (
 /** Reminder pickers should only accept a time strictly later than the current time. */
 internal fun isFutureReminder(reminderMillis: Long, nowMillis: Long): Boolean =
     reminderMillis > nowMillis
+
+/** Selects a stable English or Hindi UI label from the saved app language. */
+internal fun localizedUiText(language: String, english: String, hindi: String): String =
+    if (normalizeAppLanguage(language) == "हिंदी") hindi else english
