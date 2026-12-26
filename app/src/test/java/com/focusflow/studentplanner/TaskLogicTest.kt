@@ -51,7 +51,6 @@ class TaskLogicTest {
         assertEquals(false, isTaskOverdue(FocusTask(5L, "No reminder", "High", false, null), now))
     }
 
-}
 
     @Test fun emptyTaskListRemainsEmptyAfterSorting() {
         assertEquals(emptyList<FocusTask>(), sortTasksByPriority(emptyList()))
@@ -88,3 +87,4 @@ class TaskLogicTest {
     @Test fun taskWithoutReminderIsNeverOverdueEvenWhenTimeIsPositive() {
         assertEquals(false, isTaskOverdue(FocusTask(1L, "No reminder", "Low", false, null), 99_999L))
     }
+}
