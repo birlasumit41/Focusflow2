@@ -68,7 +68,7 @@ class TimerReceiver : BroadcastReceiver() {
                             }
                         }
 
-                        completedBreak?.let { showNotification(context, it) }
+                        completedBreak?.let { showNotification(context, it, normalizeAppLanguage(saved[APP_LANGUAGE])) }
                     }
 
                     "START_NEXT" -> {
@@ -98,8 +98,10 @@ class TimerReceiver : BroadcastReceiver() {
 
     private fun showNotification(
         context: Context,
-        completedBreak: Boolean
+        completedBreak: Boolean,
+        language: String
     ) {
+        val hindi = language == "हिंदी"
         val channelId = "focusflow_timer"
         val manager = context.getSystemService(
             Context.NOTIFICATION_SERVICE
@@ -108,14 +110,14 @@ class TimerReceiver : BroadcastReceiver() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
-                "Focus Timer",
+                if (hindi) "फोकस टाइमर" else "Focus Timer",
                 NotificationManager.IMPORTANCE_HIGH
             )
             manager.createNotificationChannel(channel)
         }
 
         val nextIsBreak = !completedBreak
-        val nextName = if (nextIsBreak) "Start Break" else "Start Focus"
+        val nextName = if (hindi) { if (nextIsBreak) "ब्रेक शुरू करें" else "फोकस शुरू करें" } else { if (nextIsBreak) "Start Break" else "Start Focus" }
 
         val actionIntent = Intent(
             context, TimerReceiver::class.java
@@ -142,13 +144,14 @@ class TimerReceiver : BroadcastReceiver() {
         }
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(
-                if (completedBreak) "Break Complete!" else "Focus Complete!"
+                if (hindi) { if (completedBreak) "ब्रेक पूरा हुआ!" else "फोकस पूरा हुआ!" } else { if (completedBreak) "Break Complete!" else "Focus Complete!" }
             )
             .setContentText(
-                if (completedBreak)
-                    "Ready to focus again?"
-                else
-                    "Great work! Time for a break."
+                if (hindi) {
+                    if (completedBreak) "फिर से फोकस करने के लिए तैयार?" else "बहुत अच्छा! अब थोड़ा ब्रेक लें।"
+                } else {
+                    if (completedBreak) "Ready to focus again?" else "Great work! Time for a break."
+                }
             )
             .addAction(
                 android.R.drawable.ic_media_play,
