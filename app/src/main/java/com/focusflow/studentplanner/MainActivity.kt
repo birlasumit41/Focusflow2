@@ -17,6 +17,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.infiniteRepeatable
@@ -2723,11 +2724,31 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
                                         items(visibleTasks, key = { it.id }) { task ->
+                                            val taskSurface by animateColorAsState(
+                                                targetValue = if (task.done) Color(0xFF202A35) else AppCard,
+                                                animationSpec = tween(280),
+                                                label = "taskSurfaceColor"
+                                            )
+                                            val taskTitleColor by animateColorAsState(
+                                                targetValue = if (task.done) AppMuted else Color.White,
+                                                animationSpec = tween(220),
+                                                label = "taskTitleColor"
+                                            )
+                                            val taskPriorityColor = when (task.priority) {
+                                                "High" -> Color(0xFFFF8585)
+                                                "Medium" -> Color(0xFFFFC66D)
+                                                else -> Color(0xFF75D6B0)
+                                            }
+                                            val taskBorderColor by animateColorAsState(
+                                                targetValue = if (task.done) Color(0xFF75D6B0).copy(alpha = 0.28f) else taskPriorityColor.copy(alpha = 0.32f),
+                                                animationSpec = tween(260),
+                                                label = "taskBorderColor"
+                                            )
                                             Card(
-                                            colors = CardDefaults.cardColors(
-                                                containerColor = if (task.done) Color(0xFF202A35) else AppCard
-                                            ),
-                                            modifier = Modifier.fillMaxWidth(),
+                                            colors = CardDefaults.cardColors(containerColor = taskSurface),
+                                            modifier = Modifier.fillMaxWidth()
+                                                .animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+                                                .border(1.dp, taskBorderColor, RoundedCornerShape(22.dp)),
                                             shape = RoundedCornerShape(22.dp)
                                         ) {
                                             Column(
@@ -2754,7 +2775,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                     Column(Modifier.weight(1f)) {
                                                         Text(
                                                             task.title,
-                                                            color = if (task.done) AppMuted else Color.White,
+                                                            color = taskTitleColor,
                                                             fontWeight = FontWeight.SemiBold,
                                                             style = MaterialTheme.typography.bodyLarge,
                                                             maxLines = 2,
@@ -2763,11 +2784,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                         Spacer(Modifier.height(3.dp))
                                                         Text(
                                                             if (task.done) "✓ COMPLETED" else "● ${task.priority} priority",
-                                                            color = if (task.done) Color(0xFF75D6B0) else when (task.priority) {
-                                                                "High" -> Color(0xFFFF8585)
-                                                                "Medium" -> Color(0xFFFFC66D)
-                                                                else -> Color(0xFF75D6B0)
-                                                            },
+                                                            color = if (task.done) Color(0xFF75D6B0) else taskPriorityColor,
                                                             style = MaterialTheme.typography.labelSmall,
                                                             fontWeight = FontWeight.SemiBold
                                                         )
