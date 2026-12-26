@@ -68,3 +68,14 @@ internal fun isFutureReminder(reminderMillis: Long, nowMillis: Long): Boolean =
 /** Selects a stable English or Hindi UI label from the saved app language. */
 internal fun localizedUiText(language: String, english: String, hindi: String): String =
     if (normalizeAppLanguage(language) == "हिंदी") hindi else english
+
+/** Shows translated priority labels without changing the stored English priority values. */
+internal fun localizedPriorityLabel(priority: String, language: String): String {
+    val normalized = normalizeTaskPriority(priority)
+    if (normalizeAppLanguage(language) != "हिंदी") return normalized
+    return when (normalized) {
+        "High" -> "उच्च"
+        "Low" -> "कम"
+        else -> "मध्यम"
+    }
+}
