@@ -33,3 +33,34 @@ internal fun normalizeDailySessionGoal(goal: Int?): Int =
 internal fun normalizeTaskSearch(query: String): String =
     query.trim().lowercase(java.util.Locale.ROOT)
 
+
+/** Trims task titles, collapses repeated whitespace, and enforces the UI's 80-character limit. */
+internal fun normalizeTaskTitle(title: String): String =
+    title.trim().replace(Regex("\\s+"), " ").take(80)
+
+/** Treats title duplicates consistently across case and extra whitespace. */
+internal fun hasDuplicateTaskTitle(
+    tasks: List<FocusTask>,
+    title: String,
+    excludingTaskId: Long? = null
+): Boolean {
+    val normalized = normalizeTaskTitle(title).lowercase(java.util.Locale.ROOT)
+    if (normalized.isEmpty()) return false
+    return tasks.any { task ->
+        task.id != excludingTaskId &&
+            normalizeTaskTitle(task.title).lowercase(java.util.Locale.ROOT) == normalized
+    }
+}
+
+/** Only supported priorities are retained; unexpected saved values become Medium. */
+internal fun normalizeTaskPriority(priority: String?): String = when (
+    priority?.trim()?.lowercase(java.util.Locale.ROOT)
+) {
+    "high" -> "High"
+    "low" -> "Low"
+    else -> "Medium"
+}
+
+/** Reminder pickers should only accept a time strictly later than the current time. */
+internal fun isFutureReminder(reminderMillis: Long, nowMillis: Long): Boolean =
+    reminderMillis > nowMillis
