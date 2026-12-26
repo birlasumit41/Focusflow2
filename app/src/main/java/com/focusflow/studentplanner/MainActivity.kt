@@ -17,6 +17,9 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
@@ -380,15 +383,28 @@ private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
 }
 @Composable
 private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
+    val floatMotion = rememberInfiniteTransition(label = "workspaceFloat")
+    val floatY by floatMotion.animateFloat(
+        initialValue = -5f,
+        targetValue = 5f,
+        animationSpec = infiniteRepeatable(tween(1900), repeatMode = RepeatMode.Reverse),
+        label = "workspaceFloatY"
+    )
+    val sparkle by floatMotion.animateFloat(
+        initialValue = 0.55f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(850), repeatMode = RepeatMode.Reverse),
+        label = "workspaceSparkle"
+    )
     Box(
         modifier = modifier.size(width = 116.dp, height = 132.dp),
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
-                .align(Alignment.BottomEnd)
+                 .align(Alignment.BottomEnd)
                 .size(width = 100.dp, height = 68.dp)
-                .offset(x = 2.dp, y = (-4).dp)
+                .offset(x = 2.dp, y = (floatY - 4).dp)
                 .background(Color(0xFF8B6BCE), RoundedCornerShape(12.dp))
         )
         Box(
@@ -426,7 +442,7 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
         }
         Text(
             "✦",
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-5).dp, y = 1.dp),
+            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-5).dp, y = (floatY * 0.7f).dp).graphicsLayer { alpha = sparkle; scaleX = 0.88f + sparkle * 0.12f; scaleY = 0.88f + sparkle * 0.12f },
             color = Color(0xFFFFD98A),
             fontSize = 23.sp
         )
@@ -592,6 +608,19 @@ private fun FocusTimerReadout(
     endTime: Long,
     totalSeconds: Long
 ) {
+    val timerMotion = rememberInfiniteTransition(label = "focusTimerPulse")
+    val haloScale by timerMotion.animateFloat(
+        initialValue = 0.94f,
+        targetValue = 1.06f,
+        animationSpec = infiniteRepeatable(tween(1250), repeatMode = RepeatMode.Reverse),
+        label = "timerHaloScale"
+    )
+    val haloAlpha by timerMotion.animateFloat(
+        initialValue = 0.10f,
+        targetValue = 0.28f,
+        animationSpec = infiniteRepeatable(tween(1250), repeatMode = RepeatMode.Reverse),
+        label = "timerHaloAlpha"
+    )
     var displayedSeconds by remember { mutableLongStateOf(initialSeconds) }
     LaunchedEffect(isRunning, endTime, initialSeconds) {
         if (!isRunning) {
@@ -606,7 +635,16 @@ private fun FocusTimerReadout(
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(modifier = Modifier.size(236.dp), contentAlignment = Alignment.Center) {
-            val timerProgress = if (totalSeconds > 0L) (displayedSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f) else 0f
+            Box(
+                Modifier.size(220.dp).graphicsLayer { scaleX = haloScale; scaleY = haloScale; alpha = haloAlpha }
+                    .background(Color(0xFFB99AFF), CircleShape)
+            )
+            val rawTimerProgress = if (totalSeconds > 0L) (displayedSeconds.toFloat() / totalSeconds.toFloat()).coerceIn(0f, 1f) else 0f
+            val timerProgress by animateFloatAsState(
+                targetValue = rawTimerProgress,
+                animationSpec = tween(durationMillis = 700),
+                label = "timerRingProgress"
+            )
             CircularProgressIndicator(
                 progress = { timerProgress },
                 modifier = Modifier.fillMaxSize(),
@@ -615,13 +653,18 @@ private fun FocusTimerReadout(
                 trackColor = Color(0xFF40345E)
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    "%02d:%02d".format(displayedSeconds / 60, displayedSeconds % 60),
+                androidx.compose.animation.AnimatedContent(
+                    targetState = "%02d:%02d".format(displayedSeconds / 60, displayedSeconds % 60),
+                    label = "timerDigitTransition"
+                ) { timerText ->
+                    Text(
+                    timerText,
                     style = MaterialTheme.typography.displayMedium,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
                     letterSpacing = 1.sp
-                )
+                    )
+                }
                 Text(if (isRunning) "IN PROGRESS" else "READY WHEN YOU ARE", color = AppMuted, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
             }
         }
