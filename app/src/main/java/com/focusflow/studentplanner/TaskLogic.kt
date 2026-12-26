@@ -31,7 +31,7 @@ internal fun normalizeDailySessionGoal(goal: Int?): Int =
 
 /** Normalize task search consistently regardless of device locale. */
 internal fun normalizeTaskSearch(query: String): String =
-    query.trim().lowercase(java.util.Locale.ROOT)
+    query.trim().replace(Regex("\\s+"), " ").lowercase(java.util.Locale.ROOT)
 
 
 /** Trims task titles, collapses repeated whitespace, and enforces the UI's 80-character limit. */
