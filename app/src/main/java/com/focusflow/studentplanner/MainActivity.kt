@@ -595,6 +595,7 @@ fun FocusFlowApp() {
     val hapticFeedback = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val preferences by context.dataStore.data.collectAsState(initial = emptyPreferences())
+    val appLanguage = normalizeAppLanguage(preferences[APP_LANGUAGE])
     val appHapticsEnabled = preferences[APP_HAPTICS] ?: true
     val dailySessionGoal = normalizeDailySessionGoal(preferences[DAILY_SESSION_GOAL])
 
@@ -702,7 +703,6 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 )
 }
 
-    val appLanguage = normalizeAppLanguage(preferences[APP_LANGUAGE])
     var showSettingsDialog by remember { mutableStateOf(false) }
 
     // Preserve the user's saved order. The "Priority first" control in
