@@ -693,7 +693,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         )
         android.widget.Toast.makeText(
             context,
-            "Reminder set. Delivery time may be slightly delayed.",
+            localizedUiText(
+                appLanguage,
+                "Reminder set. Delivery time may be slightly delayed.",
+                "रिमाइंडर सेट है। सूचना थोड़ी देर से आ सकती है।"
+            ),
             android.widget.Toast.LENGTH_LONG
         ).show()
     }
