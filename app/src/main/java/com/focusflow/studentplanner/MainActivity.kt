@@ -1334,7 +1334,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 state = pagerState,
                 // Keep the neighboring tabs composed so the first swipe does not
                 // have to wait for a full page composition while the gesture is moving.
-                beyondViewportPageCount = 1,
+                beyondViewportPageCount = 2,
                 pageSpacing = 0.dp,
                 key = { page -> AppTab.values()[page].name },
                 // Keep the pager surface on the app's dark canvas so a page
@@ -1363,9 +1363,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         pagerState.currentPageOffsetFraction
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     val pageProgress = 1f - distance
-                    alpha = 0.90f + (0.10f * pageProgress)
-                    scaleX = 0.972f + (0.028f * pageProgress)
-                    scaleY = 0.972f + (0.028f * pageProgress)
+                    alpha = 0.94f + (0.06f * pageProgress)
+                    scaleX = 0.985f + (0.015f * pageProgress)
+                    scaleY = 0.985f + (0.015f * pageProgress)
+                    translationX = pageOffset * size.width * 0.025f
+                    cameraDistance = 28f * density
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
