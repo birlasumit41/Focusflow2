@@ -45,7 +45,7 @@ jobs:
   emulator-smoke:
     name: Android emulator launch smoke test
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     needs: build
     steps:
       - name: Checkout repository
@@ -77,10 +77,10 @@ jobs:
           force-avd-creation: true
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          boot-timeout: 900
-          cores: 2
-          ram-size: 2048M
-          heap-size: 512M
+          boot-timeout: 1200
+          cores: 4
+          ram-size: 4096M
+          heap-size: 1024M
           script: |
             set -eu
             adb install -r app/build/outputs/apk/debug/app-debug.apk
