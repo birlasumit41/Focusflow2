@@ -1097,11 +1097,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             )
                             Text(
                                 when (selectedTab) {
-                                    AppTab.HOME -> "Your day, organized"
-                                    AppTab.TASKS -> "Turn plans into progress"
-                                    AppTab.FOCUS -> "Protect your focus time"
-                                    AppTab.CALENDAR -> "See what is coming up"
-                                    AppTab.PROFILE -> "Your productivity overview"
+                                    AppTab.HOME -> localizedUiText(appLanguage, "Your day, organized", "आपका दिन, व्यवस्थित")
+                                    AppTab.TASKS -> localizedUiText(appLanguage, "Turn plans into progress", "योजनाओं को प्रगति में बदलें")
+                                    AppTab.FOCUS -> localizedUiText(appLanguage, "Protect your focus time", "अपने फोकस समय को सुरक्षित रखें")
+                                    AppTab.CALENDAR -> localizedUiText(appLanguage, "See what is coming up", "आने वाले काम देखें")
+                                    AppTab.PROFILE -> localizedUiText(appLanguage, "Your productivity overview", "आपकी उत्पादकता का सारांश")
                                 },
                                 modifier = Modifier.animateContentSize(),
                                 color = AppMuted,
@@ -1117,10 +1117,10 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     isTaskSearchActive = true
                                 }
                             ) {
-                                Icon(Icons.Filled.Search, contentDescription = "Search tasks", tint = AppPurple)
+                                Icon(Icons.Filled.Search, contentDescription = localizedUiText(appLanguage, "Search tasks", "कार्य खोजें"), tint = AppPurple)
                             }
                             IconButton(onClick = { showAssistant = true }) {
-                                Text("✦", fontSize = 22.sp, color = AppPurple)
+                                Text("✦", fontSize = 22.sp, color = AppPurple, modifier = Modifier.semantics { contentDescription = localizedUiText(appLanguage, "Open assistant", "सहायक खोलें") })
                             }
                         }
                     },
@@ -2951,7 +2951,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     lineHeight = 36.sp
                                 )
                                 Text(
-                                    java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(
+                                    java.text.SimpleDateFormat("MMMM yyyy", if (appLanguage == "हिंदी") java.util.Locale("hi", "IN") else java.util.Locale.getDefault()).format(
                                         Calendar.getInstance().apply { timeInMillis = calendarDateMillis }.time
                                     ),
                                     color = Color(0xFFC9B7F5),
@@ -2967,7 +2967,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 set(Calendar.MILLISECOND, 0)
                             }
                             val monthCalendar = (selectedDay.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, 1) }
-                            val monthTitle = java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault()).format(monthCalendar.time)
+                            val monthTitle = java.text.SimpleDateFormat("MMMM yyyy", if (appLanguage == "हिंदी") java.util.Locale("hi", "IN") else java.util.Locale.getDefault()).format(monthCalendar.time)
                             val firstWeekday = (monthCalendar.get(Calendar.DAY_OF_WEEK) - monthCalendar.firstDayOfWeek + 7) % 7
                             val daysInMonth = monthCalendar.getActualMaximum(Calendar.DAY_OF_MONTH)
                             val daysWithReminders = remember(tasks, calendarDateMillis) {
@@ -3001,7 +3001,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                         }
                                     }
                                     Row {
-                                        listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa").forEach { day ->
+                                        (if (appLanguage == "हिंदी") listOf("रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि") else listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")).forEach { day ->
                                             Text(day, modifier = Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = AppMuted, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
                                         }
                                     }
