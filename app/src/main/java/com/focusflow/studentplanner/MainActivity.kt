@@ -626,7 +626,7 @@ fun FocusFlowApp() {
             exitBackPressedOnce = true
             android.widget.Toast.makeText(
                 context,
-                "Press back again to exit",
+                localizedUiText(appLanguage, "Press back again to exit", "बाहर निकलने के लिए फिर से बैक दबाएँ"),
                 android.widget.Toast.LENGTH_SHORT
             ).show()
         }
@@ -724,6 +724,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         if (selectedTab != AppTab.TASKS) {
             isTaskSearchActive = false
             taskSearch = ""
+            taskFilter = "All"
+            sortHighPriorityFirst = false
         }
     }
 
@@ -739,10 +741,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     var calendarDateMillis by remember { mutableLongStateOf(Calendar.getInstance().timeInMillis) }
     var currentTimeTick by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(30_000L)
-            currentTimeTick = System.currentTimeMillis()
+    // Refresh the overdue filter only while it is visible. This avoids
+    // waking the screen every 30 seconds when the user is on other tabs.
+    LaunchedEffect(selectedTab, taskFilter) {
+        if (selectedTab == AppTab.TASKS && taskFilter == "Overdue") {
+            while (true) {
+                delay(30_000L)
+                currentTimeTick = System.currentTimeMillis()
+            }
         }
     }
     var assistantDraft by remember { mutableStateOf("") }
@@ -1021,7 +1027,17 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
         AppTab.values().forEach { tab ->
             NavigationBarItem(
                 modifier = Modifier.semantics {
-                    contentDescription = "${tab.title} tab"
+                    contentDescription = localizedUiText(
+                        appLanguage,
+                        "${tab.title} tab",
+                        when (tab) {
+                            AppTab.HOME -> "होम टैब"
+                            AppTab.TASKS -> "कार्य टैब"
+                            AppTab.FOCUS -> "फोकस टैब"
+                            AppTab.CALENDAR -> "कैलेंडर टैब"
+                            AppTab.PROFILE -> "प्रोफ़ाइल टैब"
+                        }
+                    )
                 },
                 selected = selectedTab == tab,
                 onClick = {
@@ -2315,10 +2331,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                     )
                                 }
                                 Text(
-                                    "${visibleTasks.size} matching ${if (visibleTasks.size == 1) "task" else "tasks"}",
+                                    if (appLanguage == "हिंदी") {
+                                        "${visibleTasks.size} कार्य मिले"
+                                    } else {
+                                        "${visibleTasks.size} matching ${if (visibleTasks.size == 1) "task" else "tasks"}"
+                                    },
                                     color = AppMuted,
                                     modifier = Modifier.semantics {
-                                        contentDescription = "${visibleTasks.size} ${if (visibleTasks.size == 1) "task" else "tasks"} shown"
+                                        contentDescription = if (appLanguage == "हिंदी") {
+                                            "${visibleTasks.size} कार्य मिले"
+                                        } else {
+                                            "${visibleTasks.size} ${if (visibleTasks.size == 1) "task" else "tasks"} shown"
+                                        }
                                     }
                                 )
                                 if (visibleTasks.isEmpty()) {
