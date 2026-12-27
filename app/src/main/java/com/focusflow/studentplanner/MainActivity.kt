@@ -1363,11 +1363,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         pagerState.currentPageOffsetFraction
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     val pageProgress = 1f - distance
-                    alpha = 0.94f + (0.06f * pageProgress)
-                    scaleX = 0.985f + (0.015f * pageProgress)
-                    scaleY = 0.985f + (0.015f * pageProgress)
-                    translationX = pageOffset * size.width * 0.025f
-                    cameraDistance = 28f * density
+                    alpha = 0.90f + (0.10f * pageProgress)
+                    scaleX = 0.97f + (0.03f * pageProgress)
+                    scaleY = 0.97f + (0.03f * pageProgress)
+                    translationX = pageOffset * size.width * 0.055f
+                    translationY = distance * 2.5f
+                    rotationY = pageOffset * 2.2f
+                    shadowElevation = distance * 10f
+                    cameraDistance = 36f * density
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
