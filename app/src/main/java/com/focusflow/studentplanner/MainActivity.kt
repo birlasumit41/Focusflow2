@@ -1026,7 +1026,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 selected = selectedTab == tab,
                 onClick = {
                     if (selectedTab != tab) {
-                        if (appHapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (appHapticsEnabled) performBackVibration(context)
                         selectedTab = tab
                     }
                 },
