@@ -598,8 +598,8 @@ fun FocusFlowApp() {
     val appHapticsEnabled = preferences[APP_HAPTICS] ?: true
     val dailySessionGoal = normalizeDailySessionGoal(preferences[DAILY_SESSION_GOAL])
 
-    var selectedTab by remember {
-    mutableStateOf(AppTab.HOME)
+    var selectedTab by androidx.compose.runtime.saveable.rememberSaveable {
+        mutableStateOf(AppTab.HOME)
     }
     val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { AppTab.values().size })
     var exitBackPressedOnce by remember { mutableStateOf(false) }
@@ -1334,7 +1334,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                 state = pagerState,
                 // Keep the neighboring tabs composed so the first swipe does not
                 // have to wait for a full page composition while the gesture is moving.
-                beyondViewportPageCount = 2,
+                beyondViewportPageCount = 1,
                 pageSpacing = 0.dp,
                 key = { page -> AppTab.values()[page].name },
                 // Keep the pager surface on the app's dark canvas so a page
@@ -1368,8 +1368,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     scaleY = 0.97f + (0.03f * pageProgress)
                     translationX = pageOffset * size.width * 0.055f
                     translationY = distance * 2.5f
-                    rotationY = pageOffset * 2.2f
-                    shadowElevation = distance * 10f
+                    // Avoid per-frame 3D rotation and shadow rasterization on mid-range phones.
                     cameraDistance = 36f * density
                 }
                 if (pageTab == AppTab.HOME) {
