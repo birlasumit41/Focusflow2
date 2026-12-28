@@ -150,8 +150,6 @@ class TaskLogicTest {
         assertEquals("High", localizedPriorityLabel("High", "English"))
         assertEquals("मध्यम", localizedPriorityLabel("urgent", "हिंदी"))
     }
-}
-
 
     @Test fun focusTimerAcceptsOneToFiveHoursOnly() {
         assertEquals(true, isValidFocusDurationMinutes(1L))
@@ -170,3 +168,5 @@ class TaskLogicTest {
         assertEquals(false, isValidBreakDurationMinutes(0L))
         assertEquals(false, isValidBreakDurationMinutes(61L))
     }
+
+}
