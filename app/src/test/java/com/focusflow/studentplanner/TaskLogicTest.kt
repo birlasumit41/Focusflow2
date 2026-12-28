@@ -151,3 +151,21 @@ class TaskLogicTest {
         assertEquals("मध्यम", localizedPriorityLabel("urgent", "हिंदी"))
     }
 }
+
+
+    @Test fun completedTasksDoNotRestoreReminders() {
+        assertEquals(false, shouldRestoreTaskReminder(true, 2_000L, 1L, 1_000L))
+    }
+
+    @Test fun deletedOrInvalidTaskIdsDoNotRestoreReminders() {
+        assertEquals(false, shouldRestoreTaskReminder(false, 2_000L, 0L, 1_000L))
+    }
+
+    @Test fun expiredAndDueNowRemindersAreNotRestored() {
+        assertEquals(false, shouldRestoreTaskReminder(false, 999L, 1L, 1_000L))
+        assertEquals(false, shouldRestoreTaskReminder(false, 1_000L, 1L, 1_000L))
+    }
+
+    @Test fun futureReminderForPendingTaskIsRestored() {
+        assertEquals(true, shouldRestoreTaskReminder(false, 1_001L, 1L, 1_000L))
+    }
