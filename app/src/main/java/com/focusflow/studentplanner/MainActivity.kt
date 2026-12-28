@@ -37,12 +37,9 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.HomeRounded
-import androidx.compose.material.icons.filled.ChecklistRounded
-import androidx.compose.material.icons.filled.TimerRounded
-import androidx.compose.material.icons.filled.CalendarMonthRounded
-import androidx.compose.material.icons.filled.AccountCircleRounded
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -1071,11 +1068,11 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     ) {
                         val iconTint = if (selectedTab == tab) AppPurple else AppMuted
                         when (tab) {
-                            AppTab.HOME -> Icon(Icons.Filled.HomeRounded, contentDescription = tab.title, tint = iconTint)
-                            AppTab.TASKS -> Icon(Icons.Filled.ChecklistRounded, contentDescription = tab.title, tint = iconTint)
-                            AppTab.FOCUS -> Icon(Icons.Filled.TimerRounded, contentDescription = tab.title, tint = iconTint)
-                            AppTab.CALENDAR -> Icon(Icons.Filled.CalendarMonthRounded, contentDescription = tab.title, tint = iconTint)
-                            AppTab.PROFILE -> Icon(Icons.Filled.AccountCircleRounded, contentDescription = tab.title, tint = iconTint)
+                            AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title, tint = iconTint)
+                            AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title, tint = iconTint)
+                            AppTab.FOCUS -> Icon(Icons.Filled.AccessTime, contentDescription = tab.title, tint = iconTint)
+                            AppTab.CALENDAR -> Icon(Icons.Filled.CalendarToday, contentDescription = tab.title, tint = iconTint)
+                            AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title, tint = iconTint)
                         }
                     }
                 },
