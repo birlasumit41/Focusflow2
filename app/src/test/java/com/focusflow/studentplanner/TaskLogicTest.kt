@@ -150,9 +150,6 @@ class TaskLogicTest {
         assertEquals("High", localizedPriorityLabel("High", "English"))
         assertEquals("मध्यम", localizedPriorityLabel("urgent", "हिंदी"))
     }
-}
-
-
     @Test fun completedTasksDoNotRestoreReminders() {
         assertEquals(false, shouldRestoreTaskReminder(true, 2_000L, 1L, 1_000L))
     }
@@ -169,3 +166,4 @@ class TaskLogicTest {
     @Test fun futureReminderForPendingTaskIsRestored() {
         assertEquals(true, shouldRestoreTaskReminder(false, 1_001L, 1L, 1_000L))
     }
+}
