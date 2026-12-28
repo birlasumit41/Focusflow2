@@ -79,3 +79,12 @@ internal fun localizedPriorityLabel(priority: String, language: String): String 
         else -> "मध्यम"
     }
 }
+
+
+/** Focus timer accepts 1–300 minutes (up to five hours). */
+internal fun isValidFocusDurationMinutes(minutes: Long?): Boolean =
+    minutes != null && minutes in 1L..300L
+
+/** Break timer accepts 1–60 minutes. */
+internal fun isValidBreakDurationMinutes(minutes: Long?): Boolean =
+    minutes != null && minutes in 1L..60L
