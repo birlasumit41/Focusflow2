@@ -84,6 +84,9 @@ jobs:
           script: |
             set -eu
             adb install -r app/build/outputs/apk/debug/app-debug.apk
+            # Pre-grant the Android 13+ notification permission so the first-run
+            # permission controller does not steal foreground focus in the smoke test.
+            adb shell pm grant com.focusflow.studentplanner android.permission.POST_NOTIFICATIONS
             adb logcat -c
             adb shell am force-stop com.focusflow.studentplanner
             adb shell am start -W -n com.focusflow.studentplanner/.MainActivity
