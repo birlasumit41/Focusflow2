@@ -1303,8 +1303,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     if (
                         focus != null &&
                         breakTime != null &&
-                        focus in 1..300 &&
-                        breakTime in 1..60
+                        isValidFocusDurationMinutes(focus) &&
+                        isValidBreakDurationMinutes(breakTime)
                     ) {
                         scope.launch {
                             context.dataStore.edit {
