@@ -666,7 +666,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
 
     val pendingIntent = PendingIntent.getBroadcast(
         context,
-        task.id.toInt(),
+        task.id.hashCode(),
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
@@ -705,6 +705,18 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     "FocusFlow",
     "Alarm successfully scheduled"
 )
+}
+
+fun cancelReminder(taskId: Long) {
+    val intent = Intent(context, ReminderReceiver::class.java)
+    val pendingIntent = PendingIntent.getBroadcast(
+        context,
+        taskId.hashCode(),
+        intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+    alarmManager.cancel(pendingIntent)
+    pendingIntent.cancel()
 }
 
     var showSettingsDialog by remember { mutableStateOf(false) }
@@ -825,6 +837,35 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
     }
 
     fun saveTasks(updated: List<FocusTask>) {
+        // Keep Android alarms in sync with each task's saved lifecycle.
+        val previousById = tasks.associateBy { it.id }
+        val updatedById = updated.associateBy { it.id }
+
+        tasks.forEach { previous ->
+            val next = updatedById[previous.id]
+            if (
+                previous.reminderAt != null &&
+                (next == null || next.done || next.reminderAt != previous.reminderAt)
+            ) {
+                cancelReminder(previous.id)
+            }
+        }
+
+        updated.forEach { task ->
+            val previous = previousById[task.id]
+            val reminderChangedOrReactivated =
+                previous == null || previous.done || previous.reminderAt != task.reminderAt
+            val reminderAt = task.reminderAt
+            if (
+                !task.done &&
+                reminderChangedOrReactivated &&
+                reminderAt != null &&
+                isFutureReminder(reminderAt, System.currentTimeMillis())
+            ) {
+                scheduleReminder(task, reminderAt)
+            }
+        }
+
         scope.launch {
             context.dataStore.edit {
                 it[TASKS_KEY] = encodeTasks(updated)
