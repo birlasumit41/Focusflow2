@@ -60,14 +60,15 @@ class AlarmRestoreReceiver : BroadcastReceiver() {
                     val task = tasks.optJSONObject(index) ?: continue
                     val reminderAt = task.optLong("reminderAt", 0L)
                     val taskId = task.optLong("id", 0L)
-                    if (reminderAt <= System.currentTimeMillis() || taskId == 0L) continue
+                    val isDone = task.optBoolean("done", false)
+                    if (!shouldRestoreTaskReminder(isDone, reminderAt, taskId, System.currentTimeMillis())) continue
 
                     val reminderIntent = Intent(context, ReminderReceiver::class.java).apply {
                         putExtra("task_title", task.optString("title", "Task Reminder"))
                     }
                     val reminderPending = PendingIntent.getBroadcast(
                         context,
-                        taskId.toInt(),
+                        taskId.hashCode(),
                         reminderIntent,
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                     )

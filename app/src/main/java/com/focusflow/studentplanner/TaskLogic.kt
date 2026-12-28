@@ -79,3 +79,12 @@ internal fun localizedPriorityLabel(priority: String, language: String): String 
         else -> "मध्यम"
     }
 }
+
+
+/** A reminder is restorable only for an existing, unfinished task with a future due time. */
+internal fun shouldRestoreTaskReminder(
+    isDone: Boolean,
+    reminderAtMillis: Long,
+    taskId: Long,
+    nowMillis: Long
+): Boolean = !isDone && taskId != 0L && reminderAtMillis > nowMillis
