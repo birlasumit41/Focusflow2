@@ -37,6 +37,9 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -1066,8 +1069,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         when (tab) {
                             AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title)
                             AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title)
-                            AppTab.FOCUS -> Text("◷", fontSize = 25.sp, modifier = Modifier.semantics { contentDescription = "Focus tab" })
-                            AppTab.CALENDAR -> Text("▦", fontSize = 23.sp, modifier = Modifier.semantics { contentDescription = "Calendar tab" })
+                            AppTab.FOCUS -> Icon(Icons.Filled.AccessTime, contentDescription = "Focus tab", tint = iconTint)
+                            AppTab.CALENDAR -> Icon(Icons.Filled.CalendarToday, contentDescription = "Calendar tab", tint = iconTint)
                             AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title)
                         }
                     }
@@ -1140,7 +1143,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                 Icon(Icons.Filled.Search, contentDescription = localizedUiText(appLanguage, "Search tasks", "कार्य खोजें"), tint = AppPurple)
                             }
                             IconButton(onClick = { showAssistant = true }) {
-                                Text("✦", fontSize = 22.sp, color = AppPurple, modifier = Modifier.semantics { contentDescription = localizedUiText(appLanguage, "Open assistant", "सहायक खोलें") })
+                                Icon(Icons.Filled.AutoAwesome, contentDescription = localizedUiText(appLanguage, "Open assistant", "सहायक खोलें"), tint = AppPurple, modifier = Modifier.size(22.dp))
                             }
                         }
                     },
@@ -1747,7 +1750,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                             horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             Box(Modifier.size(54.dp).background(Color(0xFF35285B), RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
-                                Text("◷", color = Color(0xFFC4A7FF), fontSize = 34.sp)
+                                Icon(Icons.Filled.AccessTime, contentDescription = null, tint = Color(0xFFC4A7FF), modifier = Modifier.size(34.dp))
                             }
                             Column(Modifier.weight(1f)) {
                                 Text(localizedUiText(appLanguage, "FOCUS SNAPSHOT", "फोकस सारांश"), color = Color(0xFFC4A7FF), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, style = MaterialTheme.typography.labelSmall)
@@ -2362,7 +2365,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 modifier = Modifier.fillMaxWidth().padding(24.dp),
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
-                                                Text("✦", color = Color(0xFFB99AFF), fontSize = 42.sp)
+                                                Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color(0xFFB99AFF), modifier = Modifier.size(42.dp))
                                                 Spacer(Modifier.height(10.dp))
                                                 Text(
                                                     "A fresh start begins here",
