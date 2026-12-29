@@ -37,6 +37,9 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -1063,12 +1066,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         },
                         contentAlignment = Alignment.Center
                     ) {
+                        val iconTint = if (selectedTab == tab) AppPurple else AppMuted
                         when (tab) {
-                            AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title)
-                            AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title)
-                            AppTab.FOCUS -> Text("◷", fontSize = 25.sp, modifier = Modifier.semantics { contentDescription = "Focus tab" })
-                            AppTab.CALENDAR -> Text("▦", fontSize = 23.sp, modifier = Modifier.semantics { contentDescription = "Calendar tab" })
-                            AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title)
+                            AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title, tint = iconTint)
+                            AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title, tint = iconTint)
+                            AppTab.FOCUS -> Icon(Icons.Filled.AccessTime, contentDescription = tab.title, tint = iconTint)
+                            AppTab.CALENDAR -> Icon(Icons.Filled.CalendarToday, contentDescription = tab.title, tint = iconTint)
+                            AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title, tint = iconTint)
                         }
                     }
                 },
@@ -2362,7 +2366,7 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                                                 modifier = Modifier.fillMaxWidth().padding(24.dp),
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
-                                                Text("✦", color = Color(0xFFB99AFF), fontSize = 42.sp)
+                                                Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color(0xFFB99AFF), modifier = Modifier.size(42.dp))
                                                 Spacer(Modifier.height(10.dp))
                                                 Text(
                                                     "A fresh start begins here",
