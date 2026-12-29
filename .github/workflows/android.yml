@@ -86,7 +86,26 @@ jobs:
           heap-size: 1024M
           script: |
             set -eu
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            # GitHub-hosted emulators can briefly drop the package service immediately
+            # after boot. Wait for ADB and retry transient install failures before failing.
+            adb wait-for-device
+            adb shell getprop sys.boot_completed | grep -q "1"
+            install_ok=false
+            for attempt in 1 2 3; do
+              if adb shell cmd package list packages >/dev/null && adb install --no-streaming -r app/build/outputs/apk/debug/app-debug.apk; then
+                install_ok=true
+                break
+              fi
+              echo "APK install attempt ${attempt} failed; restarting ADB and retrying..."
+              adb kill-server || true
+              adb start-server
+              adb wait-for-device
+              sleep 5
+            done
+            if [ "$install_ok" != "true" ]; then
+              echo "APK installation failed after 3 attempts."
+              exit 1
+            fi
             # Pre-grant the Android 13+ notification permission so the first-run
             # permission controller does not steal foreground focus in the smoke test.
             adb shell pm grant com.focusflow.studentplanner android.permission.POST_NOTIFICATIONS
