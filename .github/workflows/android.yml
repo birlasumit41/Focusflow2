@@ -92,7 +92,7 @@ jobs:
             adb shell getprop sys.boot_completed | grep -q "1"
             install_ok=false
             for attempt in 1 2 3; do
-              if adb install -r app/build/outputs/apk/debug/app-debug.apk; then
+              if adb shell cmd package list packages >/dev/null && adb install --no-streaming -r app/build/outputs/apk/debug/app-debug.apk; then
                 install_ok=true
                 break
               fi
