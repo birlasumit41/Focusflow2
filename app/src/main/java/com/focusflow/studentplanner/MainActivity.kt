@@ -1069,8 +1069,8 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         when (tab) {
                             AppTab.HOME -> Icon(Icons.Filled.Home, contentDescription = tab.title)
                             AppTab.TASKS -> Icon(Icons.Filled.List, contentDescription = tab.title)
-                            AppTab.FOCUS -> Icon(Icons.Filled.AccessTime, contentDescription = "Focus tab", tint = iconTint)
-                            AppTab.CALENDAR -> Icon(Icons.Filled.CalendarToday, contentDescription = "Calendar tab", tint = iconTint)
+                            AppTab.FOCUS -> Icon(Icons.Filled.AccessTime, contentDescription = "Focus tab")
+                            AppTab.CALENDAR -> Icon(Icons.Filled.CalendarToday, contentDescription = "Calendar tab")
                             AppTab.PROFILE -> Icon(Icons.Filled.Person, contentDescription = tab.title)
                         }
                     }
