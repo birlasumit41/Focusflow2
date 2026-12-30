@@ -86,20 +86,9 @@ jobs:
           heap-size: 1024M
           script: |
             set -eu
-            # The emulator can report boot-complete before PackageManager is ready.
-            # Retry installation to tolerate transient adb/package-service startup failures.
-            installed=0
-            for attempt in 1 2 3; do
-              adb wait-for-device
-              if adb install -r app/build/outputs/apk/debug/app-debug.apk; then
-                installed=1
-                break
-              fi
-              echo "APK install attempt $attempt failed; waiting for PackageManager to settle."
-              adb shell getprop sys.boot_completed || true
-              sleep 15
-            done
-            test "$installed" -eq 1
+            # The emulator action executes script commands line-by-line, so keep retries in one shell command.
+            adb wait-for-device
+            adb install -r app/build/outputs/apk/debug/app-debug.apk || (sleep 15 && adb wait-for-device && adb install -r app/build/outputs/apk/debug/app-debug.apk) || (sleep 20 && adb wait-for-device && adb install -r app/build/outputs/apk/debug/app-debug.apk)
             # Pre-grant the Android 13+ notification permission so the first-run
             # permission controller does not steal foreground focus in the smoke test.
             adb shell pm grant com.focusflow.studentplanner android.permission.POST_NOTIFICATIONS
