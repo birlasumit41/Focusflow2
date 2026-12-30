@@ -86,7 +86,9 @@ jobs:
           heap-size: 1024M
           script: |
             set -eu
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            # The emulator action executes script commands line-by-line, so keep retries in one shell command.
+            adb wait-for-device
+            adb install -r app/build/outputs/apk/debug/app-debug.apk || (sleep 15 && adb wait-for-device && adb install -r app/build/outputs/apk/debug/app-debug.apk) || (sleep 20 && adb wait-for-device && adb install -r app/build/outputs/apk/debug/app-debug.apk)
             # Pre-grant the Android 13+ notification permission so the first-run
             # permission controller does not steal foreground focus in the smoke test.
             adb shell pm grant com.focusflow.studentplanner android.permission.POST_NOTIFICATIONS

@@ -342,7 +342,7 @@ private fun TabHeroIllustration(tab: AppTab, modifier: Modifier = Modifier) {
             AppTab.CALENDAR -> "Calendar planning illustration"
             AppTab.PROFILE -> "Profile progress illustration"
         },
-        modifier = modifier.size(width = 124.dp, height = 112.dp),
+        modifier = modifier.size(width = 140.dp, height = 128.dp),
         contentScale = androidx.compose.ui.layout.ContentScale.Fit
     )
 }
@@ -352,7 +352,7 @@ private fun WorkspaceIllustration(modifier: Modifier = Modifier) {
     androidx.compose.foundation.Image(
         painter = androidx.compose.ui.res.painterResource(id = R.drawable.hero_home),
         contentDescription = "FocusFlow workspace with a book and planner",
-        modifier = modifier.size(width = 126.dp, height = 138.dp),
+        modifier = modifier.size(width = 146.dp, height = 150.dp),
         contentScale = androidx.compose.ui.layout.ContentScale.Fit
     )
 }
@@ -1383,13 +1383,16 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                         pagerState.currentPageOffsetFraction
                     val distance = kotlin.math.abs(pageOffset).coerceIn(0f, 1f)
                     val pageProgress = 1f - distance
+                    // Make the transition visible on every page, not just the tab label.
+                    // The restrained parallax keeps motion clear without making content feel jumpy.
+                    // Keep the page nearly full-size to avoid a "zooming card" feel
+                    // and reduce work on mid-range Android devices during fast swipes.
                     alpha = 0.86f + (0.14f * pageProgress)
-                    scaleX = 0.95f + (0.05f * pageProgress)
-                    scaleY = 0.95f + (0.05f * pageProgress)
-                    translationX = pageOffset * size.width * 0.10f
-                    translationY = distance * 4f
-                    // Avoid per-frame 3D rotation and shadow rasterization on mid-range phones.
-                    cameraDistance = 36f * density
+                    scaleX = 0.96f + (0.04f * pageProgress)
+                    scaleY = 0.96f + (0.04f * pageProgress)
+                    // A clearer horizontal parallax makes all five pages feel connected.
+                    translationX = pageOffset * size.width * 0.24f
+                    translationY = distance * 5f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
@@ -1460,12 +1463,13 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     Card(
                         modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)),
                         shape = RoundedCornerShape(22.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B))
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF211A3B)),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 174.dp)
+                                .heightIn(min = 194.dp)
                                 .background(
                                     androidx.compose.ui.graphics.Brush.linearGradient(
                                         colors = listOf(Color(0xFF30204F), Color(0xFF171B35), Color(0xFF242044))
