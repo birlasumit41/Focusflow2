@@ -1385,13 +1385,14 @@ fun scheduleReminder(task: FocusTask, timeInMillis: Long) {
                     val pageProgress = 1f - distance
                     // Make the transition visible on every page, not just the tab label.
                     // The restrained parallax keeps motion clear without making content feel jumpy.
-                    alpha = 0.78f + (0.22f * pageProgress)
-                    scaleX = 0.92f + (0.08f * pageProgress)
-                    scaleY = 0.92f + (0.08f * pageProgress)
-                    translationX = pageOffset * size.width * 0.18f
-                    translationY = distance * 8f
-                    // Avoid per-frame 3D rotation and shadow rasterization on mid-range phones.
-                    cameraDistance = 36f * density
+                    // Keep the page nearly full-size to avoid a "zooming card" feel
+                    // and reduce work on mid-range Android devices during fast swipes.
+                    alpha = 0.86f + (0.14f * pageProgress)
+                    scaleX = 0.96f + (0.04f * pageProgress)
+                    scaleY = 0.96f + (0.04f * pageProgress)
+                    // A clearer horizontal parallax makes all five pages feel connected.
+                    translationX = pageOffset * size.width * 0.24f
+                    translationY = distance * 5f
                 }
                 if (pageTab == AppTab.HOME) {
             if (editingTask != null) {
